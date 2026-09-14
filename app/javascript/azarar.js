@@ -5132,7 +5132,83 @@
   initEditProfileChips();
 
   // If already logged in or initial user is present, enter shell directly
-  if (currentUser) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const targetScreen = urlParams.get('screen');
+
+  if (targetScreen) {
+    if (!currentUser) {
+      currentUser = {
+        id: 'usr_me',
+        name: 'Luis Arlindo',
+        username: 'luis',
+        avatar: '/images/avatars/luisarlindo.jpg',
+        plan: 'ouro',
+        isOnline: true,
+        vibe: '🍹 No balcão do bar',
+        bio: 'Empreendedor, entusiasta de tecnologia e boa gastronomia.',
+        preferences: { sou: 'homem', acompanhado: { tipo: 'sozinho' }, procuro: ['mulher'] }
+      };
+    }
+    if (targetScreen === 'home') {
+      showView('home');
+    } else if (targetScreen === 'login') {
+      showView('login');
+    } else if (targetScreen === 'register') {
+      showView('register');
+    } else {
+      showView('appShell');
+      if (targetScreen === 'radar') {
+        switchTab('radar');
+      } else if (targetScreen === 'messages') {
+        switchTab('messages');
+      } else if (targetScreen === 'likes') {
+        switchTab('likes');
+      } else if (targetScreen === 'profile') {
+        switchTab('profile');
+      } else if (targetScreen === 'venues') {
+        switchTab('venues');
+      } else if (targetScreen === 'new_post') {
+        switchTab('radar');
+        setTimeout(() => openNewPostModal(), 200);
+      } else if (targetScreen === 'b2b_register') {
+        switchTab('venues');
+        setTimeout(() => openRegisterVenueModal(), 200);
+      } else if (targetScreen === 'venues_search') {
+        switchTab('venues');
+        setTimeout(() => openRegisteredVenuesSearchModal(), 200);
+      } else if (targetScreen === 'chats') {
+        switchTab('messages');
+      } else if (targetScreen === 'direct_chat') {
+        switchTab('messages');
+        const dModal = document.getElementById('modalDirectChat');
+        if (dModal) dModal.classList.add('active');
+        const av = document.getElementById('chatActiveAvatar');
+        if (av) av.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500';
+        const nm = document.getElementById('chatActiveName');
+        if (nm) nm.textContent = 'Mariana Lima';
+        const sb = document.getElementById('chatActiveSub');
+        if (sb) sb.textContent = 'Online agora • No balcão do bar • Conexões reais';
+        activeChatUserId = 'usr_1';
+        startChatCountdown();
+        renderDirectChatMessages();
+      } else if (targetScreen === 'edit_profile') {
+        switchTab('profile');
+        setTimeout(() => openEditProfileModal(), 200);
+      } else if (targetScreen === 'face_verify') {
+        setTimeout(() => openFaceVerificationModal(), 200);
+      } else if (targetScreen === 'vip_plans') {
+        setTimeout(() => openVipPlansModal(), 200);
+      } else if (targetScreen === 'flash_boost') {
+        setTimeout(() => openFlashBoostModal(), 200);
+      } else if (targetScreen === 'cheers') {
+        switchTab('radar');
+        setTimeout(() => showCheersCelebration({ id: 'usr_2', name: 'Mariana Lima', username: 'mari_lima', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500' }), 250);
+      } else if (targetScreen === 'ride_options') {
+        switchTab('venues');
+        setTimeout(() => openRideModal({ name: 'Bar do Cuscuz', address: 'R. dos Tabajaras, 439', neighborhood: 'Tambaú' }), 250);
+      }
+    }
+  } else if (currentUser) {
     showView('appShell');
   } else {
     showView('home');
