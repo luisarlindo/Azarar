@@ -3469,9 +3469,281 @@
     }
   }
 
-  function confirmActivateBoost() {
-    activateFlashBoost(selectedBoostTier || 2);
+  
+// =========================================================
+// 💳 GERENCIAMENTO DE PAGAMENTO PIX (MERCADO PAGO & SANDBOX)
+// =========================================================
+let currentPaymentId = null;
+let currentPaymentItemType = 'boost';
+let currentPaymentTier = 2;
+let pixPollingTimer = null;
+let pixCountdownTimer = null;
+let pixRemainingSeconds = 600;
+
+async function initiatePixPayment(itemType = 'boost', tier = 2) {
+  currentPaymentItemType = itemType;
+  currentPaymentTier = tier;
+
+  closeFlashBoostModal();
+  if (typeof closeVipPlansModal === 'function') closeVipPlansModal();
+
+  showToast('⚡ Gerando cobrança Pix segura instantânea...');
+
+  try {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+    const res = await fetch('/api/v1/payments/create_pix', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': csrfToken
+      },
+      body: JSON.stringify({ item_type: itemType, tier: tier })
+    });
+
+    const data = await res.json();
+    if (!data.success || !data.payment) {
+      showToast('❌ Erro ao gerar Pix. Tente novamente.');
+      return;
+    }
+
+    openPixPaymentModal(data.payment, data.sandbox_mode);
+  } catch (e) {
+    console.error('Erro ao iniciar pagamento Pix:', e);
+    showToast('❌ Falha na conexão com o gateway Pix.');
   }
+}
+
+function openPixPaymentModal(payment, isSandbox = true) {
+  currentPaymentId = payment.id;
+  pixRemainingSeconds = payment.remaining_seconds || 600;
+
+  const modal = document.getElementById('modalPixPayment');
+  const titleEl = document.getElementById('pixModalTitle');
+  const planNameEl = document.getElementById('pixOrderPlanName');
+  const planDescEl = document.getElementById('pixOrderPlanDesc');
+  const amountEl = document.getElementById('pixOrderAmount');
+  const qrImg = document.getElementById('pixQrImage');
+  const codeInput = document.getElementById('pixCodeInput');
+  const copyBtnText = document.getElementById('btnCopyPixText');
+  const copyBtnIcon = document.getElementById('btnCopyPixIcon');
+  const statusBar = document.getElementById('pixLiveStatusBar');
+  const statusText = document.getElementById('pixStatusText');
+  const successCard = document.getElementById('pixSuccessCard');
+  const devActions = document.getElementById('pixDevActions');
+
+  if (titleEl) titleEl.textContent = payment.item_title;
+  if (planNameEl) planNameEl.textContent = payment.item_title;
+  if (amountEl) amountEl.textContent = payment.amount_formatted;
+
+  if (planDescEl) {
+    if (payment.item_type === 'boost') {
+      const descriptions = {
+        '1': '⚡ 20 min no topo • Raio 5km • Destaque rosa neon',
+        '2': '🔥 1 hora no topo • Raio 10km • Brindes Ilimitados',
+        '3': '👑 2 horas no topo • Raio 25km • Top 1 Absoluto'
+      };
+      planDescEl.textContent = descriptions[payment.tier] || 'Destaque prioritário no Radar e Lounge VIP';
+    } else if (payment.item_type === 'overboost') {
+      planDescEl.textContent = '👑 Retomada do Topo #1 com bônus de +15 minutos';
+    } else {
+      planDescEl.textContent = 'Acesso a todos os recursos VIP do AZARAR';
+    }
+  }
+
+  if (qrImg) {
+    if (payment.qr_code_base64) {
+      qrImg.src = `data:image/png;base64,${payment.qr_code_base64}`;
+    } else if (payment.ticket_url) {
+      qrImg.src = payment.ticket_url;
+    } else if (payment.qr_code) {
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(payment.qr_code)}`;
+    }
+  }
+
+  if (codeInput) {
+    codeInput.value = payment.qr_code || '';
+  }
+
+  if (copyBtnText) copyBtnText.textContent = 'Copiar';
+  if (copyBtnIcon) copyBtnIcon.textContent = '📋';
+
+  if (statusBar) statusBar.style.display = 'flex';
+  if (statusText) statusText.textContent = 'Aguardando confirmação bancária...';
+  if (successCard) successCard.style.display = 'none';
+
+  if (devActions) {
+    devActions.style.display = isSandbox ? 'flex' : 'none';
+  }
+
+  if (modal) modal.classList.add('active');
+
+  startPixCountdown();
+  startPixPolling(payment.id);
+}
+
+function closePixPaymentModal() {
+  clearInterval(pixCountdownTimer);
+  clearInterval(pixPollingTimer);
+  pixCountdownTimer = null;
+  pixPollingTimer = null;
+
+  const modal = document.getElementById('modalPixPayment');
+  if (modal) modal.classList.remove('active');
+}
+
+function startPixCountdown() {
+  clearInterval(pixCountdownTimer);
+  updatePixTimerDisplay();
+
+  pixCountdownTimer = setInterval(() => {
+    pixRemainingSeconds--;
+    if (pixRemainingSeconds <= 0) {
+      clearInterval(pixCountdownTimer);
+      const clockEl = document.getElementById('pixTimerClock');
+      if (clockEl) clockEl.textContent = '00:00 (Expirado)';
+      const statusText = document.getElementById('pixStatusText');
+      if (statusText) statusText.textContent = 'Cobrança Pix expirada. Gere uma nova.';
+    } else {
+      updatePixTimerDisplay();
+    }
+  }, 1000);
+}
+
+function updatePixTimerDisplay() {
+  const clockEl = document.getElementById('pixTimerClock');
+  if (!clockEl) return;
+  const mins = Math.floor(pixRemainingSeconds / 60);
+  const secs = pixRemainingSeconds % 60;
+  clockEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function startPixPolling(paymentId) {
+  clearInterval(pixPollingTimer);
+  pixPollingTimer = setInterval(async () => {
+    try {
+      const res = await fetch(`/api/v1/payments/${paymentId}/status`);
+      const data = await res.json();
+      if (data && data.approved) {
+        clearInterval(pixPollingTimer);
+        clearInterval(pixCountdownTimer);
+        handlePixPaymentSuccess(data);
+      } else if (data && data.expired) {
+        clearInterval(pixPollingTimer);
+        clearInterval(pixCountdownTimer);
+        const statusText = document.getElementById('pixStatusText');
+        if (statusText) statusText.textContent = 'Cobrança Pix expirada.';
+      }
+    } catch (e) {
+      console.warn('Polling pix status retry...', e);
+    }
+  }, 2500);
+}
+
+async function copyPixCode() {
+  const codeInput = document.getElementById('pixCodeInput');
+  if (!codeInput || !codeInput.value) return;
+
+  try {
+    await navigator.clipboard.writeText(codeInput.value);
+  } catch (e) {
+    codeInput.select();
+    document.execCommand('copy');
+  }
+
+  if (navigator.vibrate) navigator.vibrate([40]);
+
+  const copyBtnText = document.getElementById('btnCopyPixText');
+  const copyBtnIcon = document.getElementById('btnCopyPixIcon');
+  if (copyBtnText) copyBtnText.textContent = 'Copiado!';
+  if (copyBtnIcon) copyBtnIcon.textContent = '✅';
+
+  showToast('📋 Código Pix copiado! Abra o app do seu banco e cole no Pix Copia e Cola.');
+
+  setTimeout(() => {
+    if (copyBtnText) copyBtnText.textContent = 'Copiar';
+    if (copyBtnIcon) copyBtnIcon.textContent = '📋';
+  }, 3000);
+}
+
+async function simulatePixPayment() {
+  if (!currentPaymentId) return;
+  showToast('🧪 Aprovando pagamento no Sandbox de testes...');
+
+  try {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+    const res = await fetch(`/api/v1/payments/${currentPaymentId}/simulate_pay`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': csrfToken
+      }
+    });
+    const data = await res.json();
+    if (data.success && data.status === 'approved') {
+      clearInterval(pixPollingTimer);
+      clearInterval(pixCountdownTimer);
+      handlePixPaymentSuccess(data);
+    }
+  } catch (e) {
+    console.error('Erro na simulação Pix:', e);
+  }
+}
+
+function handlePixPaymentSuccess(data) {
+  if (navigator.vibrate) navigator.vibrate([60, 100, 60, 100, 120]);
+
+  const statusBar = document.getElementById('pixLiveStatusBar');
+  const successCard = document.getElementById('pixSuccessCard');
+  const devActions = document.getElementById('pixDevActions');
+
+  if (statusBar) statusBar.style.display = 'none';
+  if (devActions) devActions.style.display = 'none';
+  if (successCard) successCard.style.display = 'block';
+
+  showToast('🎉 Pagamento Confirmado! Flash Boost ativado instantaneamente!');
+
+  setTimeout(() => {
+    closePixPaymentModal();
+
+    if (currentPaymentItemType === 'boost') {
+      const tier = parseInt(currentPaymentTier, 10) || 2;
+      const durations = { 1: 20 * 60, 2: 60 * 60, 3: 120 * 60 };
+      currentBoostRemaining = durations[tier] || 3600;
+      currentBoostViews = Math.floor(Math.random() * 8) + 14;
+
+      if (data.boost) {
+        currentBoostRemaining = data.boost.remaining_seconds || currentBoostRemaining;
+        currentBoostViews = data.boost.views_count || currentBoostViews;
+      }
+
+      startBoostHUD(tier);
+      activateRadarSpin(18);
+      renderRadarUsers();
+    } else if (currentPaymentItemType === 'overboost') {
+      currentBoostRemaining += 15 * 60;
+      currentBoostViews += Math.floor(Math.random() * 10) + 15;
+
+      const disputeAlert = document.getElementById('hudDisputeAlert');
+      if (disputeAlert) disputeAlert.style.display = 'none';
+
+      const rankEl = document.getElementById('hudRankPosition');
+      if (rankEl) rankEl.innerHTML = '👑 TOPO #1 RECUPERADO!';
+
+      const viewsEl = document.getElementById('hudViewsCount');
+      if (viewsEl) viewsEl.textContent = `+${currentBoostViews}`;
+
+      activateRadarSpin(18);
+      renderRadarUsers();
+    } else if (currentPaymentItemType === 'vip_plan') {
+      showToast('💎 Assinatura VIP ativada com sucesso!');
+    }
+  }, 1400);
+}
+
+
+  function confirmActivateBoost() {
+  initiatePixPayment('boost', selectedBoostTier || 2);
+}
 
   async function activateFlashBoost(tierNumber = 2) {
     const tier = parseInt(tierNumber, 10) || selectedBoostTier || 2;
@@ -3595,6 +3867,8 @@
   }
 
   async function triggerOverboost() {
+  initiatePixPayment('overboost', 2);
+  return;
     if (navigator.vibrate) navigator.vibrate([60, 90, 60, 90, 120]);
 
     currentBoostRemaining += 15 * 60;
@@ -5420,6 +5694,11 @@
     openFlashBoostModal,
     closeFlashBoostModal,
     selectBoostTier,
+    initiatePixPayment,
+openPixPaymentModal,
+closePixPaymentModal,
+copyPixCode,
+simulatePixPayment,
     confirmActivateBoost,
     activateFlashBoost,
     simulateDisputeAlert,

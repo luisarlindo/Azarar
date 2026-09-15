@@ -1722,6 +1722,82 @@
     </div>
 
     <!-- ============================================ -->
+    
+<!-- ============================================ -->
+<!-- MODAL: PAGAMENTO PIX INSTANTÂNEO            -->
+<!-- ============================================ -->
+<div class="app-modal" id="modalPixPayment" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" onclick="window.azararApp.closePixPaymentModal()"></div>
+  <div class="modal-card-sheet pix-payment-sheet">
+    <div class="modal-header">
+      <div>
+        <span class="pix-security-badge">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="#22c55e"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+          PAGAMENTO SEGURO VIA PIX
+        </span>
+        <h3 class="modal-title" id="pixModalTitle">⚡ Flash Boost</h3>
+      </div>
+      <button class="modal-close-btn" onclick="window.azararApp.closePixPaymentModal()">✕</button>
+    </div>
+
+    <div class="pix-payment-body">
+      <!-- Detalhes do Pedido -->
+      <div class="pix-order-summary">
+        <div class="pix-plan-info">
+          <span class="pix-plan-name" id="pixOrderPlanName">Super Camarote (1 Hora)</span>
+          <span class="pix-plan-desc" id="pixOrderPlanDesc">Topo #1 no Radar • Brindes Ilimitados • 10km</span>
+        </div>
+        <div class="pix-price-tag" id="pixOrderAmount">R$ 14,90</div>
+      </div>
+
+      <!-- QR Code Container -->
+      <div class="pix-qr-container">
+        <div class="pix-qr-frame">
+          <img id="pixQrImage" src="" alt="QR Code Pix" class="pix-qr-img" />
+          <div class="pix-scan-laser"></div>
+        </div>
+        <div class="pix-timer-box">
+          <span class="pix-timer-label">Tempo restante para pagar:</span>
+          <span class="pix-timer-clock" id="pixTimerClock">09:59</span>
+        </div>
+      </div>
+
+      <!-- Pix Copia e Cola -->
+      <div class="pix-copy-section">
+        <label class="pix-copy-label">Pix Copia e Cola</label>
+        <div class="pix-copy-input-group">
+          <input type="text" id="pixCodeInput" readonly value="" class="pix-code-field" onclick="this.select()" />
+          <button type="button" class="btn-copy-pix" id="btnCopyPix" onclick="window.azararApp.copyPixCode()">
+            <span id="btnCopyPixIcon">📋</span>
+            <span id="btnCopyPixText">Copiar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status de Verificação em Tempo Real -->
+      <div class="pix-live-status-bar" id="pixLiveStatusBar">
+        <div class="pix-pulse-dot"></div>
+        <span id="pixStatusText">Aguardando confirmação bancária...</span>
+      </div>
+
+      <!-- Card de Sucesso (oculto por padrão) -->
+      <div class="pix-success-card" id="pixSuccessCard" style="display: none;">
+        <div class="pix-success-icon">🎉</div>
+        <h4>Pagamento Confirmado!</h4>
+        <p>Seu Flash Boost foi ativado com sucesso. Liberando radar...</p>
+      </div>
+
+      <!-- Sandbox Dev Action (Aprovação Rápida para Testes) -->
+      <div class="pix-dev-actions" id="pixDevActions">
+        <button type="button" class="btn-pix-simulate" onclick="window.azararApp.simulatePixPayment()">
+          🧪 Simular Pagamento Aprovado (Testes)
+        </button>
+        <span class="pix-dev-hint">Modo de demonstração: clique para aprovar instantaneamente sem cobrança real.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
     <!-- MODAL: FILTROS & CONFIGURAÇÕES DO RADAR     -->
     <!-- ============================================ -->
     <div class="app-modal" id="modalRadarFilters" role="dialog" aria-modal="true">

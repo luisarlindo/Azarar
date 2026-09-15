@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_15_054134) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_15_062952) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -82,6 +82,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_15_054134) do
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.index ["user_id"], name: "index_mural_messages_on_user_id"
+  end
+
+  create_table "payments", force: :cascade do |t|
+    t.integer "amount_cents", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "expires_at"
+    t.string "external_id"
+    t.string "gateway", default: "mercadopago"
+    t.string "item_type", default: "boost", null: false
+    t.text "metadata_info"
+    t.datetime "paid_at"
+    t.string "payment_method", default: "pix"
+    t.text "qr_code"
+    t.text "qr_code_base64"
+    t.string "status", default: "pending", null: false
+    t.string "ticket_url"
+    t.string "tier", default: "2"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["external_id"], name: "index_payments_on_external_id"
+    t.index ["status", "expires_at"], name: "index_payments_on_status_and_expires_at"
+    t.index ["user_id", "status"], name: "index_payments_on_user_id_and_status"
+    t.index ["user_id"], name: "index_payments_on_user_id"
   end
 
   create_table "posts", force: :cascade do |t|
@@ -204,6 +227,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_15_054134) do
   add_foreign_key "likes", "posts"
   add_foreign_key "likes", "users"
   add_foreign_key "mural_messages", "users"
+  add_foreign_key "payments", "users"
   add_foreign_key "posts", "users"
   add_foreign_key "subscriptions", "users"
 end

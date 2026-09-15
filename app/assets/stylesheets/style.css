@@ -10086,3 +10086,270 @@ html, body {
   margin-left: 4px;
   letter-spacing: 0.3px;
 }
+
+/* ========================================================= */
+/* 💳 MODAL PIX PAYMENT & QR CODE STYLING                   */
+/* ========================================================= */
+
+.pix-payment-sheet {
+  max-width: 440px !important;
+  width: 92% !important;
+  border: 1px solid rgba(255, 0, 127, 0.3) !important;
+  background: rgba(14, 11, 24, 0.96) !important;
+  backdrop-filter: blur(24px) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 0, 127, 0.2) !important;
+}
+
+.pix-security-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.pix-payment-body {
+  padding: 4px 0 10px 0;
+}
+
+.pix-order-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 16px;
+}
+
+.pix-plan-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.pix-plan-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.pix-plan-desc {
+  font-size: 0.75rem;
+  color: #a1a1aa;
+  margin-top: 2px;
+}
+
+.pix-price-tag {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ff007f;
+  text-shadow: 0 0 12px rgba(255, 0, 127, 0.4);
+}
+
+.pix-qr-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pix-qr-frame {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 0 30px rgba(255, 0, 127, 0.25), 0 0 0 2px rgba(255, 0, 127, 0.4);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pix-qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.pix-scan-laser {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ff007f, #00f0ff, transparent);
+  box-shadow: 0 0 10px #ff007f;
+  animation: pixLaserScan 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes pixLaserScan {
+  0% { top: 6%; opacity: 0.7; }
+  100% { top: 92%; opacity: 0.7; }
+}
+
+.pix-timer-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pix-timer-clock {
+  font-weight: 700;
+  color: #ff007f;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
+}
+
+.pix-copy-section {
+  margin-bottom: 14px;
+}
+
+.pix-copy-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pix-copy-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.pix-code-field {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.75rem;
+  color: #e2e8f0;
+  font-family: monospace;
+  outline: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.pix-code-field:focus {
+  border-color: #ff007f;
+}
+
+.btn-copy-pix {
+  background: linear-gradient(135deg, #ff007f, #7928ca);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-copy-pix:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+}
+
+.pix-live-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 14px;
+}
+
+.pix-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  animation: pixPulseDot 1.5s infinite;
+}
+
+@keyframes pixPulseDot {
+  0%, 100% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+.pix-success-card {
+  text-align: center;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid #22c55e;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  color: #fff;
+  animation: fadeInDown 0.3s ease-out;
+}
+
+.pix-success-icon {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.pix-dev-actions {
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-pix-simulate {
+  width: 100%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+}
+
+.btn-pix-simulate:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+.pix-dev-hint {
+  font-size: 0.7rem;
+  color: #71717a;
+  text-align: center;
+}
