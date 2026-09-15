@@ -51,6 +51,8 @@ class LocationsController < ApplicationController
       next if dist && dist > radius
 
       display_dist = dist || (u.radius_meters || 350)
+      b_active = u.boost_active?
+      b_tier = b_active ? u.boost_tier.to_i : 0
       {
         id: u.id,
         name: u.name,
@@ -64,10 +66,13 @@ class LocationsController < ApplicationController
         distance_label: display_dist >= 1000 ? "#{(display_dist / 1000.0).round(1).to_s.tr('.', ',')} km" : "#{display_dist} m",
         verified: u.verified?,
         online: u.online_now?,
+        boost_active: b_active,
+        boost_tier: b_tier,
+        boost_badge: u.boost_tier_info&.dig(:badge),
         current_venue_id: u.current_venue_id,
         current_venue_name: u.current_venue&.name
       }
-    end.compact.sort_by { |item| item[:distance_meters] }
+    end.compact.sort_by { |item| [-item[:boost_tier], item[:distance_meters]] }
 
     # Calculate real distances to registered venues
     venues = Venue.visible_in_app.map do |v|

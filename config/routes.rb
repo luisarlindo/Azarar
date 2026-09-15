@@ -27,6 +27,11 @@ Rails.application.routes.draw do
   resource :face_verification, only: [:create, :destroy]
 
   resources :subscriptions, only: [:index, :create]
+  resources :boosts, only: [:create, :show] do
+    collection do
+      post :overboost
+    end
+  end
   resources :venues, only: [:index, :show, :create] do
     collection do
       post :register_b2b
@@ -49,6 +54,9 @@ Rails.application.routes.draw do
       post "update_location", to: "/locations#update"
       post "update_radius", to: "/locations#update_radius"
       post "update_plan", to: "/subscriptions#create"
+      post "activate_boost", to: "/boosts#create"
+      post "overboost", to: "/boosts#overboost"
+      get "boost_status", to: "/boosts#show"
       get "subscriptions", to: "/subscriptions#index"
       get "nearby_users", to: "/locations#nearby"
       get "venues", to: "/venues#index"

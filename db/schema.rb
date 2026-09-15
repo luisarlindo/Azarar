@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_13_084554) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_15_054134) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -115,6 +115,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_13_084554) do
     t.string "avatar_url"
     t.text "bio"
     t.date "birthdate"
+    t.datetime "boost_activated_at"
+    t.datetime "boost_expires_at"
+    t.integer "boost_tier", default: 0, null: false
+    t.integer "boost_views_count", default: 0, null: false
     t.datetime "created_at", null: false
     t.integer "current_venue_id"
     t.string "email_or_phone", null: false
@@ -135,6 +139,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_13_084554) do
     t.boolean "verified", default: false, null: false
     t.datetime "verified_at"
     t.string "vibe", default: "🍹 No balcão do bar"
+    t.index ["boost_tier", "boost_expires_at"], name: "index_users_on_boost_tier_and_boost_expires_at"
     t.index ["current_venue_id"], name: "index_users_on_current_venue_id"
     t.index ["email_or_phone"], name: "index_users_on_email_or_phone", unique: true
     t.index ["latitude", "longitude"], name: "index_users_on_latitude_and_longitude"

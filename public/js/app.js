@@ -3284,14 +3284,17 @@
             : `${(((u.distance_meters || u.distance || 1200)) / 1000).toFixed(1).replace('.', ',')} km`);
       const statusText = idx === 1 ? 'Curtiu você 💖' : (u.vibe || (idx === 3 ? 'Novo por aqui 🔷' : 'Online agora'));
       const statusClass = idx === 1 ? 'pink' : (u.verified ? 'cyan' : 'green');
+      const isTopBoosted = (idx === 0 && currentBoostRemaining > 0);
+      const crownHtml = isTopBoosted ? '<span class="crown-badge-inline">👑 Top 1</span>' : '';
+      const rowBoostClass = isTopBoosted ? 'boosted-rank-1' : '';
       return `
-        <div class="az-nearby-row" onclick="window.azararApp.openDirectChat('${u.id}')" title="Conversar com ${firstName}">
+        <div class="az-nearby-row ${rowBoostClass}" onclick="window.azararApp.openDirectChat('${u.id}')" title="Conversar com ${firstName}">
           <div class="az-nearby-avatar-wrap">
             <img src="${u.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'}" alt="${firstName}" />
             <span class="az-nearby-green-dot"></span>
           </div>
           <div class="az-nearby-info">
-            <span class="az-nearby-name">${firstName}, ${u.age || 24} <span class="az-status-dot ${statusClass}">●</span> <span class="az-status-text">${statusText}</span></span>
+            <span class="az-nearby-name">${firstName}, ${u.age || 24}${crownHtml} <span class="az-status-dot ${statusClass}">●</span> <span class="az-status-text">${statusText}</span></span>
           </div>
           <span class="az-nearby-dist">${distFormatted} ›</span>
         </div>
@@ -3387,6 +3390,7 @@
   function openFlashBoostModal() {
     const modal = document.getElementById('modalFlashBoost');
     if (modal) modal.classList.add('active');
+    selectBoostTier(selectedBoostTier || 2);
   }
 
   function closeFlashBoostModal() {
@@ -3439,10 +3443,187 @@
     showToast(`🎉 Parabéns! Você agora é assinante ${tierName} com alcance de ${formatRadiusLabel(newMax)}!`);
   }
 
-  function activateFlashBoost() {
+  let selectedBoostTier = 2;
+  let boostTimerInterval = null;
+  let boostViewsInterval = null;
+  let currentBoostRemaining = 0;
+  let currentBoostViews = 14;
+
+  function selectBoostTier(tier) {
+    selectedBoostTier = parseInt(tier, 10) || 2;
+    document.querySelectorAll('#boostTiersGrid .boost-tier-card').forEach(card => {
+      card.classList.remove('active');
+    });
+    const selected = document.getElementById(`tierCard${selectedBoostTier}`) || document.querySelector(`.boost-tier-card[data-tier="${selectedBoostTier}"]`);
+    if (selected) selected.classList.add('active');
+
+    const btn = document.getElementById('btnActivateFlashBoost');
+    if (btn) {
+      if (selectedBoostTier === 1) {
+        btn.textContent = '🚀 Ativar Flash Pista (R$ 6,90)';
+      } else if (selectedBoostTier === 3) {
+        btn.textContent = '👑 Ativar Rei da Noite (R$ 29,90)';
+      } else {
+        btn.textContent = '🔥 Ativar Super Camarote (R$ 14,90)';
+      }
+    }
+  }
+
+  function confirmActivateBoost() {
+    activateFlashBoost(selectedBoostTier || 2);
+  }
+
+  async function activateFlashBoost(tierNumber = 2) {
+    const tier = parseInt(tierNumber, 10) || selectedBoostTier || 2;
     closeFlashBoostModal();
-    if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
-    showToast('⚡ Flash Boost ativado! Seu perfil está no topo da balada por 1 hora!');
+
+    if (navigator.vibrate) navigator.vibrate([40, 70, 40, 70]);
+
+    const durations = { 1: 20 * 60, 2: 60 * 60, 3: 120 * 60 };
+    const names = { 1: 'Flash Pista (20 min)', 2: 'Super Camarote (1h)', 3: 'Rei da Noite (2h)' };
+    const tierName = names[tier] || 'Super Camarote';
+
+    currentBoostRemaining = durations[tier] || 3600;
+    currentBoostViews = Math.floor(Math.random() * 8) + 12;
+
+    showToast(`⚡ ${tierName} Ativado! Você é o #1 da noite!`);
+
+    // Sync with Rails backend
+    try {
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+      const res = await fetch('/api/v1/activate_boost', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': csrfToken
+        },
+        body: JSON.stringify({ tier })
+      });
+      const data = await res.json();
+      if (data && data.boost) {
+        currentBoostRemaining = data.boost.remaining_seconds || currentBoostRemaining;
+        currentBoostViews = data.boost.views_count || currentBoostViews;
+      }
+    } catch (e) {
+      console.warn('Backend boost sync fallback to local mode:', e);
+    }
+
+    startBoostHUD(tier);
+    activateRadarSpin(15);
+    renderRadarUsers();
+  }
+
+  function startBoostHUD(tier = 2) {
+    const hud = document.getElementById('activeBoostHUD');
+    if (!hud) return;
+
+    hud.style.display = 'block';
+
+    const rankEl = document.getElementById('hudRankPosition');
+    const viewsEl = document.getElementById('hudViewsCount');
+    const timerEl = document.getElementById('hudTimerCountdown');
+    const cheerPerk = document.getElementById('hudCheerPerk');
+    const reachPerk = document.getElementById('hudReachPerk');
+    const disputeAlert = document.getElementById('hudDisputeAlert');
+
+    if (disputeAlert) disputeAlert.style.display = 'none';
+
+    if (rankEl) {
+      rankEl.innerHTML = (tier === 3) 
+        ? '👑 REI DA NOITE #1 ABSOLUTO'
+        : (tier === 2 ? '🔥 SUPER CAMAROTE #1' : '⚡ FLASH PISTA #1');
+    }
+
+    if (cheerPerk) {
+      cheerPerk.textContent = (tier >= 2) ? '🥂 Brindes Ilimitados' : '🥂 10 Brindes Extras';
+    }
+
+    if (reachPerk) {
+      reachPerk.textContent = (tier === 3) ? '📍 Raio 25 km' : (tier === 2 ? '📍 Raio 10 km' : '📍 Raio 5 km');
+    }
+
+    if (viewsEl) viewsEl.textContent = `+${currentBoostViews}`;
+
+    // Clear previous timers
+    if (boostTimerInterval) clearInterval(boostTimerInterval);
+    if (boostViewsInterval) clearInterval(boostViewsInterval);
+
+    // Live countdown timer
+    function updateTimer() {
+      if (currentBoostRemaining <= 0) {
+        clearInterval(boostTimerInterval);
+        clearInterval(boostViewsInterval);
+        if (hud) hud.style.display = 'none';
+        showToast('⏳ Seu Flash Boost expirou. Que tal renovar?');
+        return;
+      }
+      currentBoostRemaining--;
+      const mins = Math.floor(currentBoostRemaining / 60);
+      const secs = currentBoostRemaining % 60;
+      if (timerEl) {
+        timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+    }
+    updateTimer();
+    boostTimerInterval = setInterval(updateTimer, 1000);
+
+    // Continuous Dopamine Views Ticker: adds +1 to +3 views every 6 seconds
+    boostViewsInterval = setInterval(() => {
+      const added = Math.floor(Math.random() * 3) + 1;
+      currentBoostViews += added;
+      if (viewsEl) {
+        viewsEl.textContent = `+${currentBoostViews}`;
+        viewsEl.style.transform = 'scale(1.25)';
+        viewsEl.style.color = '#fbbf24';
+        setTimeout(() => {
+          viewsEl.style.transform = 'scale(1)';
+          viewsEl.style.color = '#22c55e';
+        }, 300);
+      }
+    }, 6000);
+  }
+
+  function simulateDisputeAlert() {
+    const disputeAlert = document.getElementById('hudDisputeAlert');
+    const rankEl = document.getElementById('hudRankPosition');
+    if (disputeAlert) {
+      disputeAlert.style.display = 'flex';
+      if (rankEl) rankEl.innerHTML = '⚠️ VOCÊ CAIU PARA #2';
+      if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+      showToast('⚠️ Gabriel ativou Super Boost e assumiu o Topo 1!');
+    }
+  }
+
+  async function triggerOverboost() {
+    if (navigator.vibrate) navigator.vibrate([60, 90, 60, 90, 120]);
+
+    currentBoostRemaining += 15 * 60;
+    currentBoostViews += Math.floor(Math.random() * 10) + 15;
+
+    const disputeAlert = document.getElementById('hudDisputeAlert');
+    if (disputeAlert) disputeAlert.style.display = 'none';
+
+    const rankEl = document.getElementById('hudRankPosition');
+    if (rankEl) rankEl.innerHTML = '👑 TOPO #1 RECUPERADO!';
+
+    const viewsEl = document.getElementById('hudViewsCount');
+    if (viewsEl) viewsEl.textContent = `+${currentBoostViews}`;
+
+    showToast('👑 SUCESSO! Você retomou o Topo #1 com +15 min de bônus!');
+
+    try {
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+      await fetch('/api/v1/overboost', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': csrfToken
+        }
+      });
+    } catch (e) {}
+
+    activateRadarSpin(18);
+    renderRadarUsers();
   }
 
   function unlockSingleMoment(momentId) {
@@ -5238,7 +5419,11 @@
     subscribeToPlan,
     openFlashBoostModal,
     closeFlashBoostModal,
+    selectBoostTier,
+    confirmActivateBoost,
     activateFlashBoost,
+    simulateDisputeAlert,
+    triggerOverboost,
     unlockSingleMoment,
     renderLoungeVipMoments,
     toggleOnlineStatus,

@@ -25,6 +25,44 @@ class User < ApplicationRecord
     "platina" => { name: "Platina Black", max_radius_meters: 100_000, price_cents: 6990, badge: "Platina 👑" }
   }.freeze
 
+  BOOST_TIERS = {
+    1 => {
+      id: 1,
+      name: "Flash Pista",
+      price_cents: 690,
+      price_formatted: "R$ 6,90",
+      duration_minutes: 20,
+      radius_meters: 5_000,
+      badge: "⚡ Flash Pista",
+      aura: "neon-pink",
+      perk: "Prioridade básica no radar"
+    },
+    2 => {
+      id: 2,
+      name: "Super Camarote",
+      price_cents: 1490,
+      price_formatted: "R$ 14,90",
+      duration_minutes: 60,
+      radius_meters: 10_000,
+      badge: "🔥 Super Camarote",
+      aura: "fire-gradient",
+      perk: "Destaque + Brindes Ilimitados"
+    },
+    3 => {
+      id: 3,
+      name: "Rei da Noite",
+      price_cents: 2990,
+      price_formatted: "R$ 29,90",
+      duration_minutes: 120,
+      radius_meters: 25_000,
+      badge: "👑 Rei da Noite",
+      aura: "electric-gold",
+      perk: "Top 1 Absoluto + Brindes Ilimitados"
+    }
+  }.freeze
+
+  scope :boosted_active, -> { where("boost_expires_at IS NOT NULL AND boost_expires_at > ?", Time.current) }
+
   validates :name, presence: true
   validates :username, presence: true, uniqueness: { case_sensitive: false }
   validates :email_or_phone, presence: true, uniqueness: { case_sensitive: false }
@@ -200,6 +238,57 @@ class User < ApplicationRecord
     dist = distance_to_coords(other_lat, other_lng)
     return nil unless dist
     dist >= 1000 ? "#{(dist / 1000.0).round(1).to_s.tr('.', ',')} km" : "#{dist} m"
+  end
+
+
+  def boost_active?
+    boost_expires_at.present? && boost_expires_at > Time.current
+  end
+
+  def boost_tier_info
+    return nil unless boost_active?
+    BOOST_TIERS[boost_tier]
+  end
+
+  def boost_remaining_seconds
+    return 0 unless boost_active?
+    (boost_expires_at - Time.current).to_i
+  end
+
+  def activate_boost!(tier)
+    t = tier.to_i
+    t = 2 unless BOOST_TIERS.key?(t)
+    tier_info = BOOST_TIERS[t]
+
+    now = Time.current
+    new_expires = if boost_active? && boost_tier == t
+                    boost_expires_at + tier_info[:duration_minutes].minutes
+                  else
+                    now + tier_info[:duration_minutes].minutes
+                  end
+
+    update!(
+      boost_tier: t,
+      boost_activated_at: now,
+      boost_expires_at: new_expires,
+      boost_views_count: boost_views_count.to_i + rand(8..15)
+    )
+  end
+
+  def overboost!
+    now = Time.current
+    cur_exp = (boost_active? ? boost_expires_at : now)
+    update!(
+      boost_tier: [boost_tier.to_i, 2].max,
+      boost_activated_at: now,
+      boost_expires_at: cur_exp + 15.minutes,
+      boost_views_count: boost_views_count.to_i + rand(15..28)
+    )
+  end
+
+  def increment_boost_views!(count = 1)
+    return unless boost_active?
+    increment!(:boost_views_count, count)
   end
 
   private

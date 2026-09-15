@@ -399,6 +399,18 @@
           <!-- TAB 1: RADAR / INÍCIO (EXACT FIDELITY TO REFERENCE DESIGN) -->
           <div class="tab-page tab-radar active" id="tabRadar">
             <div class="az-dashboard-grid">
+              <!-- LIVE BOOST DOPAMINE HUD (Rendered when boost is active) -->
+                <div class="az-boost-live-hud" id="activeBoostHUD" style="display: none;">
+                  <div class="hud-top-bar">
+                    <div class="hud-rank-badge">
+                      <span class="hud-crown-icon">👑</span>
+                      <strong id="hudRankPosition">POSIÇÃO #1 NO RADAR</strong>
+                    </div>
+                    <div class="hud-timer-badge">
+                      <span class="hud-pulse-dot"></span>
+                      <span id="hudTimerCountdown">59:58</span>
+                    </div>
+                  </div>
               
               <!-- ================= LEFT COLUMN ================= -->
               <div class="az-col-left">
@@ -432,6 +444,43 @@
                     <span class="az-profile-occupation" id="heroProfileLocation">Empresário • São Paulo, SP</span>
 
                     <p class="az-profile-bio-quote" id="heroProfileBio">Vivo intensamente e estou aqui por conexões reais.</p>
+                  </div>
+                </div>
+
+                
+                
+
+                  <div class="hud-body">
+                    <div class="hud-metric-box">
+                      <div class="hud-metric-header">
+                        <span class="hud-eye-icon">👁️</span>
+                        <span class="hud-metric-label">Olhares em Tempo Real</span>
+                      </div>
+                      <div class="hud-metric-val-wrap">
+                        <strong class="hud-metric-val" id="hudViewsCount">+14</strong>
+                        <span class="hud-metric-trend">🔥 +180% acima da média</span>
+                      </div>
+                    </div>
+
+                    <div class="hud-perks-row">
+                      <span class="hud-perk-tag" id="hudCheerPerk">🥂 Brindes Ilimitados</span>
+                      <span class="hud-perk-tag" id="hudReachPerk">📍 Raio 10 km</span>
+                      <button type="button" class="hud-test-dispute-btn" onclick="window.azararApp.simulateDisputeAlert()" title="Testar Alerta de Disputa">Simular Disputa ⚠️</button>
+                    </div>
+                  </div>
+
+                  <!-- ALERTA DE DISPUTA DE TRONO (ULTRA-PASSAGEM & LOSS AVERSION) -->
+                  <div class="hud-dispute-alert" id="hudDisputeAlert" style="display: none;">
+                    <div class="hud-dispute-info">
+                      <span class="dispute-warn-icon">⚠️</span>
+                      <div>
+                        <strong class="dispute-title">Você caiu para #2!</strong>
+                        <span class="dispute-sub">Gabriel ativou Super Boost na mesma área</span>
+                      </div>
+                    </div>
+                    <button type="button" class="btn-overboost-action" onclick="window.azararApp.triggerOverboost()">
+                      ⚡ Recuperar Topo 1 (R$ 4,90)
+                    </button>
                   </div>
                 </div>
 
@@ -1583,28 +1632,91 @@
     <!-- ============================================ -->
     <!-- MODAL: FLASH BOOST (DESTAQUE NA NOITE)      -->
     <!-- ============================================ -->
+        <!-- ============================================ -->
+    <!-- MODAL: FLASH BOOST (3 NÍVEIS & DISPUTA DE TRONO) -->
+    <!-- ============================================ -->
     <div class="app-modal" id="modalFlashBoost" role="dialog" aria-modal="true">
       <div class="modal-backdrop" onclick="window.azararApp.closeFlashBoostModal()"></div>
       <div class="modal-card-sheet flash-boost-sheet">
         <div class="modal-header">
-          <h3 class="modal-title">⚡ Flash Boost Camarote</h3>
+          <div>
+            <span class="boost-top-badge">⚡ HORÁRIO DE PICO DA NOITE</span>
+            <h3 class="modal-title">⚡ Flash Boost Camarote</h3>
+          </div>
           <button class="modal-close-btn" onclick="window.azararApp.closeFlashBoostModal()">✕</button>
         </div>
 
         <div class="boost-hero-graphic">
           <div class="boost-icon-pulse">⚡</div>
-          <h4 class="boost-callout-title">Seja o Perfil nº 1 da Balada por 1 Hora!</h4>
-          <p class="boost-callout-desc">Seu perfil e momentos serão exibidos no topo do Radar e do Lounge VIP para todos os usuários em um raio de até 10 km.</p>
+          <h4 class="boost-callout-title">Domine o Topo do Radar da Balada!</h4>
+          <p class="boost-callout-desc">Seu perfil será exibido em 1º lugar absoluto no Radar e no Lounge VIP, gerando até <strong>10x mais olhares, brindes e matches imediatos</strong>.</p>
+        </div>
+
+        <!-- 3 NÍVEIS ESTRATÉGICOS DE BOOST -->
+        <div class="boost-tiers-grid" id="boostTiersGrid">
+          
+          <!-- TIER 1: FLASH PISTA -->
+          <div class="boost-tier-card" id="tierCard1" data-tier="1" onclick="window.azararApp.selectBoostTier(1)">
+            <div class="boost-tier-radio"></div>
+            <div class="boost-tier-main">
+              <div class="boost-tier-title-row">
+                <h4 class="boost-tier-name">⚡ Flash Pista</h4>
+                <span class="boost-tier-price">R$ 6,90</span>
+              </div>
+              <span class="boost-tier-duration">⏱️ 20 minutos de impulso</span>
+              <ul class="boost-tier-perks">
+                <li>🎯 Alcance ampliado para <strong>5 km</strong></li>
+                <li>💖 Prioridade acima de perfis comuns</li>
+                <li>✨ Borda neon rosa no avatar do radar</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- TIER 2: SUPER CAMAROTE (MAIS ESCOLHIDO) -->
+          <div class="boost-tier-card active featured-boost-tier" id="tierCard2" data-tier="2" onclick="window.azararApp.selectBoostTier(2)">
+            <div class="boost-popular-ribbon">🔥 MAIS ESCOLHIDO</div>
+            <div class="boost-tier-radio"></div>
+            <div class="boost-tier-main">
+              <div class="boost-tier-title-row">
+                <h4 class="boost-tier-name super-glow">🔥 Super Camarote</h4>
+                <span class="boost-tier-price">R$ 14,90</span>
+              </div>
+              <span class="boost-tier-duration">⏱️ 1 Hora (60 min) de destaque</span>
+              <ul class="boost-tier-perks">
+                <li>🚀 Alcance metropolitano de <strong>10 km</strong></li>
+                <li>👑 Fica acima de todos os boosts de 20 min</li>
+                <li>🥂 <strong>Brindes 🥂 Ilimitados</strong> durante o boost</li>
+                <li>💜 Aura degradê roxo/fogo e badge especial</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- TIER 3: REI DA NOITE (TOP 1 SUPREMO) -->
+          <div class="boost-tier-card gold-boost-tier" id="tierCard3" data-tier="3" onclick="window.azararApp.selectBoostTier(3)">
+            <div class="boost-gold-ribbon">👑 TOP 1 SUPREMO</div>
+            <div class="boost-tier-radio"></div>
+            <div class="boost-tier-main">
+              <div class="boost-tier-title-row">
+                <h4 class="boost-tier-name king-glow">👑 Rei da Noite</h4>
+                <span class="boost-tier-price">R$ 29,90</span>
+              </div>
+              <span class="boost-tier-duration">⏱️ 2 Horas (120 min) de domínio</span>
+              <ul class="boost-tier-perks">
+                <li>🎯 Alcance máximo de <strong>25 km</strong></li>
+                <li>🥇 <strong>Prioridade Máxima Absoluta</strong> (Topo #1 sempre)</li>
+                <li>🥂 <strong>Brindes Ilimitados</strong> + Destaque no Mural</li>
+                <li>⚡ Notificação de radar para solteiros na área</li>
+              </ul>
+            </div>
+          </div>
+
         </div>
 
         <div class="boost-pricing-box">
-          <div class="boost-price-tag">
-            <span class="boost-val">R$ 9,90</span>
-            <span class="boost-period">/ 1 hora de destaque</span>
-          </div>
-          <button type="button" class="btn-primary btn-activate-boost" onclick="window.azararApp.activateFlashBoost()">
-            🚀 Ativar Flash Boost Agora
+          <button type="button" class="btn-primary btn-activate-boost" id="btnActivateFlashBoost" onclick="window.azararApp.confirmActivateBoost()">
+            🚀 Ativar Super Camarote (R$ 14,90)
           </button>
+          <span class="boost-guarantee-note">🔒 Ativação instantânea com Pix ou Cartão</span>
         </div>
       </div>
     </div>
