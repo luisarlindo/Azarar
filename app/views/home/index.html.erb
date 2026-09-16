@@ -399,19 +399,53 @@
           <!-- TAB 1: RADAR / INÍCIO (EXACT FIDELITY TO REFERENCE DESIGN) -->
           <div class="tab-page tab-radar active" id="tabRadar">
             <div class="az-dashboard-grid">
-              <!-- LIVE BOOST DOPAMINE HUD (Rendered when boost is active) -->
-                <div class="az-boost-live-hud" id="activeBoostHUD" style="display: none;">
-                  <div class="hud-top-bar">
-                    <div class="hud-rank-badge">
-                      <span class="hud-crown-icon">👑</span>
-                      <strong id="hudRankPosition">POSIÇÃO #1 NO RADAR</strong>
+              <!-- LIVE BOOST DOPAMINE HUD (Apenas exibido no topo após ativar o Flash Boost) -->
+              <div class="az-boost-live-hud" id="activeBoostHUD" style="display: none;">
+                <div class="hud-top-bar">
+                  <div class="hud-rank-badge">
+                    <span class="hud-crown-icon">👑</span>
+                    <strong id="hudRankPosition">POSIÇÃO #1 NO RADAR</strong>
+                  </div>
+                  <div class="hud-timer-badge">
+                    <span class="hud-pulse-dot"></span>
+                    <span id="hudTimerCountdown">59:58</span>
+                  </div>
+                </div>
+
+                <div class="hud-body">
+                  <div class="hud-metric-box">
+                    <div class="hud-metric-header">
+                      <span class="hud-eye-icon">👁️</span>
+                      <span class="hud-metric-label">Olhares em Tempo Real</span>
                     </div>
-                    <div class="hud-timer-badge">
-                      <span class="hud-pulse-dot"></span>
-                      <span id="hudTimerCountdown">59:58</span>
+                    <div class="hud-metric-val-wrap">
+                      <strong class="hud-metric-val" id="hudViewsCount">+14</strong>
+                      <span class="hud-metric-trend">🔥 +180% acima da média</span>
                     </div>
                   </div>
-              
+
+                  <div class="hud-perks-row">
+                    <span class="hud-perk-tag" id="hudCheerPerk">🥂 Brindes Ilimitados</span>
+                    <span class="hud-perk-tag" id="hudReachPerk">📍 Raio 10 km</span>
+                    <button type="button" class="hud-test-dispute-btn" onclick="window.azararApp.simulateDisputeAlert()" title="Testar Alerta de Disputa">Simular Disputa ⚠️</button>
+                  </div>
+                </div>
+
+                <!-- ALERTA DE DISPUTA DE TRONO (ULTRA-PASSAGEM & LOSS AVERSION) -->
+                <div class="hud-dispute-alert" id="hudDisputeAlert" style="display: none;">
+                  <div class="hud-dispute-info">
+                    <span class="dispute-warn-icon">⚠️</span>
+                    <div>
+                      <strong class="dispute-title">Você caiu para #2!</strong>
+                      <span class="dispute-sub">Gabriel ativou Super Boost na mesma área</span>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-overboost-action" onclick="window.azararApp.triggerOverboost()">
+                    ⚡ Recuperar Topo 1 (R$ 4,90)
+                  </button>
+                </div>
+              </div>
+
               <!-- ================= LEFT COLUMN ================= -->
               <div class="az-col-left">
                 
@@ -444,43 +478,6 @@
                     <span class="az-profile-occupation" id="heroProfileLocation">Empresário • São Paulo, SP</span>
 
                     <p class="az-profile-bio-quote" id="heroProfileBio">Vivo intensamente e estou aqui por conexões reais.</p>
-                  </div>
-                </div>
-
-                
-                
-
-                  <div class="hud-body">
-                    <div class="hud-metric-box">
-                      <div class="hud-metric-header">
-                        <span class="hud-eye-icon">👁️</span>
-                        <span class="hud-metric-label">Olhares em Tempo Real</span>
-                      </div>
-                      <div class="hud-metric-val-wrap">
-                        <strong class="hud-metric-val" id="hudViewsCount">+14</strong>
-                        <span class="hud-metric-trend">🔥 +180% acima da média</span>
-                      </div>
-                    </div>
-
-                    <div class="hud-perks-row">
-                      <span class="hud-perk-tag" id="hudCheerPerk">🥂 Brindes Ilimitados</span>
-                      <span class="hud-perk-tag" id="hudReachPerk">📍 Raio 10 km</span>
-                      <button type="button" class="hud-test-dispute-btn" onclick="window.azararApp.simulateDisputeAlert()" title="Testar Alerta de Disputa">Simular Disputa ⚠️</button>
-                    </div>
-                  </div>
-
-                  <!-- ALERTA DE DISPUTA DE TRONO (ULTRA-PASSAGEM & LOSS AVERSION) -->
-                  <div class="hud-dispute-alert" id="hudDisputeAlert" style="display: none;">
-                    <div class="hud-dispute-info">
-                      <span class="dispute-warn-icon">⚠️</span>
-                      <div>
-                        <strong class="dispute-title">Você caiu para #2!</strong>
-                        <span class="dispute-sub">Gabriel ativou Super Boost na mesma área</span>
-                      </div>
-                    </div>
-                    <button type="button" class="btn-overboost-action" onclick="window.azararApp.triggerOverboost()">
-                      ⚡ Recuperar Topo 1 (R$ 4,90)
-                    </button>
                   </div>
                 </div>
 
