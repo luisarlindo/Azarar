@@ -29,34 +29,34 @@ class User < ApplicationRecord
   BOOST_TIERS = {
     1 => {
       id: 1,
-      name: "Flash Pista",
+      name: "Pista",
       price_cents: 690,
       price_formatted: "R$ 6,90",
       duration_minutes: 20,
       radius_meters: 5_000,
-      badge: "⚡ Flash Pista",
+      badge: "⚡ Pista",
       aura: "neon-pink",
       perk: "Prioridade básica no radar"
     },
     2 => {
       id: 2,
-      name: "Super Camarote",
+      name: "Camarote",
       price_cents: 1490,
       price_formatted: "R$ 14,90",
       duration_minutes: 60,
       radius_meters: 10_000,
-      badge: "🔥 Super Camarote",
+      badge: "🔥 Camarote",
       aura: "fire-gradient",
       perk: "Destaque + Brindes Ilimitados"
     },
     3 => {
       id: 3,
-      name: "Rei da Noite",
+      name: "Área VIP",
       price_cents: 2990,
       price_formatted: "R$ 29,90",
       duration_minutes: 120,
       radius_meters: 25_000,
-      badge: "👑 Rei da Noite",
+      badge: "👑 Área VIP",
       aura: "electric-gold",
       perk: "Top 1 Absoluto + Brindes Ilimitados"
     }

@@ -3460,11 +3460,11 @@
     const btn = document.getElementById('btnActivateFlashBoost');
     if (btn) {
       if (selectedBoostTier === 1) {
-        btn.textContent = '🚀 Ativar Flash Pista (R$ 6,90)';
+        btn.textContent = '🚀 Ativar Pista (R$ 6,90)';
       } else if (selectedBoostTier === 3) {
-        btn.textContent = '👑 Ativar Rei da Noite (R$ 29,90)';
+        btn.textContent = '👑 Ativar Área VIP (R$ 29,90)';
       } else {
-        btn.textContent = '🔥 Ativar Super Camarote (R$ 14,90)';
+        btn.textContent = '🔥 Ativar Camarote (R$ 14,90)';
       }
     }
   }
@@ -3752,8 +3752,8 @@ function handlePixPaymentSuccess(data) {
     if (navigator.vibrate) navigator.vibrate([40, 70, 40, 70]);
 
     const durations = { 1: 20 * 60, 2: 60 * 60, 3: 120 * 60 };
-    const names = { 1: 'Flash Pista (20 min)', 2: 'Super Camarote (1h)', 3: 'Rei da Noite (2h)' };
-    const tierName = names[tier] || 'Super Camarote';
+    const names = { 1: 'Pista (20 min)', 2: 'Camarote (1h)', 3: 'Área VIP (2h)' };
+    const tierName = names[tier] || 'Camarote';
 
     currentBoostRemaining = durations[tier] || 3600;
     currentBoostViews = Math.floor(Math.random() * 8) + 12;
@@ -3802,8 +3802,8 @@ function handlePixPaymentSuccess(data) {
 
     if (rankEl) {
       rankEl.innerHTML = (tier === 3) 
-        ? '👑 REI DA NOITE #1 ABSOLUTO'
-        : (tier === 2 ? '🔥 SUPER CAMAROTE #1' : '⚡ FLASH PISTA #1');
+        ? '👑 ÁREA VIP #1 ABSOLUTO'
+        : (tier === 2 ? '🔥 CAMAROTE #1' : '⚡ PISTA #1');
     }
 
     if (cheerPerk) {
