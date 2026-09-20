@@ -1,4 +1,4 @@
-﻿<div class="tab-page active" style="display: flex; padding-top: 8px;">
+<div class="tab-page active" style="display: flex; padding-top: 8px;">
   <div class="form-intro" style="display: flex; align-items: center; justify-content: space-between;">
     <h1 class="view-title">Editar Perfil</h1>
     <a href="<%= profile_path %>" class="link-switch" style="font-size: 14px;">Cancelar</a>
@@ -15,14 +15,14 @@
     <div class="form-group">
       <%= f.label :bio, "Biografia" %>
       <div class="input-wrap">
-        <%= f.text_area :bio, rows: 3, placeholder: "Conte um pouco sobre vocÃª..." %>
+        <%= f.text_area :bio, rows: 3, placeholder: "Conte um pouco sobre você..." %>
       </div>
     </div>
 
     <div class="form-group">
-      <%= f.label :intentions, "O que vocÃª busca?" %>
+      <%= f.label :intentions, "O que você busca?" %>
       <div class="input-wrap">
-        <%= f.text_field :intentions, placeholder: "Ex: Relacionamento SÃ©rio, Casual, Companhia..." %>
+        <%= f.text_field :intentions, placeholder: "Ex: Relacionamento Sério, Casual, Companhia..." %>
       </div>
     </div>
 
@@ -34,7 +34,7 @@
     </div>
 
     <button type="submit" class="btn-primary" style="margin-top: 10px; height: 50px;">
-      <span>Salvar AlteraÃ§Ãµes</span>
+      <span>Salvar Alterações</span>
     </button>
   <% end %>
 </div>

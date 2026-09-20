@@ -7,7 +7,7 @@
         </span>
         <div>
           <h3 class="control-title">Estou Online Agora</h3>
-          <p class="control-desc">VisÃ­vel no radar e no mural de proximidade</p>
+          <p class="control-desc">Visível no radar e no mural de proximidade</p>
         </div>
       </div>
       
@@ -54,7 +54,7 @@
             </div>
           </div>
           <div class="user-card-footer">
-            <span class="dist-badge">ðŸ“ <%= user.radius_meters %>m</span>
+            <span class="dist-badge">📍 <%= user.radius_meters %>m</span>
             <a href="<%= direct_message_path(user) %>" class="btn-card-chat" onclick="event.stopPropagation()">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
               Conversar
@@ -68,8 +68,8 @@
   <div class="radar-subcontent" id="subtabMural" style="display: none;">
     <div class="mural-chat-box">
       <div class="mural-banner">
-        <span class="mural-badge">ðŸ”¥ Chat Aberto</span>
-        <p class="mural-info">Todos que estÃ£o dentro de <strong id="muralRadiusText"><%= current_user.radius_meters %>m</strong> podem ler e responder livremente aqui!</p>
+        <span class="mural-badge">🔥 Chat Aberto</span>
+        <p class="mural-info">Todos que estão dentro de <strong id="muralRadiusText"><%= current_user.radius_meters %>m</strong> podem ler e responder livremente aqui!</p>
       </div>
       
       <div class="mural-messages-scroll" id="muralMessagesList">

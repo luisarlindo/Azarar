@@ -1,4 +1,4 @@
-﻿<header class="app-topbar">
+<header class="app-topbar">
   <div class="topbar-left">
     <a href="<%= mural_index_path %>">
       <%= image_tag "logo.png", alt: "AZARAR", class: "topbar-logo" %>
@@ -8,7 +8,7 @@
   <div class="topbar-right">
     <div class="online-status-badge <%= current_user.online_now? ? '' : 'offline' %>" id="topbarOnlineBadge" onclick="toggleOnlineBadge()">
       <span class="status-indicator-dot"></span>
-      <span class="status-indicator-text" id="topbarOnlineText"><%= current_user.online_now? ? 'Online' : 'InvisÃ­vel' %></span>
+      <span class="status-indicator-text" id="topbarOnlineText"><%= current_user.online_now? ? 'Online' : 'Invisível' %></span>
     </div>
     
     <a href="<%= direct_messages_path %>" class="topbar-icon-btn" aria-label="Mensagens">
@@ -38,7 +38,7 @@
         text.innerText = 'Online';
       } else {
         badge.classList.add('offline');
-        text.innerText = 'InvisÃ­vel';
+        text.innerText = 'Invisível';
       }
       const chk = document.getElementById('chkOnlineNow');
       if (chk) chk.checked = data.online_now;

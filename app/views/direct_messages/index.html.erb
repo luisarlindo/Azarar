@@ -1,16 +1,16 @@
-﻿<div class="tab-page tab-messages active" style="display: flex;">
+<div class="tab-page tab-messages active" style="display: flex;">
   <div class="messages-header">
     <h2 class="messages-title">Conversas</h2>
   </div>
 
   <a href="<%= mural_index_path %>" class="pinned-mural-card" style="text-decoration: none; color: inherit;">
-    <div class="pinned-icon-wrap">ðŸ”¥</div>
+    <div class="pinned-icon-wrap">🔥</div>
     <div class="pinned-info">
       <div class="pinned-top-row">
         <strong class="pinned-name">Mural do Raio Local</strong>
         <span class="pinned-badge">Ao Vivo</span>
       </div>
-      <p class="pinned-last-msg">Toque para ver o chat aberto da regiÃ£o</p>
+      <p class="pinned-last-msg">Toque para ver o chat aberto da região</p>
     </div>
   </a>
 
@@ -23,7 +23,7 @@
           <div style="flex: 1;">
             <div style="display: flex; justify-content: space-between;">
               <strong style="font-size: 14px;"><%= contact.name %></strong>
-              <span style="font-size: 11px; color: #ff2a7a;">ðŸ“ <%= contact.radius_meters %>m</span>
+              <span style="font-size: 11px; color: #ff2a7a;">📍 <%= contact.radius_meters %>m</span>
             </div>
             <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px;"><%= contact.formatted_username %></p>
           </div>
@@ -31,7 +31,7 @@
       <% end %>
 
       <% if @contacts.empty? %>
-        <p style="font-size: 13px; color: rgba(255,255,255,0.5); text-align: center; padding: 20px 0;">VocÃª ainda nÃ£o tem conversas ativas. ConheÃ§a pessoas no Radar!</p>
+        <p style="font-size: 13px; color: rgba(255,255,255,0.5); text-align: center; padding: 20px 0;">Você ainda não tem conversas ativas. Conheça pessoas no Radar!</p>
       <% end %>
     </div>
 
