@@ -30,35 +30,35 @@ class User < ApplicationRecord
     1 => {
       id: 1,
       name: "Pista",
-      price_cents: 690,
-      price_formatted: "R$ 6,90",
-      duration_minutes: 20,
+      price_cents: 1999,
+      price_formatted: "R$ 19,99",
+      duration_minutes: 30,
       radius_meters: 5_000,
-      badge: "⚡ Pista",
-      aura: "neon-pink",
-      perk: "Prioridade básica no radar"
+      badge: "🔥 PISTA",
+      aura: "neon-green",
+      perk: "30 min no topo + Brindes Ilimitados + Borda Verde Neon"
     },
     2 => {
       id: 2,
       name: "Camarote",
-      price_cents: 1490,
-      price_formatted: "R$ 14,90",
+      price_cents: 2999,
+      price_formatted: "R$ 29,99",
       duration_minutes: 60,
       radius_meters: 10_000,
-      badge: "🔥 Camarote",
-      aura: "fire-gradient",
-      perk: "Destaque + Brindes Ilimitados"
+      badge: "🔥 CAMAROTE",
+      aura: "neon-pink",
+      perk: "1 hora no topo + Brindes Ilimitados + Borda Rosa Vibrante"
     },
     3 => {
       id: 3,
       name: "Área VIP",
-      price_cents: 2990,
-      price_formatted: "R$ 29,90",
+      price_cents: 4999,
+      price_formatted: "R$ 49,99",
       duration_minutes: 120,
       radius_meters: 25_000,
-      badge: "👑 Área VIP",
+      badge: "👑 ÁREA VIP",
       aura: "electric-gold",
-      perk: "Top 1 Absoluto + Brindes Ilimitados"
+      perk: "2 horas no topo + Top 1 Absoluto + Borda Dourada"
     }
   }.freeze
 

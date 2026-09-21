@@ -1649,69 +1649,100 @@
           <p class="boost-callout-desc">Seu perfil será exibido em 1º lugar absoluto no Radar e no Lounge VIP, gerando até <strong>10x mais olhares, brindes e matches imediatos</strong>.</p>
         </div>
 
-        <!-- 3 NÍVEIS ESTRATÉGICOS DE BOOST -->
+        <!-- 3 NÍVEIS ESTRATÉGICOS DE BOOST (PISTA / CAMAROTE / ÁREA VIP) -->
         <div class="boost-tiers-grid" id="boostTiersGrid">
           
-          <!-- TIER 1: PISTA -->
-          <div class="boost-tier-card" id="tierCard1" data-tier="1" onclick="window.azararApp.selectBoostTier(1)">
+          <!-- TIER 1: PISTA (VERDE NEON) -->
+          <div class="boost-tier-card pista-boost-tier" id="tierCard1" data-tier="1" onclick="window.azararApp.selectBoostTier(1)">
             <div class="boost-tier-radio"></div>
             <div class="boost-tier-main">
               <div class="boost-tier-title-row">
-                <h4 class="boost-tier-name">⚡ PISTA</h4>
-                <span class="boost-tier-price">R$ 6,90</span>
+                <div class="boost-header-box">
+                  <span class="boost-top-icon-flame">🔥</span>
+                  <h4 class="boost-tier-name pista-glow">PISTA</h4>
+                </div>
+                <span class="boost-tier-price pista-price">R$ 19,99</span>
               </div>
-              <span class="boost-tier-duration">⏱️ 20 minutos de impulso</span>
+              <span class="boost-tier-sub pista-sub">ENTRE NO JOGO</span>
               <ul class="boost-tier-perks">
-                <li>🎯 Alcance ampliado para <strong>5 km</strong></li>
-                <li>💖 Prioridade acima de perfis comuns</li>
-                <li>✨ Borda neon rosa no avatar do radar</li>
+                <li><span class="feat-bullet">🕒</span> <div><strong>30 minutos</strong> <span class="feat-sub">no topo do raio de alcance</span></div></li>
+                <li><span class="feat-bullet">🎁</span> <div><strong>Brindes ilimitados</strong></div></li>
+                <li><span class="feat-bullet">⭐</span> <div>Borda dos perfis na cor <strong class="text-neon-pista">verde neon</strong> <span class="feat-sub">(diferente dos perfis normais)</span></div></li>
               </ul>
+              <div class="boost-avatar-preview-row">
+                <span class="preview-label">Borda Neon:</span>
+                <div class="boost-mini-avatars">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" class="mini-avatar-pista" alt="Preview Pista 1">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="mini-avatar-pista" alt="Preview Pista 2">
+                  <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100" class="mini-avatar-pista" alt="Preview Pista 3">
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- TIER 2: CAMAROTE (MAIS ESCOLHIDO) -->
-          <div class="boost-tier-card active featured-boost-tier" id="tierCard2" data-tier="2" onclick="window.azararApp.selectBoostTier(2)">
+          <!-- TIER 2: CAMAROTE (ROSA NEON / MAGENTA - MAIS ESCOLHIDO) -->
+          <div class="boost-tier-card camarote-boost-tier active featured-boost-tier" id="tierCard2" data-tier="2" onclick="window.azararApp.selectBoostTier(2)">
             <div class="boost-popular-ribbon">🔥 MAIS ESCOLHIDO</div>
             <div class="boost-tier-radio"></div>
             <div class="boost-tier-main">
               <div class="boost-tier-title-row">
-                <h4 class="boost-tier-name super-glow">🔥 CAMAROTE</h4>
-                <span class="boost-tier-price">R$ 14,90</span>
+                <div class="boost-header-box">
+                  <span class="boost-top-icon-crown">👑</span>
+                  <h4 class="boost-tier-name camarote-glow">CAMAROTE</h4>
+                </div>
+                <span class="boost-tier-price camarote-price">R$ 29,99</span>
               </div>
-              <span class="boost-tier-duration">⏱️ 1 Hora (60 min) de destaque</span>
+              <span class="boost-tier-sub camarote-sub">MAIS DESTAQUE, MAIS CHANCES</span>
               <ul class="boost-tier-perks">
-                <li>🚀 Alcance metropolitano de <strong>10 km</strong></li>
-                <li>👑 Fica acima de todos os boosts de 20 min</li>
-                <li>🥂 <strong>Brindes 🥂 Ilimitados</strong> durante o boost</li>
-                <li>💜 Aura degradê roxo/fogo e badge especial</li>
+                <li><span class="feat-bullet">🕒</span> <div><strong>1 hora</strong> <span class="feat-sub">no topo do raio de alcance</span></div></li>
+                <li><span class="feat-bullet">⭐</span> <div>Borda dos perfis na cor <strong class="text-neon-camarote">rosa vibrante</strong> <span class="feat-sub">(diferente da pista)</span></div></li>
+                <li><span class="feat-bullet">🥂</span> <div><strong>Brindes ilimitados</strong></div></li>
               </ul>
+              <div class="boost-avatar-preview-row">
+                <span class="preview-label">Borda Rosa:</span>
+                <div class="boost-mini-avatars">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" class="mini-avatar-camarote" alt="Preview Camarote 1">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="mini-avatar-camarote" alt="Preview Camarote 2">
+                  <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100" class="mini-avatar-camarote" alt="Preview Camarote 3">
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- TIER 3: ÁREA VIP (TOP 1 SUPREMO) -->
-          <div class="boost-tier-card gold-boost-tier" id="tierCard3" data-tier="3" onclick="window.azararApp.selectBoostTier(3)">
+          <!-- TIER 3: ÁREA VIP (DOURADO / OURO NEON - TOP 1 SUPREMO) -->
+          <div class="boost-tier-card vip-boost-tier gold-boost-tier" id="tierCard3" data-tier="3" onclick="window.azararApp.selectBoostTier(3)">
             <div class="boost-gold-ribbon">👑 TOP 1 SUPREMO</div>
             <div class="boost-tier-radio"></div>
             <div class="boost-tier-main">
               <div class="boost-tier-title-row">
-                <h4 class="boost-tier-name king-glow">👑 ÁREA VIP</h4>
-                <span class="boost-tier-price">R$ 29,90</span>
+                <div class="boost-header-box">
+                  <span class="boost-top-icon-crown-gold">👑</span>
+                  <h4 class="boost-tier-name vip-glow">ÁREA VIP</h4>
+                </div>
+                <span class="boost-tier-price vip-price">R$ 49,99</span>
               </div>
-              <span class="boost-tier-duration">⏱️ 2 Horas (120 min) de domínio</span>
+              <span class="boost-tier-sub vip-sub">NO TOPO SEM LIMITES</span>
               <ul class="boost-tier-perks">
-                <li>🎯 Alcance máximo de <strong>25 km</strong></li>
-                <li>🥇 <strong>Prioridade Máxima Absoluta</strong> (Topo #1 sempre)</li>
-                <li>🥂 <strong>Brindes Ilimitados</strong> + Destaque no Mural</li>
-                <li>⚡ Notificação de radar para solteiros na área</li>
+                <li><span class="feat-bullet">🕒</span> <div><strong>2 horas</strong> <span class="feat-sub">no topo do raio de alcance</span></div></li>
+                <li><span class="feat-bullet">⭐</span> <div>Borda dos perfis na cor <strong class="text-neon-vip">dourada</strong> <span class="feat-sub">(exclusiva da Área VIP)</span></div></li>
+                <li><span class="feat-bullet">🥇</span> <div><strong>Prioridade máxima absoluta</strong> <span class="feat-sub">(Topo #1 sempre)</span></div></li>
               </ul>
+              <div class="boost-avatar-preview-row">
+                <span class="preview-label">Borda Dourada:</span>
+                <div class="boost-mini-avatars">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" class="mini-avatar-vip" alt="Preview VIP 1">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="mini-avatar-vip" alt="Preview VIP 2">
+                  <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100" class="mini-avatar-vip" alt="Preview VIP 3">
+                </div>
+              </div>
             </div>
           </div>
 
         </div>
 
         <div class="boost-pricing-box">
-          <button type="button" class="btn-primary btn-activate-boost" id="btnActivateFlashBoost" onclick="window.azararApp.confirmActivateBoost()">
-            🚀 Ativar Camarote (R$ 14,90)
+          <button type="button" class="btn-primary btn-activate-boost btn-camarote-boost" id="btnActivateFlashBoost" onclick="window.azararApp.confirmActivateBoost()">
+            🔥 Ativar Camarote (R$ 29,99)
           </button>
           <span class="boost-guarantee-note">🔒 Ativação instantânea com Pix ou Cartão</span>
         </div>

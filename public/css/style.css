@@ -9710,20 +9710,87 @@ html, body {
   transform: translateY(-2px);
 }
 
-.boost-tier-card.active {
-  background: linear-gradient(145deg, rgba(35, 14, 52, 0.95), rgba(18, 9, 28, 0.98));
-  border-color: #ff2a7a;
-  box-shadow: 0 0 20px rgba(255, 42, 122, 0.35), inset 0 0 12px rgba(255, 42, 122, 0.1);
+/* --- TIER 1: PISTA (VERDE NEON) --- */
+.boost-tier-card.pista-boost-tier {
+  border: 1.5px solid rgba(0, 255, 136, 0.25);
+  background: rgba(6, 26, 18, 0.75);
 }
 
+.boost-tier-card.pista-boost-tier:hover {
+  background: rgba(8, 34, 22, 0.9);
+  border-color: rgba(0, 255, 136, 0.55);
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.2);
+  transform: translateY(-2px);
+}
+
+.boost-tier-card.pista-boost-tier.active {
+  background: linear-gradient(155deg, rgba(8, 36, 22, 0.96), rgba(5, 20, 14, 0.98)) !important;
+  border-color: #00ff88 !important;
+  box-shadow: 0 0 24px rgba(0, 255, 136, 0.45), inset 0 0 12px rgba(0, 255, 136, 0.15) !important;
+}
+
+.boost-tier-card.pista-boost-tier.active .boost-tier-radio {
+  border-color: #00ff88 !important;
+  background: #00ff88 !important;
+  box-shadow: 0 0 10px #00ff88 !important;
+}
+
+/* --- TIER 2: CAMAROTE (ROSA NEON / MAGENTA) --- */
+.boost-tier-card.camarote-boost-tier,
+.boost-tier-card.featured-boost-tier {
+  border: 1.5px solid rgba(255, 0, 127, 0.25);
+  background: rgba(30, 8, 26, 0.75);
+}
+
+.boost-tier-card.camarote-boost-tier:hover,
+.boost-tier-card.featured-boost-tier:hover {
+  background: rgba(40, 10, 34, 0.9);
+  border-color: rgba(255, 0, 127, 0.55);
+  box-shadow: 0 0 16px rgba(255, 0, 127, 0.25);
+  transform: translateY(-2px);
+}
+
+.boost-tier-card.camarote-boost-tier.active,
 .boost-tier-card.featured-boost-tier.active {
-  border-color: #f43f5e;
-  box-shadow: 0 0 24px rgba(244, 63, 94, 0.4), inset 0 0 14px rgba(168, 85, 247, 0.2);
+  background: linear-gradient(155deg, rgba(42, 10, 32, 0.96), rgba(20, 8, 22, 0.98)) !important;
+  border-color: #ff007f !important;
+  box-shadow: 0 0 24px rgba(255, 0, 127, 0.45), inset 0 0 12px rgba(255, 0, 127, 0.15) !important;
 }
 
-.boost-tier-card.gold-boost-tier.active {
-  border-color: #fbbf24;
-  box-shadow: 0 0 26px rgba(251, 191, 36, 0.45), inset 0 0 14px rgba(251, 191, 36, 0.15);
+.boost-tier-card.camarote-boost-tier.active .boost-tier-radio,
+.boost-tier-card.featured-boost-tier.active .boost-tier-radio {
+  border-color: #ff007f !important;
+  background: #ff007f !important;
+  box-shadow: 0 0 10px #ff007f !important;
+}
+
+/* --- TIER 3: ÁREA VIP (DOURADO / OURO NEON) --- */
+.boost-tier-card.gold-boost-tier,
+.boost-tier-card.vip-boost-tier {
+  border: 1.5px solid rgba(251, 191, 36, 0.3);
+  background: rgba(30, 22, 6, 0.75);
+}
+
+.boost-tier-card.gold-boost-tier:hover,
+.boost-tier-card.vip-boost-tier:hover {
+  background: rgba(42, 30, 8, 0.9);
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.3);
+  transform: translateY(-2px);
+}
+
+.boost-tier-card.gold-boost-tier.active,
+.boost-tier-card.vip-boost-tier.active {
+  background: linear-gradient(155deg, rgba(42, 28, 8, 0.96), rgba(22, 14, 6, 0.98)) !important;
+  border-color: #fbbf24 !important;
+  box-shadow: 0 0 26px rgba(251, 191, 36, 0.5), inset 0 0 14px rgba(251, 191, 36, 0.2) !important;
+}
+
+.boost-tier-card.gold-boost-tier.active .boost-tier-radio,
+.boost-tier-card.vip-boost-tier.active .boost-tier-radio {
+  border-color: #fbbf24 !important;
+  background: #fbbf24 !important;
+  box-shadow: 0 0 10px #fbbf24 !important;
 }
 
 .boost-tier-card.featured-boost-tier,
@@ -9740,14 +9807,15 @@ html, body {
   position: absolute;
   top: 0;
   right: 0;
-  background: linear-gradient(135deg, #f43f5e, #ec4899);
+  background: linear-gradient(135deg, #ff007f, #ff2a7a);
   color: #fff;
   font-size: 8.5px;
   font-weight: 900;
   padding: 3px 10px;
   border-bottom-left-radius: 10px;
   letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgba(244, 63, 94, 0.5);
+  box-shadow: 0 2px 10px rgba(255, 0, 127, 0.5);
+  z-index: 2;
 }
 
 .boost-gold-ribbon {
@@ -9761,7 +9829,8 @@ html, body {
   padding: 3px 10px;
   border-bottom-left-radius: 10px;
   letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.6);
+  box-shadow: 0 2px 10px rgba(251, 191, 36, 0.6);
+  z-index: 2;
 }
 
 .boost-tier-radio {
@@ -9773,18 +9842,6 @@ html, body {
   flex-shrink: 0;
   transition: all 0.2s ease;
   position: relative;
-}
-
-.boost-tier-card.active .boost-tier-radio {
-  border-color: #ff2a7a;
-  background: #ff2a7a;
-  box-shadow: 0 0 8px #ff2a7a;
-}
-
-.boost-tier-card.gold-boost-tier.active .boost-tier-radio {
-  border-color: #fbbf24;
-  background: #fbbf24;
-  box-shadow: 0 0 8px #fbbf24;
 }
 
 .boost-tier-main {
@@ -9806,16 +9863,48 @@ html, body {
   margin: 0;
 }
 
-.boost-tier-name.super-glow {
-  background: linear-gradient(135deg, #ff2a7a, #f43f5e, #fbbf24);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.boost-tier-name.pista-glow {
+  color: #00ff88 !important;
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.7) !important;
 }
 
+.boost-tier-name.camarote-glow,
+.boost-tier-name.super-glow {
+  color: #ff007f !important;
+  text-shadow: 0 0 10px rgba(255, 0, 127, 0.7) !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: initial !important;
+}
+
+.boost-tier-name.vip-glow,
 .boost-tier-name.king-glow {
-  background: linear-gradient(135deg, #fbbf24, #f59e0b, #fef08a);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #fbbf24 !important;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.8) !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: initial !important;
+}
+
+.boost-tier-sub {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.boost-tier-sub.pista-sub {
+  color: #10b981;
+}
+
+.boost-tier-sub.camarote-sub {
+  color: #ff5294;
+}
+
+.boost-tier-sub.vip-sub {
+  color: #fbbf24;
 }
 
 .boost-tier-price {
@@ -9832,19 +9921,169 @@ html, body {
   margin-bottom: 6px;
 }
 
+/* Mini Avatars Preview */
+.boost-avatar-preview-row {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.boost-mini-avatars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.boost-mini-avatars img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.mini-avatar-pista {
+  border: 2px solid #00ff88 !important;
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.8) !important;
+}
+
+.mini-avatar-camarote {
+  border: 2px solid #ff007f !important;
+  box-shadow: 0 0 8px rgba(255, 0, 127, 0.8) !important;
+}
+
+.mini-avatar-vip {
+  border: 2px solid #fbbf24 !important;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8) !important;
+}
+
+/* Dynamic Buttons for Boost Tiers */
+.btn-activate-boost.btn-pista-boost {
+  background: linear-gradient(135deg, #00e676, #00c853, #10b981) !important;
+  box-shadow: 0 0 24px rgba(0, 230, 118, 0.5) !important;
+  color: #032010 !important;
+  font-weight: 900 !important;
+}
+
+.btn-activate-boost.btn-camarote-boost {
+  background: linear-gradient(135deg, #ff007f, #ff2a7a, #f43f5e) !important;
+  box-shadow: 0 0 24px rgba(255, 0, 127, 0.5) !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+}
+
+.btn-activate-boost.btn-vip-boost {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24, #d97706) !important;
+  box-shadow: 0 0 26px rgba(251, 191, 36, 0.6) !important;
+  color: #1a0f00 !important;
+  font-weight: 900 !important;
+}
+
+.boost-header-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.boost-top-icon-flame {
+  font-size: 15px;
+  filter: drop-shadow(0 0 6px rgba(0, 255, 136, 0.8));
+}
+
+.boost-top-icon-crown {
+  font-size: 15px;
+  filter: drop-shadow(0 0 6px rgba(255, 0, 127, 0.8));
+}
+
+.boost-top-icon-crown-gold {
+  font-size: 15px;
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.8));
+}
+
+.text-neon-pista {
+  color: #00ff88 !important;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(0, 255, 136, 0.6);
+}
+
+.text-neon-camarote {
+  color: #ff007f !important;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(255, 0, 127, 0.6);
+}
+
+.text-neon-vip {
+  color: #fbbf24 !important;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.6);
+}
+
+.pista-price {
+  color: #00ff88 !important;
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.camarote-price {
+  color: #ff007f !important;
+  text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+}
+
+.vip-price {
+  color: #fbbf24 !important;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.feat-bullet {
+  font-size: 12.5px;
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+
+.feat-sub {
+  display: block;
+  font-size: 9.5px;
+  color: #94a3b8;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.preview-label {
+  font-size: 9px;
+  color: #94a3b8;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
 .boost-tier-perks {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 6px 0 0 0;
   font-size: 11px;
   color: #cbd5e1;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
 }
 
 .boost-tier-perks li {
   line-height: 1.3;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.boost-pricing-box {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(20, 7, 34, 0) 0%, rgba(20, 7, 34, 0.95) 20%, #140722 100%);
+  padding: 10px 0 4px;
+  margin-top: 8px;
+  z-index: 10;
+  backdrop-filter: blur(8px);
 }
 
 .boost-guarantee-note {
@@ -9929,6 +10168,107 @@ html, body {
 @keyframes pulseDot {
   from { transform: scale(0.8); opacity: 0.6; }
   to { transform: scale(1.3); opacity: 1; }
+}
+
+/* Tier Theming for Live Boost HUD */
+.az-boost-live-hud.tier-pista {
+  border-color: #00ff88 !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.8), 0 0 22px rgba(0, 255, 136, 0.35) !important;
+}
+
+.az-boost-live-hud.tier-pista .hud-rank-badge {
+  border-color: rgba(0, 255, 136, 0.4) !important;
+  color: #00ff88 !important;
+  background: rgba(0, 255, 136, 0.15) !important;
+}
+
+.az-boost-live-hud.tier-pista .hud-timer-badge {
+  border-color: rgba(0, 255, 136, 0.4) !important;
+  color: #00ff88 !important;
+  background: rgba(0, 255, 136, 0.15) !important;
+}
+
+.az-boost-live-hud.tier-pista .hud-pulse-dot {
+  background: #00ff88 !important;
+  box-shadow: 0 0 8px #00ff88 !important;
+}
+
+.az-boost-live-hud.tier-camarote {
+  border-color: #ff007f !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.8), 0 0 22px rgba(255, 0, 127, 0.35) !important;
+}
+
+.az-boost-live-hud.tier-camarote .hud-rank-badge {
+  border-color: rgba(255, 0, 127, 0.4) !important;
+  color: #ff007f !important;
+  background: rgba(255, 0, 127, 0.15) !important;
+}
+
+.az-boost-live-hud.tier-camarote .hud-timer-badge {
+  border-color: rgba(255, 0, 127, 0.4) !important;
+  color: #ff007f !important;
+  background: rgba(255, 0, 127, 0.15) !important;
+}
+
+.az-boost-live-hud.tier-camarote .hud-pulse-dot {
+  background: #ff007f !important;
+  box-shadow: 0 0 8px #ff007f !important;
+}
+
+.az-boost-live-hud.tier-vip {
+  border-color: #fbbf24 !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.8), 0 0 22px rgba(251, 191, 36, 0.35) !important;
+}
+
+.az-boost-live-hud.tier-vip .hud-rank-badge {
+  border-color: rgba(251, 191, 36, 0.4) !important;
+  color: #fbbf24 !important;
+  background: rgba(251, 191, 36, 0.15) !important;
+}
+
+.az-boost-live-hud.tier-vip .hud-timer-badge {
+  border-color: rgba(251, 191, 36, 0.4) !important;
+  color: #fbbf24 !important;
+  background: rgba(251, 191, 36, 0.15) !important;
+}
+
+.az-boost-live-hud.tier-vip .hud-pulse-dot {
+  background: #fbbf24 !important;
+  box-shadow: 0 0 8px #fbbf24 !important;
+}
+
+/* Radar Row Boosted States */
+.az-nearby-row.boosted-rank-1.boosted-pista {
+  border: 1.5px solid rgba(0, 255, 136, 0.6) !important;
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.3) !important;
+}
+
+.az-nearby-row.boosted-rank-1.boosted-camarote {
+  border: 1.5px solid rgba(255, 0, 127, 0.6) !important;
+  box-shadow: 0 0 16px rgba(255, 0, 127, 0.3) !important;
+}
+
+.az-nearby-row.boosted-rank-1.boosted-vip {
+  border: 1.5px solid rgba(251, 191, 36, 0.6) !important;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.35) !important;
+}
+
+.crown-badge-inline.badge-pista {
+  background: rgba(0, 255, 136, 0.2) !important;
+  border-color: #00ff88 !important;
+  color: #00ff88 !important;
+}
+
+.crown-badge-inline.badge-camarote {
+  background: rgba(255, 0, 127, 0.2) !important;
+  border-color: #ff007f !important;
+  color: #ff007f !important;
+}
+
+.crown-badge-inline.badge-vip {
+  background: rgba(251, 191, 36, 0.2) !important;
+  border-color: #fbbf24 !important;
+  color: #fbbf24 !important;
 }
 
 .hud-body {

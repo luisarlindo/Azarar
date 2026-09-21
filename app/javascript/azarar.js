@@ -3285,12 +3285,28 @@
       const statusText = idx === 1 ? 'Curtiu você 💖' : (u.vibe || (idx === 3 ? 'Novo por aqui 🔷' : 'Online agora'));
       const statusClass = idx === 1 ? 'pink' : (u.verified ? 'cyan' : 'green');
       const isTopBoosted = (idx === 0 && currentBoostRemaining > 0);
-      const crownHtml = isTopBoosted ? '<span class="crown-badge-inline">👑 Top 1</span>' : '';
-      const rowBoostClass = isTopBoosted ? 'boosted-rank-1' : '';
+      let tierRowClass = '';
+      let tierAvatarClass = '';
+      let crownHtml = '';
+      if (isTopBoosted) {
+        if (selectedBoostTier === 1) {
+          tierRowClass = 'boosted-rank-1 boosted-pista';
+          tierAvatarClass = 'mini-avatar-pista';
+          crownHtml = '<span class="crown-badge-inline badge-pista">🔥 Pista #1</span>';
+        } else if (selectedBoostTier === 3) {
+          tierRowClass = 'boosted-rank-1 boosted-vip';
+          tierAvatarClass = 'mini-avatar-vip';
+          crownHtml = '<span class="crown-badge-inline badge-vip">👑 Área VIP #1</span>';
+        } else {
+          tierRowClass = 'boosted-rank-1 boosted-camarote';
+          tierAvatarClass = 'mini-avatar-camarote';
+          crownHtml = '<span class="crown-badge-inline badge-camarote">🔥 Camarote #1</span>';
+        }
+      }
       return `
-        <div class="az-nearby-row ${rowBoostClass}" onclick="window.azararApp.openDirectChat('${u.id}')" title="Conversar com ${firstName}">
+        <div class="az-nearby-row ${tierRowClass}" onclick="window.azararApp.openDirectChat('${u.id}')" title="Conversar com ${firstName}">
           <div class="az-nearby-avatar-wrap">
-            <img src="${u.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'}" alt="${firstName}" />
+            <img src="${u.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'}" class="${tierAvatarClass}" alt="${firstName}" />
             <span class="az-nearby-green-dot"></span>
           </div>
           <div class="az-nearby-info">
@@ -3459,12 +3475,16 @@
 
     const btn = document.getElementById('btnActivateFlashBoost');
     if (btn) {
+      btn.classList.remove('btn-pista-boost', 'btn-camarote-boost', 'btn-vip-boost');
       if (selectedBoostTier === 1) {
-        btn.textContent = '🚀 Ativar Pista (R$ 6,90)';
+        btn.classList.add('btn-pista-boost');
+        btn.innerHTML = '🔥 Ativar Pista (R$ 19,99)';
       } else if (selectedBoostTier === 3) {
-        btn.textContent = '👑 Ativar Área VIP (R$ 29,90)';
+        btn.classList.add('btn-vip-boost');
+        btn.innerHTML = '👑 Ativar Área VIP (R$ 49,99)';
       } else {
-        btn.textContent = '🔥 Ativar Camarote (R$ 14,90)';
+        btn.classList.add('btn-camarote-boost');
+        btn.innerHTML = '🔥 Ativar Camarote (R$ 29,99)';
       }
     }
   }
@@ -3538,9 +3558,9 @@ function openPixPaymentModal(payment, isSandbox = true) {
   if (planDescEl) {
     if (payment.item_type === 'boost') {
       const descriptions = {
-        '1': '⚡ 20 min no topo • Raio 5km • Destaque rosa neon',
-        '2': '🔥 1 hora no topo • Raio 10km • Brindes Ilimitados',
-        '3': '👑 2 horas no topo • Raio 25km • Top 1 Absoluto'
+        '1': '🔥 30 min no topo • Brindes ilimitados • Borda Verde Neon',
+        '2': '🔥 1 hora no topo • Brindes ilimitados • Borda Rosa Vibrante',
+        '3': '👑 2 horas no topo • Top 1 Absoluto • Borda Dourada'
       };
       planDescEl.textContent = descriptions[payment.tier] || 'Destaque prioritário no Radar e Lounge VIP';
     } else if (payment.item_type === 'overboost') {
@@ -3707,7 +3727,7 @@ function handlePixPaymentSuccess(data) {
 
     if (currentPaymentItemType === 'boost') {
       const tier = parseInt(currentPaymentTier, 10) || 2;
-      const durations = { 1: 20 * 60, 2: 60 * 60, 3: 120 * 60 };
+      const durations = { 1: 30 * 60, 2: 60 * 60, 3: 120 * 60 };
       currentBoostRemaining = durations[tier] || 3600;
       currentBoostViews = Math.floor(Math.random() * 8) + 14;
 
@@ -3751,8 +3771,8 @@ function handlePixPaymentSuccess(data) {
 
     if (navigator.vibrate) navigator.vibrate([40, 70, 40, 70]);
 
-    const durations = { 1: 20 * 60, 2: 60 * 60, 3: 120 * 60 };
-    const names = { 1: 'Pista (20 min)', 2: 'Camarote (1h)', 3: 'Área VIP (2h)' };
+    const durations = { 1: 30 * 60, 2: 60 * 60, 3: 120 * 60 };
+    const names = { 1: 'Pista (30 min)', 2: 'Camarote (1h)', 3: 'Área VIP (2h)' };
     const tierName = names[tier] || 'Camarote';
 
     currentBoostRemaining = durations[tier] || 3600;
@@ -3790,6 +3810,10 @@ function handlePixPaymentSuccess(data) {
     if (!hud) return;
 
     hud.style.display = 'block';
+    hud.classList.remove('tier-pista', 'tier-camarote', 'tier-vip');
+    if (tier === 1) hud.classList.add('tier-pista');
+    else if (tier === 3) hud.classList.add('tier-vip');
+    else hud.classList.add('tier-camarote');
 
     const rankEl = document.getElementById('hudRankPosition');
     const viewsEl = document.getElementById('hudViewsCount');
@@ -3803,11 +3827,11 @@ function handlePixPaymentSuccess(data) {
     if (rankEl) {
       rankEl.innerHTML = (tier === 3) 
         ? '👑 ÁREA VIP #1 ABSOLUTO'
-        : (tier === 2 ? '🔥 CAMAROTE #1' : '⚡ PISTA #1');
+        : (tier === 2 ? '🔥 CAMAROTE #1' : '🔥 PISTA #1');
     }
 
     if (cheerPerk) {
-      cheerPerk.textContent = (tier >= 2) ? '🥂 Brindes Ilimitados' : '🥂 10 Brindes Extras';
+      cheerPerk.textContent = '🥂 Brindes Ilimitados';
     }
 
     if (reachPerk) {
