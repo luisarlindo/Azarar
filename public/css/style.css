@@ -9683,154 +9683,340 @@ html, body {
   margin-bottom: 4px;
 }
 
-.boost-tiers-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 14px 0;
+/* ==========================================================================
+   LATERAL 3-COLUMN FLASH BOOST LAYOUT (MATCHING REFERENCE DESIGN)
+   ========================================================================== */
+
+.flash-boost-sheet {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
 }
 
-.boost-tier-card {
+.boost-hero-graphic {
+  text-align: center;
+  padding: 2px 8px 8px;
+}
+
+.boost-hero-graphic .boost-icon-pulse {
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.boost-hero-graphic .boost-callout-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 2px 0;
+}
+
+.boost-hero-graphic .boost-callout-desc {
+  font-size: 9.5px;
+  color: #94a3b8;
+  margin: 0 auto;
+  max-width: 320px;
+  line-height: 1.3;
+}
+
+/* 3-Column Lateral Grid */
+.boost-tiers-grid.lateral-boost-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  margin: 8px 0 10px 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.boost-tiers-grid.lateral-boost-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Base Lateral Column Card */
+.boost-tier-col-card {
   position: relative;
+  flex: 1 1 0;
+  min-width: 105px;
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background: rgba(18, 9, 28, 0.75);
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 12px 14px;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 18px;
+  padding: 12px 5px 10px;
+  text-align: center;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
   overflow: hidden;
 }
 
-.boost-tier-card:hover {
-  background: rgba(26, 12, 40, 0.9);
-  border-color: rgba(255, 42, 122, 0.5);
+.boost-tier-col-card:hover {
   transform: translateY(-2px);
 }
 
 /* --- TIER 1: PISTA (AZUL NEON) --- */
-.boost-tier-card.pista-boost-tier {
-  border: 1.5px solid rgba(0, 210, 255, 0.28);
-  background: rgba(6, 20, 36, 0.75);
+.boost-tier-col-card.pista-boost-tier {
+  border: 1.5px solid rgba(0, 210, 255, 0.4);
+  background: linear-gradient(180deg, rgba(8, 26, 46, 0.95) 0%, rgba(4, 14, 26, 0.98) 100%);
+  box-shadow: 0 0 14px rgba(0, 210, 255, 0.18), inset 0 0 12px rgba(0, 210, 255, 0.08);
 }
 
-.boost-tier-card.pista-boost-tier:hover {
-  background: rgba(8, 28, 48, 0.9);
-  border-color: rgba(0, 210, 255, 0.55);
-  box-shadow: 0 0 16px rgba(0, 210, 255, 0.25);
-  transform: translateY(-2px);
-}
-
-.boost-tier-card.pista-boost-tier.active {
-  background: linear-gradient(155deg, rgba(8, 28, 52, 0.96), rgba(5, 16, 32, 0.98)) !important;
+.boost-tier-col-card.pista-boost-tier:hover,
+.boost-tier-col-card.pista-boost-tier.active {
   border-color: #00d2ff !important;
-  box-shadow: 0 0 24px rgba(0, 210, 255, 0.45), inset 0 0 12px rgba(0, 210, 255, 0.15) !important;
-}
-
-.boost-tier-card.pista-boost-tier.active .boost-tier-radio {
-  border-color: #00d2ff !important;
-  background: #00d2ff !important;
-  box-shadow: 0 0 10px #00d2ff !important;
-}
-
-/* --- TIER 2: CAMAROTE (ROSA NEON / MAGENTA) --- */
-.boost-tier-card.camarote-boost-tier,
-.boost-tier-card.featured-boost-tier {
-  border: 1.5px solid rgba(255, 0, 127, 0.25);
-  background: rgba(30, 8, 26, 0.75);
-}
-
-.boost-tier-card.camarote-boost-tier:hover,
-.boost-tier-card.featured-boost-tier:hover {
-  background: rgba(40, 10, 34, 0.9);
-  border-color: rgba(255, 0, 127, 0.55);
-  box-shadow: 0 0 16px rgba(255, 0, 127, 0.25);
+  box-shadow: 0 0 22px rgba(0, 210, 255, 0.55), inset 0 0 14px rgba(0, 210, 255, 0.18) !important;
   transform: translateY(-2px);
 }
 
-.boost-tier-card.camarote-boost-tier.active,
-.boost-tier-card.featured-boost-tier.active {
-  background: linear-gradient(155deg, rgba(42, 10, 32, 0.96), rgba(20, 8, 22, 0.98)) !important;
+/* --- TIER 2: CAMAROTE (ROSA NEON) --- */
+.boost-tier-col-card.camarote-boost-tier {
+  border: 1.5px solid rgba(255, 0, 127, 0.4);
+  background: linear-gradient(180deg, rgba(38, 8, 30, 0.95) 0%, rgba(18, 4, 16, 0.98) 100%);
+  box-shadow: 0 0 14px rgba(255, 0, 127, 0.18), inset 0 0 12px rgba(255, 0, 127, 0.08);
+}
+
+.boost-tier-col-card.camarote-boost-tier:hover,
+.boost-tier-col-card.camarote-boost-tier.active {
   border-color: #ff007f !important;
-  box-shadow: 0 0 24px rgba(255, 0, 127, 0.45), inset 0 0 12px rgba(255, 0, 127, 0.15) !important;
-}
-
-.boost-tier-card.camarote-boost-tier.active .boost-tier-radio,
-.boost-tier-card.featured-boost-tier.active .boost-tier-radio {
-  border-color: #ff007f !important;
-  background: #ff007f !important;
-  box-shadow: 0 0 10px #ff007f !important;
-}
-
-/* --- TIER 3: ÁREA VIP (DOURADO / OURO NEON) --- */
-.boost-tier-card.gold-boost-tier,
-.boost-tier-card.vip-boost-tier {
-  border: 1.5px solid rgba(251, 191, 36, 0.3);
-  background: rgba(30, 22, 6, 0.75);
-}
-
-.boost-tier-card.gold-boost-tier:hover,
-.boost-tier-card.vip-boost-tier:hover {
-  background: rgba(42, 30, 8, 0.9);
-  border-color: rgba(251, 191, 36, 0.65);
-  box-shadow: 0 0 18px rgba(251, 191, 36, 0.3);
+  box-shadow: 0 0 22px rgba(255, 0, 127, 0.55), inset 0 0 14px rgba(255, 0, 127, 0.18) !important;
   transform: translateY(-2px);
 }
 
-.boost-tier-card.gold-boost-tier.active,
-.boost-tier-card.vip-boost-tier.active {
-  background: linear-gradient(155deg, rgba(42, 28, 8, 0.96), rgba(22, 14, 6, 0.98)) !important;
+/* --- TIER 3: ÁREA VIP (DOURADO NEON) --- */
+.boost-tier-col-card.vip-boost-tier {
+  border: 1.5px solid rgba(251, 191, 36, 0.45);
+  background: linear-gradient(180deg, rgba(38, 28, 6, 0.95) 0%, rgba(18, 12, 3, 0.98) 100%);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.18), inset 0 0 12px rgba(251, 191, 36, 0.08);
+}
+
+.boost-tier-col-card.vip-boost-tier:hover,
+.boost-tier-col-card.vip-boost-tier.active {
   border-color: #fbbf24 !important;
-  box-shadow: 0 0 26px rgba(251, 191, 36, 0.5), inset 0 0 14px rgba(251, 191, 36, 0.2) !important;
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.55), inset 0 0 14px rgba(251, 191, 36, 0.18) !important;
+  transform: translateY(-2px);
 }
 
-.boost-tier-card.gold-boost-tier.active .boost-tier-radio,
-.boost-tier-card.vip-boost-tier.active .boost-tier-radio {
-  border-color: #fbbf24 !important;
-  background: #fbbf24 !important;
-  box-shadow: 0 0 10px #fbbf24 !important;
-}
-
-.boost-tier-card.featured-boost-tier,
-.boost-tier-card.gold-boost-tier {
-  padding-top: 14px !important;
-}
-
-.boost-tier-card.featured-boost-tier .boost-tier-title-row,
-.boost-tier-card.gold-boost-tier .boost-tier-title-row {
-  margin-top: 12px !important;
-}
-
-.boost-popular-ribbon {
+/* Ribbons / Badges */
+.boost-col-badge-pop {
   position: absolute;
   top: 0;
-  right: 0;
+  left: 50%;
+  transform: translateX(-50%);
   background: linear-gradient(135deg, #ff007f, #ff2a7a);
   color: #fff;
-  font-size: 8.5px;
+  font-size: 6px;
   font-weight: 900;
-  padding: 3px 10px;
-  border-bottom-left-radius: 10px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 10px rgba(255, 0, 127, 0.5);
-  z-index: 2;
+  padding: 2px 6px;
+  border-radius: 0 0 6px 6px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 6px rgba(255, 0, 127, 0.5);
+  z-index: 3;
 }
 
-.boost-gold-ribbon {
+.boost-col-badge-vip {
   position: absolute;
   top: 0;
-  right: 0;
+  left: 50%;
+  transform: translateX(-50%);
   background: linear-gradient(135deg, #f59e0b, #fbbf24);
   color: #1a0f00;
-  font-size: 8.5px;
+  font-size: 6px;
   font-weight: 900;
-  padding: 3px 10px;
-  border-bottom-left-radius: 10px;
+  padding: 2px 6px;
+  border-radius: 0 0 6px 6px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 6px rgba(251, 191, 36, 0.6);
+  z-index: 3;
+}
+
+/* Card Header Section */
+.boost-col-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.boost-col-icon {
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.boost-icon-pista {
+  filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.9));
+}
+
+.boost-icon-camarote {
+  filter: drop-shadow(0 0 8px rgba(255, 0, 127, 0.9));
+}
+
+.boost-icon-vip {
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.9));
+}
+
+.boost-col-title {
+  font-size: 11px;
+  font-weight: 900;
   letter-spacing: 0.5px;
-  box-shadow: 0 2px 10px rgba(251, 191, 36, 0.6);
-  z-index: 2;
+  margin: 0 0 1px 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.boost-col-sub {
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  opacity: 0.9;
+  line-height: 1.15;
+  display: block;
+}
+
+/* Perks List */
+.boost-col-perks {
+  list-style: none;
+  padding: 0;
+  margin: 5px 0 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.boost-col-perks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 7.5px;
+  line-height: 1.22;
+  color: #e2e8f0;
+}
+
+.col-perk-ico {
+  font-size: 8px;
+  flex-shrink: 0;
+  line-height: 1.1;
+  margin-top: 0.5px;
+}
+
+.col-perk-content {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.col-perk-sub {
+  display: block;
+  font-size: 6.5px;
+  color: #94a3b8;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* Avatars Row */
+.boost-col-avatars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  margin: 4px 0 6px 0;
+}
+
+.boost-col-avatars img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Pricing Row */
+.boost-col-pricing {
+  margin: 3px 0 6px 0;
+  text-align: center;
+}
+
+.boost-col-price {
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.boost-col-unit {
+  font-size: 7px;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: lowercase;
+  margin-top: 1px;
+}
+
+/* Action Pill Buttons */
+.btn-col-action {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 2px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.btn-pista-pill {
+  background: linear-gradient(135deg, #00d2ff, #00b4d8);
+  color: #021a2d;
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.45);
+}
+
+.btn-pista-pill:hover,
+.btn-pista-pill:active {
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.85);
+  transform: scale(1.02);
+}
+
+.btn-camarote-pill {
+  background: linear-gradient(135deg, #ff007f, #ff2a7a);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 0, 127, 0.45);
+}
+
+.btn-camarote-pill:hover,
+.btn-camarote-pill:active {
+  box-shadow: 0 0 16px rgba(255, 0, 127, 0.85);
+  transform: scale(1.02);
+}
+
+.btn-vip-pill {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #1e1302;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+}
+
+.btn-vip-pill:hover,
+.btn-vip-pill:active {
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.85);
+  transform: scale(1.02);
+}
+
+.lateral-bottom-box {
+  margin-top: 4px !important;
+  padding: 4px 0 2px !important;
+  text-align: center;
 }
 
 .boost-tier-radio {

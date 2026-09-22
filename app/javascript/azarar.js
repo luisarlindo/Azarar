@@ -3467,10 +3467,10 @@
 
   function selectBoostTier(tier) {
     selectedBoostTier = parseInt(tier, 10) || 2;
-    document.querySelectorAll('#boostTiersGrid .boost-tier-card').forEach(card => {
+    document.querySelectorAll('#boostTiersGrid .boost-tier-col-card, #boostTiersGrid .boost-tier-card').forEach(card => {
       card.classList.remove('active');
     });
-    const selected = document.getElementById(`tierCard${selectedBoostTier}`) || document.querySelector(`.boost-tier-card[data-tier="${selectedBoostTier}"]`);
+    const selected = document.getElementById(`tierCard${selectedBoostTier}`) || document.querySelector(`[data-tier="${selectedBoostTier}"]`);
     if (selected) selected.classList.add('active');
 
     const btn = document.getElementById('btnActivateFlashBoost');
