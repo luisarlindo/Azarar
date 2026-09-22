@@ -35,8 +35,8 @@ class User < ApplicationRecord
       duration_minutes: 30,
       radius_meters: 5_000,
       badge: "🔥 PISTA",
-      aura: "neon-green",
-      perk: "30 min no topo + Brindes Ilimitados + Borda Verde Neon"
+      aura: "neon-blue",
+      perk: "30 min no topo + Brindes Ilimitados + Borda Azul Neon"
     },
     2 => {
       id: 2,

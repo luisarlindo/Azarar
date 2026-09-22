@@ -9710,29 +9710,29 @@ html, body {
   transform: translateY(-2px);
 }
 
-/* --- TIER 1: PISTA (VERDE NEON) --- */
+/* --- TIER 1: PISTA (AZUL NEON) --- */
 .boost-tier-card.pista-boost-tier {
-  border: 1.5px solid rgba(0, 255, 136, 0.25);
-  background: rgba(6, 26, 18, 0.75);
+  border: 1.5px solid rgba(0, 210, 255, 0.28);
+  background: rgba(6, 20, 36, 0.75);
 }
 
 .boost-tier-card.pista-boost-tier:hover {
-  background: rgba(8, 34, 22, 0.9);
-  border-color: rgba(0, 255, 136, 0.55);
-  box-shadow: 0 0 16px rgba(0, 255, 136, 0.2);
+  background: rgba(8, 28, 48, 0.9);
+  border-color: rgba(0, 210, 255, 0.55);
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.25);
   transform: translateY(-2px);
 }
 
 .boost-tier-card.pista-boost-tier.active {
-  background: linear-gradient(155deg, rgba(8, 36, 22, 0.96), rgba(5, 20, 14, 0.98)) !important;
-  border-color: #00ff88 !important;
-  box-shadow: 0 0 24px rgba(0, 255, 136, 0.45), inset 0 0 12px rgba(0, 255, 136, 0.15) !important;
+  background: linear-gradient(155deg, rgba(8, 28, 52, 0.96), rgba(5, 16, 32, 0.98)) !important;
+  border-color: #00d2ff !important;
+  box-shadow: 0 0 24px rgba(0, 210, 255, 0.45), inset 0 0 12px rgba(0, 210, 255, 0.15) !important;
 }
 
 .boost-tier-card.pista-boost-tier.active .boost-tier-radio {
-  border-color: #00ff88 !important;
-  background: #00ff88 !important;
-  box-shadow: 0 0 10px #00ff88 !important;
+  border-color: #00d2ff !important;
+  background: #00d2ff !important;
+  box-shadow: 0 0 10px #00d2ff !important;
 }
 
 /* --- TIER 2: CAMAROTE (ROSA NEON / MAGENTA) --- */
@@ -9864,8 +9864,8 @@ html, body {
 }
 
 .boost-tier-name.pista-glow {
-  color: #00ff88 !important;
-  text-shadow: 0 0 10px rgba(0, 255, 136, 0.7) !important;
+  color: #00d2ff !important;
+  text-shadow: 0 0 10px rgba(0, 210, 255, 0.75) !important;
 }
 
 .boost-tier-name.camarote-glow,
@@ -9896,7 +9896,7 @@ html, body {
 }
 
 .boost-tier-sub.pista-sub {
-  color: #10b981;
+  color: #38bdf8;
 }
 
 .boost-tier-sub.camarote-sub {
@@ -9946,8 +9946,8 @@ html, body {
 }
 
 .mini-avatar-pista {
-  border: 2px solid #00ff88 !important;
-  box-shadow: 0 0 8px rgba(0, 255, 136, 0.8) !important;
+  border: 2px solid #00d2ff !important;
+  box-shadow: 0 0 8px rgba(0, 210, 255, 0.85) !important;
 }
 
 .mini-avatar-camarote {
@@ -9962,9 +9962,9 @@ html, body {
 
 /* Dynamic Buttons for Boost Tiers */
 .btn-activate-boost.btn-pista-boost {
-  background: linear-gradient(135deg, #00e676, #00c853, #10b981) !important;
-  box-shadow: 0 0 24px rgba(0, 230, 118, 0.5) !important;
-  color: #032010 !important;
+  background: linear-gradient(135deg, #00d2ff, #0091ea, #0284c7) !important;
+  box-shadow: 0 0 24px rgba(0, 210, 255, 0.55) !important;
+  color: #ffffff !important;
   font-weight: 900 !important;
 }
 
@@ -9990,7 +9990,7 @@ html, body {
 
 .boost-top-icon-flame {
   font-size: 15px;
-  filter: drop-shadow(0 0 6px rgba(0, 255, 136, 0.8));
+  filter: drop-shadow(0 0 6px rgba(0, 210, 255, 0.8));
 }
 
 .boost-top-icon-crown {
@@ -10004,9 +10004,9 @@ html, body {
 }
 
 .text-neon-pista {
-  color: #00ff88 !important;
+  color: #00d2ff !important;
   font-weight: 700;
-  text-shadow: 0 0 6px rgba(0, 255, 136, 0.6);
+  text-shadow: 0 0 6px rgba(0, 210, 255, 0.6);
 }
 
 .text-neon-camarote {
@@ -10022,8 +10022,8 @@ html, body {
 }
 
 .pista-price {
-  color: #00ff88 !important;
-  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+  color: #00d2ff !important;
+  text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
 }
 
 .camarote-price {
@@ -10172,25 +10172,25 @@ html, body {
 
 /* Tier Theming for Live Boost HUD */
 .az-boost-live-hud.tier-pista {
-  border-color: #00ff88 !important;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.8), 0 0 22px rgba(0, 255, 136, 0.35) !important;
+  border-color: #00d2ff !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.8), 0 0 22px rgba(0, 210, 255, 0.35) !important;
 }
 
 .az-boost-live-hud.tier-pista .hud-rank-badge {
-  border-color: rgba(0, 255, 136, 0.4) !important;
-  color: #00ff88 !important;
-  background: rgba(0, 255, 136, 0.15) !important;
+  border-color: rgba(0, 210, 255, 0.4) !important;
+  color: #00d2ff !important;
+  background: rgba(0, 210, 255, 0.15) !important;
 }
 
 .az-boost-live-hud.tier-pista .hud-timer-badge {
-  border-color: rgba(0, 255, 136, 0.4) !important;
-  color: #00ff88 !important;
-  background: rgba(0, 255, 136, 0.15) !important;
+  border-color: rgba(0, 210, 255, 0.4) !important;
+  color: #00d2ff !important;
+  background: rgba(0, 210, 255, 0.15) !important;
 }
 
 .az-boost-live-hud.tier-pista .hud-pulse-dot {
-  background: #00ff88 !important;
-  box-shadow: 0 0 8px #00ff88 !important;
+  background: #00d2ff !important;
+  box-shadow: 0 0 8px #00d2ff !important;
 }
 
 .az-boost-live-hud.tier-camarote {
@@ -10239,8 +10239,8 @@ html, body {
 
 /* Radar Row Boosted States */
 .az-nearby-row.boosted-rank-1.boosted-pista {
-  border: 1.5px solid rgba(0, 255, 136, 0.6) !important;
-  box-shadow: 0 0 16px rgba(0, 255, 136, 0.3) !important;
+  border: 1.5px solid rgba(0, 210, 255, 0.6) !important;
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.3) !important;
 }
 
 .az-nearby-row.boosted-rank-1.boosted-camarote {
@@ -10254,9 +10254,9 @@ html, body {
 }
 
 .crown-badge-inline.badge-pista {
-  background: rgba(0, 255, 136, 0.2) !important;
-  border-color: #00ff88 !important;
-  color: #00ff88 !important;
+  background: rgba(0, 210, 255, 0.2) !important;
+  border-color: #00d2ff !important;
+  color: #00d2ff !important;
 }
 
 .crown-badge-inline.badge-camarote {

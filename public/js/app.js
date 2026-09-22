@@ -3558,7 +3558,7 @@ function openPixPaymentModal(payment, isSandbox = true) {
   if (planDescEl) {
     if (payment.item_type === 'boost') {
       const descriptions = {
-        '1': '🔥 30 min no topo • Brindes ilimitados • Borda Verde Neon',
+        '1': '🔥 30 min no topo • Brindes ilimitados • Borda Azul Neon',
         '2': '🔥 1 hora no topo • Brindes ilimitados • Borda Rosa Vibrante',
         '3': '👑 2 horas no topo • Top 1 Absoluto • Borda Dourada'
       };
