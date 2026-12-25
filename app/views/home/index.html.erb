@@ -331,13 +331,9 @@
               <span class="az-drawer-icon">🔮</span>
               <span>Radar de Conexões</span>
             </button>
-            <button type="button" class="az-drawer-item" id="drawerNavVenues" onclick="window.azararApp.switchTab('venues'); window.azararApp.toggleSideMenu(false);">
-              <span class="az-drawer-icon">📍</span>
-              <span>Locais & Bares</span>
-            </button>
             <button type="button" class="az-drawer-item" id="drawerNavLikes" onclick="window.azararApp.switchTab('likes'); window.azararApp.toggleSideMenu(false);">
-              <span class="az-drawer-icon">💖</span>
-              <span>Curtidas & Brindes</span>
+              <span class="az-drawer-icon">🥂</span>
+              <span>Brindes</span>
             </button>
             <button type="button" class="az-drawer-item" id="drawerNavMessages" onclick="window.azararApp.switchTab('messages'); window.azararApp.toggleSideMenu(false);">
               <span class="az-drawer-icon">💬</span>
@@ -346,18 +342,6 @@
             <button type="button" class="az-drawer-item" id="drawerNavProfile" onclick="window.azararApp.switchTab('profile'); window.azararApp.toggleSideMenu(false);">
               <span class="az-drawer-icon">👤</span>
               <span>Meu Perfil</span>
-            </button>
-
-            <div class="az-drawer-divider"></div>
-            <div class="az-drawer-section-label">ESTABELECIMENTOS & PARCEIROS</div>
-            <button type="button" class="az-drawer-item b2b-gold" onclick="window.azararApp.openRegisterVenueModal(); window.azararApp.toggleSideMenu(false);">
-              <span class="az-drawer-icon">🏢</span>
-              <span>Cadastrar Locais</span>
-              <span class="az-drawer-tag-b2b">1 a 5 ⭐</span>
-            </button>
-            <button type="button" class="az-drawer-item" onclick="window.azararApp.openRegisteredVenuesSearchModal(); window.azararApp.toggleSideMenu(false);">
-              <span class="az-drawer-icon">📍</span>
-              <span>Locais Cadastrados</span>
             </button>
 
             <div class="az-drawer-divider"></div>
@@ -449,146 +433,501 @@
               <!-- ================= LEFT COLUMN ================= -->
               <div class="az-col-left">
                 
-                <!-- 1. USER PROFILE CARD -->
-                <div class="az-card az-profile-card" id="heroProfileCard">
-                  <div class="az-profile-photo-wrap">
-                    <img src="/images/avatars/luisarlindo.jpg" id="heroProfileAvatar" alt="Lucas" class="az-profile-photo" />
-                    
-                    <!-- Edit Photo Button Top Right -->
-                    <button type="button" class="az-btn-photo-edit" onclick="window.azararApp.openEditProfileModal()" title="Editar Foto">
-                      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                    </button>
-                    
-                    <!-- Verified Pill Bottom Left -->
-                    <div class="az-verified-pill">
-                      <svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                      <span>VERIFICADO</span>
-                      <svg viewBox="0 0 24 24" width="8" height="8" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-                    </div>
-                  </div>
+                <!-- CONTAINER PADRAO: CARTOES DA COLUNA ESQUERDA (Lucas, Radar, Pessoas por Perto) -->
+                <div class="az-col-left-default" id="colLeftDefault">
 
-                  <div class="az-profile-info-body">
-                    <div class="az-name-row">
-                      <h3 class="az-profile-name" id="heroProfileName">Lucas, 29</h3>
-                      <span class="az-blue-check-badge" title="Perfil Verificado">
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="#3b82f6"><circle cx="12" cy="12" r="10" fill="#3b82f6"/><path d="M8.5 12l2.5 2.5 4.5-4.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                      </span>
-                    </div>
-
-                    <span class="az-profile-occupation" id="heroProfileLocation">Empresário • São Paulo, SP</span>
-
-                    <p class="az-profile-bio-quote" id="heroProfileBio">Vivo intensamente e estou aqui por conexões reais.</p>
-                  </div>
-                </div>
-
-                <!-- 2. RADAR DE CONEXÕES CARD -->
-                <div class="az-card az-radar-card">
-                  <div class="az-card-header">
-                    <div class="az-card-title-group">
-                      <span class="az-card-icon-spin">🔮</span>
-                      <h4 class="az-card-title-text">RADAR DE CONEXÕES</h4>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 5px;">
-                      <button type="button" class="az-gps-recalibrate-btn" id="btnGpsRecalibrate" onclick="window.azararApp.recalibrateGPS()" title="Recalibrar GPS em tempo real">
-                        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="7"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg>
+                  <!-- 1. USER PROFILE CARD -->
+                  <div class="az-card az-profile-card" id="heroProfileCard">
+                    <div class="az-profile-photo-wrap">
+                      <img src="/images/avatars/luisarlindo.jpg" id="heroProfileAvatar" alt="Lucas" class="az-profile-photo" />
+                      
+                      <!-- Edit Photo Button Top Right -->
+                      <button type="button" class="az-btn-photo-edit" onclick="window.azararApp.openEditProfileModal()" title="Editar Foto">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                       </button>
-                      <span class="az-radius-pill-badge" id="lblRadarRadiusPill" onclick="window.azararApp.openVipPlansModal()" title="Ajustar Raio">RAIO: 2 KM</span>
+                      
+                      <!-- Verified Pill Bottom Left -->
+                      <div class="az-verified-pill">
+                        <svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>VERIFICADO</span>
+                      </div>
+                    </div>
+
+                    <div class="az-profile-info-body">
+                      <div class="az-name-row">
+                        <h3 class="az-profile-name" id="heroProfileName">Lucas, 29</h3>
+                        <span class="az-blue-check-badge" title="Perfil Verificado">
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="#3b82f6"><circle cx="12" cy="12" r="10" fill="#3b82f6"/><path d="M8.5 12l2.5 2.5 4.5-4.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        </span>
+                      </div>
+                      <span class="az-profile-occupation" id="heroProfileLocation">Empresário • São Paulo, SP</span>
+                      <p class="az-profile-bio-quote" id="heroProfileBio">Vivo intensamente e estou aqui por conexões reais.</p>
+
+                      <!-- Profile Completion Meter (Bumble/Hinge style) -->
+                      <button type="button" class="az-profile-completion-wrap" id="heroProfileCompletion" onclick="window.azararApp.openPromptsWizardModal(0)" title="Completar perfil e provocações">
+                        <div class="az-completion-top">
+                          <span id="lblCompletionText">Perfil 85% completo</span>
+                          <span class="az-completion-cta">Completar ›</span>
+                        </div>
+                        <div class="az-completion-track">
+                          <div class="az-completion-fill" id="barCompletionFill" style="width: 85%;"></div>
+                        </div>
+                      </button>
                     </div>
                   </div>
 
-                  <!-- RADAR SCOPE -->
-                  <div class="az-radar-scope-wrapper">
-                    <div class="az-radar-scope-circle">
-                      <div class="az-radar-cross-h"></div>
-                      <div class="az-radar-cross-v"></div>
+                  <!-- 2. RADAR DE CONEXÕES CARD -->
+                  <div class="az-card az-radar-card">
+                    <div class="az-card-header">
+                      <div class="az-card-title-group">
+                        <span class="az-card-icon-spin">🔮</span>
+                        <h4 class="az-card-title-text">RADAR DE CONEXÕES</h4>
+                      </div>
+                      <div style="display: flex; align-items: center; gap: 5px;">
+                        <button type="button" class="az-gps-recalibrate-btn" id="btnGpsRecalibrate" onclick="window.azararApp.recalibrateGPS()" title="Recalibrar GPS em tempo real">
+                          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="7"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg>
+                        </button>
+                        <span class="az-radius-pill-badge" id="lblRadarRadiusPill" onclick="window.azararApp.openVipPlansModal()" title="Ajustar Raio">RAIO: 2 KM</span>
+                      </div>
+                    </div>
 
-                      <!-- Concentric Range Rings -->
-                      <div class="az-scope-ring az-ring-4"></div>
-                      <div class="az-scope-ring az-ring-3"></div>
-                      <div class="az-scope-ring az-ring-2"></div>
-                      <div class="az-scope-ring az-ring-1"></div>
+                    <!-- RADAR SCOPE -->
+                    <div class="az-radar-scope-wrapper">
+                      <div class="az-radar-scope-circle">
+                        <div class="az-radar-cross-h"></div>
+                        <div class="az-radar-cross-v"></div>
 
-                      <!-- Sweep Light Beam -->
-                      <div class="az-radar-sweep-beam is-spinning" id="radarSweepBeam"></div>
+                        <!-- Concentric Range Rings -->
+                        <div class="az-scope-ring az-ring-4"></div>
+                        <div class="az-scope-ring az-ring-3"></div>
+                        <div class="az-scope-ring az-ring-2"></div>
+                        <div class="az-scope-ring az-ring-1"></div>
 
-                      <!-- Center Pulsing Core -->
-                      <div class="az-radar-center-core">
-                        <div class="az-core-glow-pulse"></div>
-                        <div class="az-core-dot"></div>
+                        <!-- Sweep Light Beam -->
+                        <div class="az-radar-sweep-beam is-spinning" id="radarSweepBeam"></div>
+
+                        <!-- Center Pulsing Core -->
+                        <div class="az-radar-center-core">
+                          <div class="az-core-glow-pulse"></div>
+                          <div class="az-core-dot"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Radar Controls Panel: GPS Status + Quick Radius Chips -->
+                    <div class="az-radar-controls-panel">
+                      <div class="az-gps-status-row">
+                        <span class="az-gps-badge" id="lblGpsStatus">
+                          <span class="az-gps-pulse-dot"></span>
+                          <span id="lblGpsText">GPS: Buscando sinal...</span>
+                        </span>
+                        <span class="az-gps-coords-preview" id="lblGpsCity">Localizando...</span>
+                      </div>
+
+                      <div class="az-radius-chips-bar" id="radarRadiusChips">
+                        <button type="button" class="az-radius-chip" data-meters="500" onclick="window.azararApp.setRadarRadius(500)">500m</button>
+                        <button type="button" class="az-radius-chip" data-meters="1000" onclick="window.azararApp.setRadarRadius(1000)">1km</button>
+                        <button type="button" class="az-radius-chip" data-meters="2000" onclick="window.azararApp.setRadarRadius(2000)">2km</button>
+                        <button type="button" class="az-radius-chip active" data-meters="5000" onclick="window.azararApp.setRadarRadius(5000)">5km</button>
+                        <button type="button" class="az-radius-chip" data-meters="20000" onclick="window.azararApp.setRadarRadius(20000)">20km</button>
+                        <button type="button" class="az-radius-chip" data-meters="100000" onclick="window.azararApp.setRadarRadius(100000)">100km</button>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Proximity Checkin Alert (shown when within 150m of a venue) -->
-                  <div id="proximityCheckinAlert" class="az-proximity-alert" style="display: none;">
-                    <div class="az-proximity-icon">📍</div>
-                    <div class="az-proximity-info">
-                      <strong id="proxVenueName">Bar do Cuscuz</strong>
-                      <span id="proxVenueSub">Você está a <strong id="proxVenueDist">85 m</strong> deste point!</span>
+                  <!-- 3. ONLINE AGORA (ORDEM CRESCENTE: 10m ATÉ O LIMITE DO PLANO) -->
+                  <div class="az-card az-nearby-card az-online-card">
+                    <div class="az-card-header">
+                      <div class="az-online-title-wrap">
+                        <span class="az-online-green-pulse"></span>
+                        <h4 class="az-card-title-text az-online-title-green">ONLINE (<span id="countOnlineUsers">0</span>)</h4>
+                      </div>
+                      <div style="display: flex; align-items: center; gap: 6px;">
+                        <span class="az-online-scope-badge" id="lblNearbyScopeSubtitle">0 a 5 km</span>
+                      </div>
                     </div>
-                    <button type="button" class="az-btn-quick-checkin" id="btnProximityCheckin" onclick="window.azararApp.doProximityCheckin()">
-                      Check-in 🥂
+
+                    <div class="az-nearby-vertical-list az-online-scrollable" id="nearbyUsersList">
+                      <!-- Populado dinamicamente por renderRadarUsers() em ordem crescente de distância -->
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- ========================================================================== -->
+                <!-- TELA DE VISUALIZAR PERFIL DE OUTRA PESSOA (LARA, 24)                        -->
+                <!-- Mantém design e cores do Azarar: 4 colunas de fotos, botão Brindar com 2 taças -->
+                <!-- ========================================================================== -->
+                <div class="az-other-profile-container" id="otherUserProfilePanel" style="display: none;">
+                  
+                  <!-- Botão de Opções no Topo (3 Pontos na Vertical ⋮) -->
+                  <button type="button" class="az-prof-top-options-btn" onclick="window.azararApp.openOtherUserOptionsMenu()" title="Mais opções do perfil" aria-label="Mais opções">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <circle cx="12" cy="5" r="2.2"></circle>
+                      <circle cx="12" cy="12" r="2.2"></circle>
+                      <circle cx="12" cy="19" r="2.2"></circle>
+                    </svg>
+                  </button>
+
+                  <!-- Seção Principal: Foto à esquerda, Detalhes + Ações à direita -->
+                  <div class="az-prof-hero-row">
+                    <!-- Foto à esquerda (não ocupa a tela inteira) -->
+                    <div class="az-prof-avatar-box">
+                      <img src="/images/profiles/lara/lara_hero.jpg" id="otherProfHeroAvatar" alt="Lara" class="az-prof-hero-img" />
+                    </div>
+
+                    <!-- Detalhes do Perfil à direita -->
+                    <div class="az-prof-hero-meta">
+                      <div class="az-prof-name-row">
+                        <h2 class="az-prof-display-name" id="otherProfDisplayName">Lara, 24</h2>
+                        <span class="az-prof-blue-badge" title="Perfil Verificado">
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="#38bdf8"><circle cx="12" cy="12" r="10" fill="#38bdf8"/><path d="M8.5 12l2.5 2.5 4.5-4.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        </span>
+                      </div>
+
+                      <div class="az-prof-online-badge">
+                        <span class="az-prof-online-dot"></span>
+                        <span class="az-prof-online-txt">Online agora</span>
+                      </div>
+
+                      <div class="az-prof-dist-badge">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#22c55e" stroke-width="2.5"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                        <span id="otherProfDistTxt">320 m de você</span>
+                      </div>
+
+                      <!-- Descrição menor -->
+                      <p class="az-prof-short-quote" id="otherProfBioQuote">“A vida é mais interessante quando a gente se permite viver intensamente.”</p>
+
+                      <!-- Trio de Botões de Ação: Brindar 🥂, Desfazer ✕ / ↩ e Chat 💬 -->
+                      <div class="az-prof-actions-trio">
+                        <!-- BOTÃO BRINDAR / BRINDE MÚTUO -->
+                        <div class="az-prof-action-col">
+                          <button type="button" class="az-prof-action-btn az-btn-brindar" id="btnBrindarProfile" onclick="window.azararApp.handleBrindarFromProfile()" title="Brindar com duas taças 🥂">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#00ff88" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="az-cheers-glasses-svg">
+                              <!-- Taça 1 (esquerda) -->
+                              <path d="M5 4 L9.5 10.5 C10 12.5 8.5 14 7 14 C5.5 14 4.5 12.5 5 10.5 Z" fill="rgba(0,255,136,0.2)"/>
+                              <path d="M7 14 L7 19.5 M4.5 19.5 L9.5 19.5"/>
+                              <!-- Taça 2 (direita) -->
+                              <path d="M19 4 L14.5 10.5 C14 12.5 15.5 14 17 14 C18.5 14 19.5 12.5 19 10.5 Z" fill="rgba(0,255,136,0.2)"/>
+                              <path d="M17 14 L17 19.5 M14.5 19.5 L19.5 19.5"/>
+                              <!-- Faísca de brinde -->
+                              <circle cx="12" cy="6.5" r="1.2" fill="#00ff88"/>
+                            </svg>
+                          </button>
+                          <span class="az-prof-action-caption az-caption-green" id="lblBrindarCaption">Brindar</span>
+                        </div>
+
+                        <!-- BOTÃO DESFAZER BRINDE (Branco no padrão, fica vermelho ao hover/acionar) -->
+                        <div class="az-prof-action-col">
+                          <button type="button" class="az-prof-action-btn az-btn-desfazer-brinde" id="btnDesfazerBrindeProfile" onclick="window.azararApp.handleDesfazerBrindeFromProfile()" title="Desfazer Brinde">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                              <path d="M3 3v5h5"></path>
+                            </svg>
+                          </button>
+                          <span class="az-prof-action-caption" id="lblDesfazerCaption">Desfazer</span>
+                        </div>
+
+                        <!-- BOTÃO CHAT -->
+                        <div class="az-prof-action-col">
+                          <button type="button" class="az-prof-action-btn az-btn-chat" id="btnChatProfile" onclick="window.azararApp.openDirectChatFromProfile()" title="Abrir Chat">
+                            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                          </button>
+                          <span class="az-prof-action-caption">Chat</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Abas de Navegação do Perfil: Fotos, Vídeos, Postagens, Sobre -->
+                  <div class="az-prof-tabs-bar">
+                    <button type="button" class="az-prof-tab-pill active" id="profTabBtnFotos" onclick="window.azararApp.switchOtherProfileSubTab('fotos')">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                      <span>Fotos</span>
+                    </button>
+                    <button type="button" class="az-prof-tab-pill" id="profTabBtnVideos" onclick="window.azararApp.switchOtherProfileSubTab('videos')">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                      <span>Vídeos</span>
+                    </button>
+                    <button type="button" class="az-prof-tab-pill" id="profTabBtnPosts" onclick="window.azararApp.switchOtherProfileSubTab('posts')">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                      <span>Postagens</span>
+                    </button>
+                    <button type="button" class="az-prof-tab-pill" id="profTabBtnSobre" onclick="window.azararApp.switchOtherProfileSubTab('sobre')">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                      <span>Sobre</span>
                     </button>
                   </div>
 
-                  <!-- Radar Controls Panel: GPS Status + Quick Radius Chips -->
-                  <div class="az-radar-controls-panel">
-                    <div class="az-gps-status-row">
-                      <span class="az-gps-badge" id="lblGpsStatus">
-                        <span class="az-gps-pulse-dot"></span>
-                        <span id="lblGpsText">GPS: Buscando sinal...</span>
-                      </span>
-                      <span class="az-gps-coords-preview" id="lblGpsCity">Localizando...</span>
-                    </div>
-
-                    <div class="az-radius-chips-bar" id="radarRadiusChips">
-                      <button type="button" class="az-radius-chip" data-meters="500" onclick="window.azararApp.setRadarRadius(500)">500m</button>
-                      <button type="button" class="az-radius-chip" data-meters="1000" onclick="window.azararApp.setRadarRadius(1000)">1km</button>
-                      <button type="button" class="az-radius-chip active" data-meters="2000" onclick="window.azararApp.setRadarRadius(2000)">2km</button>
-                      <button type="button" class="az-radius-chip" data-meters="5000" onclick="window.azararApp.setRadarRadius(5000)">5km</button>
-                      <button type="button" class="az-radius-chip" data-meters="15000" onclick="window.azararApp.setRadarRadius(15000)">15km</button>
-                      <button type="button" class="az-radius-chip" data-meters="50000" onclick="window.azararApp.setRadarRadius(50000)">50km</button>
+                  <!-- Seção Fotos: Grade com 4 colunas rolável verticalmente (Apenas fotos aqui) -->
+                  <div class="az-prof-subpanel" id="profSubpanelFotos">
+                    <div class="az-prof-photo-grid-4col" id="otherProfPhotoGrid">
+                      <% (1..16).each do |idx| %>
+                        <div class="az-prof-thumb-item" onclick="window.azararApp.openPhotoLightbox('/images/profiles/lara/lara_thumb_<%= idx %>.jpg', <%= idx %>)" title="Foto <%= idx %>">
+                          <img src="/images/profiles/lara/lara_thumb_<%= idx %>.jpg" alt="Lara Foto <%= idx %>" class="az-prof-thumb-img" loading="lazy" />
+                        </div>
+                      <% end %>
                     </div>
                   </div>
-                </div>
 
-                <!-- 3. PESSOAS POR PERTO CARD -->
-                <div class="az-card az-nearby-card">
-                  <div class="az-card-header">
-                    <h4 class="az-card-title-text">PESSOAS POR PERTO (<span id="countOnlineUsers">4</span>)</h4>
-                    <span id="lblNearbyScopeSubtitle">até 2 km</span>
-                  </div>
-
-                  <div class="az-nearby-vertical-list" id="nearbyUsersList">
-                    <div class="az-nearby-row" onclick="window.azararApp.openDirectChat('usr_1')">
-                      <div class="az-nearby-avatar-wrap">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Carolina" />
-                        <span class="az-nearby-green-dot"></span>
+                  <!-- Seção Vídeos (Subpainel da aba Vídeos) -->
+                  <div class="az-prof-subpanel" id="profSubpanelVideos" style="display: none;">
+                    <div class="az-prof-photo-grid-4col">
+                      <div class="az-prof-thumb-item" onclick="window.azararApp.toast('🎬 Reproduzindo vídeo de Lara')" style="position: relative;">
+                        <img src="/images/profiles/lara/lara_thumb_3.jpg" class="az-prof-thumb-img" alt="Vídeo 1" />
+                        <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.35); color: #fff; font-size: 16px;">▶</span>
                       </div>
-                      <div class="az-nearby-info">
-                        <span class="az-nearby-name">Carolina, 26 <span class="az-status-dot green">●</span> <span class="az-status-text">Online agora</span></span>
+                      <div class="az-prof-thumb-item" onclick="window.azararApp.toast('🎬 Reproduzindo vídeo de Lara')" style="position: relative;">
+                        <img src="/images/profiles/lara/lara_thumb_8.jpg" class="az-prof-thumb-img" alt="Vídeo 2" />
+                        <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.35); color: #fff; font-size: 16px;">▶</span>
                       </div>
-                      <span class="az-nearby-dist">299 m ›</span>
-                    </div>
-
-                    <div class="az-nearby-row" onclick="window.azararApp.openDirectChat('usr_2')">
-                      <div class="az-nearby-avatar-wrap">
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150" alt="Gabriel" />
-                        <span class="az-nearby-green-dot"></span>
-                      </div>
-                      <div class="az-nearby-info">
-                        <span class="az-nearby-name">Gabriel, 28 <span class="az-status-dot pink">●</span> <span class="az-status-text">Curtiu você 💖</span></span>
-                      </div>
-                      <span class="az-nearby-dist">754 m ›</span>
                     </div>
                   </div>
+
+                  <!-- Seção Postagens (Subpainel da aba Postagens) -->
+                  <div class="az-prof-subpanel" id="profSubpanelPosts" style="display: none;">
+                    <div style="font-size: 12px; color: #94a3b8; padding: 20px 8px; text-align: center; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px solid rgba(255,255,255,0.06);">
+                      <span>📸 28 publicações compartilhadas no Mural e Moments</span>
+                    </div>
+                  </div>
+
+                  <!-- Seção Sobre: Painel completo (Apenas exibido ao selecionar a aba Sobre) -->
+                  <div class="az-prof-subpanel" id="profSubpanelSobre" style="display: none;">
+                    
+                    <!-- Bloco 1: Bio & Identidade -->
+                    <div class="az-prof-section-card az-prof-about-box">
+                      <div class="az-prof-quote-header">
+                        <span class="az-quote-icon">“</span>
+                        <p class="az-prof-sec-quote" id="otherProfAboutQuote">A vida é mais interessante quando a gente se permite viver intensamente.</p>
+                      </div>
+                      
+                      <div class="az-prof-tags-wrap" id="otherProfAboutTags">
+                        <span class="az-prof-tag"><span class="az-tag-ico">📅</span> 24 anos</span>
+                        <span class="az-prof-tag"><span class="az-tag-ico">📍</span> João Pessoa - PB</span>
+                        <span class="az-prof-tag"><span class="az-tag-ico">📏</span> 1,68 m</span>
+                        <span class="az-prof-tag"><span class="az-tag-ico">👩</span> Mulher</span>
+                        <span class="az-prof-tag"><span class="az-tag-ico">💍</span> Solteira</span>
+                        <span class="az-prof-tag"><span class="az-tag-ico">♌</span> Leão</span>
+                        <span class="az-prof-tag az-tag-status-live"><span class="az-online-glow-dot"></span> Livre para conversar</span>
+                      </div>
+                    </div>
+
+                    <!-- Bloco 2: O Que Eu Busco -->
+                    <div class="az-prof-section-card az-prof-intent-box">
+                      <h3 class="az-prof-sec-title">
+                        <span class="az-sec-title-icon">🎯</span>
+                        <span>O que eu busco</span>
+                      </h3>
+
+                      <div class="az-prof-tags-wrap" id="otherProfIntentTags">
+                        <span class="az-prof-intent-tag active-green">Encontro casual</span>
+                        <span class="az-prof-intent-tag">Conversas</span>
+                        <span class="az-prof-intent-tag">Amizade</span>
+                        <span class="az-prof-intent-tag">Aventura</span>
+                        <span class="az-prof-intent-tag">Relacionamento sério</span>
+                      </div>
+                    </div>
+
+                    <!-- Bloco 3: Estilo de Vida & Gostos -->
+                    <div class="az-prof-section-card az-prof-lifestyle-box">
+                      <h3 class="az-prof-sec-title">
+                        <span class="az-sec-title-icon">✨</span>
+                        <span>Estilo de Vida & Gostos</span>
+                      </h3>
+                      <div class="az-prof-tags-wrap">
+                        <span class="az-prof-tag"><span class="az-tag-ico">🏋️</span> Academia & Fitness</span>
+                        <span class="az-prof-tag"><span class="az-tag-ico">✈️</span> Viagens</span>
+                        <span class="az-prof-tag"><span class="az-tag-ico">🎵</span> Música eletrônica</span>
+                        <span class="az-prof-tag"><span class="az-tag-ico">🍸</span> Balada & Drinks</span>
+                        <span class="az-prof-tag"><span class="az-tag-ico">🏖️</span> Praia no pôr do sol</span>
+                        <span class="az-prof-tag"><span class="az-tag-ico">🐾</span> Apaixonada por pets</span>
+                      </div>
+                    </div>
+
+                    <!-- Bloco 4: Cards de Sintonia & Provocações (Quebra-Gelo) -->
+                    <div class="az-prof-section-card az-prof-prompts-box">
+                      <div class="az-prompts-header">
+                        <div class="az-prompts-title-row">
+                          <span class="az-prompts-flame">🔥</span>
+                          <h3 class="az-prof-sec-title">Sintonia & Provocações</h3>
+                        </div>
+                        <p class="az-prompts-subtitle">Perguntas provocantes respondidas por Lara. Toque em 💬 para puxar assunto.</p>
+                      </div>
+
+                      <div class="az-prompts-grid" id="otherProfPromptsList">
+                        <!-- Pergunta 1: Pecados Capitais -->
+                        <div class="az-prompt-card" onclick="window.azararApp.openPromptIcebreaker('Qual dos sete pecados capitais você mais comete?', 'Gula... e uma pitadinha de Luxúria nos finais de semana 🥂')">
+                          <div class="az-prompt-card-top">
+                            <span class="az-prompt-ico">😈</span>
+                            <span class="az-prompt-question">Qual dos sete pecados capitais você mais comete?</span>
+                          </div>
+                          <p class="az-prompt-answer">“Gula... e uma pitadinha de Luxúria nos finais de semana 🥂”</p>
+                          <button type="button" class="az-prompt-reply-btn" onclick="event.stopPropagation(); window.azararApp.openPromptIcebreaker('Qual dos sete pecados capitais você mais comete?', 'Gula... e uma pitadinha de Luxúria nos finais de semana 🥂')" title="Puxar assunto no chat">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            <span>Puxar assunto</span>
+                          </button>
+                        </div>
+
+                        <!-- Pergunta 2: Química -->
+                        <div class="az-prompt-card" onclick="window.azararApp.openPromptIcebreaker('Para você, química acontece na aparência, na conversa ou no toque?', 'Começa na troca de olhares, mas só vinga se a conversa fluir e o toque arrepiar.')">
+                          <div class="az-prompt-card-top">
+                            <span class="az-prompt-ico">⚡</span>
+                            <span class="az-prompt-question">Para você, química acontece na aparência, na conversa ou no toque?</span>
+                          </div>
+                          <p class="az-prompt-answer">“Começa na troca de olhares, mas só vinga se a conversa fluir e o toque arrepiar.”</p>
+                          <button type="button" class="az-prompt-reply-btn" onclick="event.stopPropagation(); window.azararApp.openPromptIcebreaker('Para você, química acontece na aparência, na conversa ou no toque?', 'Começa na troca de olhares, mas só vinga se a conversa fluir e o toque arrepiar.')" title="Puxar assunto no chat">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            <span>Puxar assunto</span>
+                          </button>
+                        </div>
+
+                        <!-- Pergunta 3: Você me conquista se -->
+                        <div class="az-prompt-card" onclick="window.azararApp.openPromptIcebreaker('Complete: Você me conquista se…', 'Me fizer rir com facilidade e souber escolher um bom vinho ou drink.')">
+                          <div class="az-prompt-card-top">
+                            <span class="az-prompt-ico">🎯</span>
+                            <span class="az-prompt-question">Complete: “Você me conquista se…”</span>
+                          </div>
+                          <p class="az-prompt-answer">“Me fizer rir com facilidade e souber escolher um bom vinho ou drink.”</p>
+                          <button type="button" class="az-prompt-reply-btn" onclick="event.stopPropagation(); window.azararApp.openPromptIcebreaker('Complete: Você me conquista se…', 'Me fizer rir com facilidade e souber escolher um bom vinho ou drink.')" title="Puxar assunto no chat">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            <span>Puxar assunto</span>
+                          </button>
+                        </div>
+
+                        <!-- Pergunta 4: Preferência de rolê -->
+                        <div class="az-prompt-card" onclick="window.azararApp.openPromptIcebreaker('Prefere barzinho, balada, restaurante ou ficar em casa?', 'Começar num bom barzinho e terminar na pista da balada.')">
+                          <div class="az-prompt-card-top">
+                            <span class="az-prompt-ico">🍸</span>
+                            <span class="az-prompt-question">Prefere barzinho, balada, restaurante ou ficar em casa?</span>
+                          </div>
+                          <p class="az-prompt-answer">“Começar num bom barzinho e terminar na pista da balada.”</p>
+                          <button type="button" class="az-prompt-reply-btn" onclick="event.stopPropagation(); window.azararApp.openPromptIcebreaker('Prefere barzinho, balada, restaurante ou ficar em casa?', 'Começar num bom barzinho e terminar na pista da balada.')" title="Puxar assunto no chat">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            <span>Puxar assunto</span>
+                          </button>
+                        </div>
+
+                        <!-- Pergunta 5: Red flag / perda de interesse -->
+                        <div class="az-prompt-card" onclick="window.azararApp.openPromptIcebreaker('O que faz você perder o interesse imediatamente?', 'Falta de atitude e conversa monossilábica.')">
+                          <div class="az-prompt-card-top">
+                            <span class="az-prompt-ico">🚩</span>
+                            <span class="az-prompt-question">O que faz você perder o interesse imediatamente?</span>
+                          </div>
+                          <p class="az-prompt-answer">“Falta de atitude e conversa monossilábica.”</p>
+                          <button type="button" class="az-prompt-reply-btn" onclick="event.stopPropagation(); window.azararApp.openPromptIcebreaker('O que faz você perder o interesse imediatamente?', 'Falta de atitude e conversa monossilábica.')" title="Puxar assunto no chat">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            <span>Puxar assunto</span>
+                          </button>
+                        </div>
+
+                        <!-- Pergunta 6: Viagem inesquecível -->
+                        <div class="az-prompt-card" onclick="window.azararApp.openPromptIcebreaker('Qual foi a viagem mais inesquecível da sua vida?', 'Réveillon em Fernando de Noronha, energia surreal!')">
+                          <div class="az-prompt-card-top">
+                            <span class="az-prompt-ico">✈️</span>
+                            <span class="az-prompt-question">Qual foi a viagem mais inesquecível da sua vida?</span>
+                          </div>
+                          <p class="az-prompt-answer">“Réveillon em Fernando de Noronha, energia surreal!”</p>
+                          <button type="button" class="az-prompt-reply-btn" onclick="event.stopPropagation(); window.azararApp.openPromptIcebreaker('Qual foi a viagem mais inesquecível da sua vida?', 'Réveillon em Fernando de Noronha, energia surreal!')" title="Puxar assunto no chat">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            <span>Puxar assunto</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
                 </div>
 
               </div>
 
               <!-- ================= RIGHT COLUMN ================= -->
               <div class="az-col-right">
-                
+
+                <!-- 0. RAIO DE ALCANCE POR PLANO (5 FAIXAS COM SEPARADORES E CADEADOS) -->
+                <div class="az-card az-plan-radius-card">
+                  <div class="az-card-header" style="margin-bottom: 8px; flex-wrap: nowrap; gap: 4px;">
+                    <h4 class="az-card-title-text" style="white-space: nowrap; font-size: 10px;">🎯 RAIO DE ALCANCE</h4>
+                    <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+                      <span class="az-plan-live-badge" id="lblPlanLiveDistance">5 km</span>
+                      <span class="az-online-scope-badge" onclick="window.azararApp.openVipPlansModal()" style="cursor:pointer; white-space:nowrap;">Planos ▾</span>
+                    </div>
+                  </div>
+
+                  <div class="az-plan-slider-wrap" id="planRadiusBar">
+                    <div class="az-plan-slider-track-box">
+                      <div class="az-plan-slider-tooltip" id="planSliderTooltip">5 km</div>
+                      <!-- 4 Separadores verticais alinhados em 20%, 40%, 60%, 80% -->
+                      <div class="az-plan-separators" aria-hidden="true">
+                        <span class="az-plan-sep" style="left: 20%;"></span>
+                        <span class="az-plan-sep" style="left: 40%;"></span>
+                        <span class="az-plan-sep" style="left: 60%;"></span>
+                        <span class="az-plan-sep" style="left: 80%;"></span>
+                      </div>
+                      <input
+                        type="range"
+                        id="planRadiusRange"
+                        class="az-plan-range-input"
+                        min="0"
+                        max="1000"
+                        step="1"
+                        value="200"
+                        aria-label="Seletor de raio de alcance por plano"
+                        oninput="window.azararApp.onPlanSliderInput(this.value)"
+                        onchange="window.azararApp.onPlanSliderChange(this.value)"
+                      />
+                    </div>
+
+                    <!-- 5 Faixas abaixo da barra com separadores verticais e cadeado nas faixas bloqueadas -->
+                    <div class="az-plan-segments-row" id="planSliderMarkers">
+                      <button type="button" class="az-plan-segment active" data-plan="free" data-meters="5000" onclick="window.azararApp.selectPlanRadiusTier('free', 5000)">
+                        <span class="az-seg-lock" aria-hidden="true"></span>
+                        <span class="az-seg-label">0 a 5 km</span>
+                      </button>
+                      <button type="button" class="az-plan-segment is-locked" data-plan="bronze" data-meters="20000" onclick="window.azararApp.selectPlanRadiusTier('bronze', 20000)">
+                        <span class="az-seg-lock" aria-hidden="true">🔒</span>
+                        <span class="az-seg-label">5 a 20 km</span>
+                      </button>
+                      <button type="button" class="az-plan-segment is-locked" data-plan="prata" data-meters="50000" onclick="window.azararApp.selectPlanRadiusTier('prata', 50000)">
+                        <span class="az-seg-lock" aria-hidden="true">🔒</span>
+                        <span class="az-seg-label">20 a 50 km</span>
+                      </button>
+                      <button type="button" class="az-plan-segment is-locked" data-plan="ouro" data-meters="100000" onclick="window.azararApp.selectPlanRadiusTier('ouro', 100000)">
+                        <span class="az-seg-lock" aria-hidden="true">🔒</span>
+                        <span class="az-seg-label">50 a 100 km</span>
+                      </button>
+                      <button type="button" class="az-plan-segment is-locked" data-plan="platina" data-meters="1000000" onclick="window.azararApp.selectPlanRadiusTier('platina', 1000000)">
+                        <span class="az-seg-lock" aria-hidden="true">🔒</span>
+                        <span class="az-seg-label">100 a 1000 km</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 0B. DESCOBERTA DE PERFIS (ESTILO MATCH: OFERECER UM BRINDE OU APAGAR) -->
+                <div class="az-discovery-section" id="discoverySection">
+                  <div class="az-discovery-header">
+                    <div class="az-discovery-title-wrap">
+                      <span class="az-discovery-title">🥂 DESCOBRIR PERFIS (<span id="countDiscoveryProfiles">0</span>)</span>
+                      <span class="az-discovery-hint">Ofereça um brinde ou dispense quem não te interessa</span>
+                    </div>
+                    <div class="az-discovery-head-actions">
+                      <button type="button" class="az-btn-test-flow is-rewind" id="btnUndoDismiss" onclick="window.azararApp.undoLastDismiss()" title="Desfazer última remoção (Rewind)" style="display:none;">
+                        ↩ Desfazer
+                      </button>
+                      <button type="button" class="az-btn-test-flow is-reset" id="btnRestoreDiscovery" onclick="window.azararApp.restoreDismissedProfiles()" title="Restaurar perfis dispensados" style="display:none;">
+                        ↺ Restaurar
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="az-discovery-grid" id="discoveryProfilesGrid">
+                    <!-- Populado dinamicamente por renderDiscoveryProfiles() -->
+                  </div>
+                </div>
+
                 <!-- 1. HERO PROMO BANNER (NEON HEART 3D) -->
                 <div class="az-card az-banner-hero-card">
                   <div class="az-banner-content">
@@ -638,30 +977,30 @@
 
                   <div class="az-stats-4col-grid">
                     <div class="az-stat-box">
-                      <span class="az-stat-icon-wrap heart">💖</span>
+                      <span class="az-stat-icon-wrap heart">🥂</span>
                       <strong class="az-stat-number" id="statLikesCount">386</strong>
-                      <span class="az-stat-label">Curtidas</span>
+                      <span class="az-stat-label">Brindes</span>
                       <span class="az-stat-growth">+23 esta semana</span>
                     </div>
 
                     <div class="az-stat-box">
                       <span class="az-stat-icon-wrap eye">👁️</span>
                       <strong class="az-stat-number" id="statViewsCount">1,2K</strong>
-                      <span class="az-stat-label">Visualizações</span>
+                      <span class="az-stat-label">Visitas</span>
                       <span class="az-stat-growth">+56 esta semana</span>
                     </div>
 
                     <div class="az-stat-box">
                       <span class="az-stat-icon-wrap chat">💬</span>
                       <strong class="az-stat-number" id="statChatsCount">128</strong>
-                      <span class="az-stat-label">Conversas</span>
+                      <span class="az-stat-label">Chats</span>
                       <span class="az-stat-growth">+18 esta semana</span>
                     </div>
 
                     <div class="az-stat-box">
                       <span class="az-stat-icon-wrap star">⭐</span>
                       <strong class="az-stat-number" id="statRatingCount">4,8</strong>
-                      <span class="az-stat-label">Avaliação</span>
+                      <span class="az-stat-label">Nota</span>
                       <span class="az-stat-growth highlight">Alto interesse</span>
                     </div>
                   </div>
@@ -836,94 +1175,6 @@
             </div>
           </div>
 
-          <!-- TAB 2: LOCAIS & POINTS PRÓXIMOS (SEARCH, DISCOVERY & B2B SHOWCASE) -->
-          <div class="tab-page tab-venues" id="tabVenues">
-            
-            <div class="venues-split-layout">
-              
-              <!-- LEFT COLUMN: SEARCH, FILTERS, DRAWER & VENUES LIST -->
-              <div class="venues-list-column" id="venuesListColumn">
-                
-                <!-- Brand & Header -->
-                <div class="venues-header-top">
-                  <div class="venues-brand-wrap">
-                    <h2 class="venues-logo-title">AZARAR<span class="venues-logo-sparkle">✦</span></h2>
-                    <span class="venues-header-subtitle">Locais próximos</span>
-                  </div>
-
-                  <!-- Minimalist Retractable Distance Drawer Trigger -->
-                  <div class="venues-radius-trigger-wrap">
-                    <button type="button" class="btn-venues-radius-trigger" id="btnVenuesRadiusToggle" onclick="window.azararApp.toggleVenuesRadiusDrawer()" title="Ajustar Raio de Busca">
-                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                      <span id="venuesRadiusCurrentBadge">5 km</span>
-                      <span class="venues-drawer-arrow" id="venuesDrawerArrow">▾</span>
-                    </button>
-
-                    <!-- Retractable Minimalist Slider Drawer -->
-                    <div class="venues-radius-drawer" id="venuesRadiusDrawer">
-                      <div class="venues-drawer-header">
-                        <span class="venues-drawer-title">Raio de busca</span>
-                        <span class="venues-drawer-val" id="venuesDrawerValDisplay">5 km</span>
-                      </div>
-                      <div class="venues-drawer-controls">
-                        <button type="button" class="btn-drawer-stepper" onclick="window.azararApp.stepVenuesRadius(-1)">−</button>
-                        <input type="range" class="venues-drawer-range" id="rangeVenuesRadius" min="5" max="100000" step="1" value="5000" oninput="window.azararApp.onVenuesRadiusInput(this.value)" />
-                        <button type="button" class="btn-drawer-stepper" onclick="window.azararApp.stepVenuesRadius(1)">+</button>
-                      </div>
-                      <div class="venues-drawer-quick-chips">
-                        <button type="button" class="v-chip" data-v-meters="500" onclick="window.azararApp.setVenuesRadius(500)">500m</button>
-                        <button type="button" class="v-chip" data-v-meters="1000" onclick="window.azararApp.setVenuesRadius(1000)">1km</button>
-                        <button type="button" class="v-chip active" data-v-meters="5000" onclick="window.azararApp.setVenuesRadius(5000)">5km</button>
-                        <button type="button" class="v-chip" data-v-meters="15000" onclick="window.azararApp.setVenuesRadius(15000)">15km</button>
-                        <button type="button" class="v-chip" data-v-meters="50000" onclick="window.azararApp.setVenuesRadius(50000)">50km</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Search Input Bar -->
-                <div class="venues-search-box-wrap">
-                  <div class="venues-search-input-inner">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" id="txtSearchVenues" class="venues-search-input" placeholder="Buscar bar, restaurante, balada, bairro..." oninput="window.azararApp.onVenuesSearchInput(this.value)" />
-                    <button type="button" class="btn-clear-search" id="btnClearVenuesSearch" onclick="window.azararApp.clearVenuesSearch()" style="display: none;">✕</button>
-                  </div>
-                </div>
-
-                <!-- Category Filter Pills -->
-                <div class="venues-category-pill-bar">
-                  <button type="button" class="v-cat-pill active" data-v-cat="all" onclick="window.azararApp.filterVenuesByCategory('all')">✨ Todos</button>
-                  <button type="button" class="v-cat-pill" data-v-cat="bar" onclick="window.azararApp.filterVenuesByCategory('bar')">🍸 Bares</button>
-                  <button type="button" class="v-cat-pill" data-v-cat="nightclub" onclick="window.azararApp.filterVenuesByCategory('nightclub')">🔥 Baladas</button>
-                  <button type="button" class="v-cat-pill" data-v-cat="beach" onclick="window.azararApp.filterVenuesByCategory('beach')">🏖️ Praia</button>
-                  <button type="button" class="v-cat-pill" data-v-cat="restaurant" onclick="window.azararApp.filterVenuesByCategory('restaurant')">🍽️ Restaurantes</button>
-                  <button type="button" class="v-cat-pill" data-v-cat="convenience" onclick="window.azararApp.filterVenuesByCategory('convenience')">⛽ Esquenta</button>
-                </div>
-
-                <!-- Venues Vertical Items List -->
-                <div class="venues-items-vertical-list" id="venuesListContainer">
-                  <!-- Populated dynamically via renderVenuesList() -->
-                </div>
-
-                <!-- Bottom Sticky Footer Button: Ver no Mapa -->
-                <div class="venues-list-footer-bar">
-                  <button type="button" class="btn-view-on-map" onclick="window.azararApp.toast('Abrindo visão de mapa interativo 🗺️')">
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
-                    <span>Ver no mapa</span>
-                  </button>
-                </div>
-
-              </div>
-
-              <!-- RIGHT COLUMN: IMMERSIVE VENUE SHOWCASE (MATCHING USER SCREENSHOT) -->
-              <div class="venues-showcase-column" id="venuesShowcaseColumn">
-                <!-- Dynamically populated via renderVenueShowcase(venue) -->
-              </div>
-
-            </div>
-
-          </div>
-
           <!-- TAB 3: MENSAGENS E CONVERSAS DIRETAS -->
           <div class="tab-page tab-messages" id="tabMessages">
             
@@ -1054,6 +1305,27 @@
               </div>
             </div>
 
+            <!-- SINTONIA & PROVOCAÇÕES (PERGUNTAS PROVOCANTES DO PERFIL) -->
+            <div class="az-my-prompts-card" id="myPromptsSection">
+              <div class="az-my-prompts-header">
+                <div class="az-my-prompts-title-box">
+                  <span class="az-flame-badge">🔥</span>
+                  <div>
+                    <h3 class="az-my-prompts-title">Sintonia & Provocações</h3>
+                    <p class="az-my-prompts-sub" id="myPromptsCountSub">0 de 20 respondidas • Perguntas que quebram o gelo</p>
+                  </div>
+                </div>
+                <button type="button" class="az-btn-prompts-action" onclick="window.azararApp.openPromptsWizardModal()" id="btnOpenPromptsWizard">
+                  <span id="lblBtnPromptsAction">🔥 Responder</span>
+                </button>
+              </div>
+
+              <!-- Lista de Cards Respondidos / Banner de Convite -->
+              <div class="az-my-prompts-list" id="myPromptsDisplayList">
+                <!-- Preenchido dinamicamente via JS -->
+              </div>
+            </div>
+
             <!-- Profile Subtabs (Instagram Photo Grid vs Tinder Details) -->
             <div class="profile-nav-tabs">
               <button class="prof-tab-btn active" id="btnProfTabGrid" onclick="window.azararApp.switchProfileTab('grid')">
@@ -1101,20 +1373,292 @@
 
           </div>
 
-          <!-- TAB 5: CURTIDAS & BRINDES 🥂 -->
-          <div class="tab-page tab-likes" id="tabLikes">
-            <div class="likes-header">
-              <h2 class="messages-title">Curtidas & Brindes 🥂</h2>
-              <p style="font-size: 12px; color: var(--text-dim); margin-top: 4px;">Pessoas que enviaram um brinde ou curtiram seu perfil</p>
+          <!-- TAB 5: BRINDES (RECEBIDOS & BRINDE MÚTUO) 🥂 -->
+          <div class="tab-page tab-likes tab-brindes" id="tabLikes">
+            <div class="az-brindes-page-header">
+              <div>
+                <h2 class="messages-title">Brindes 🥂</h2>
+                <p class="az-brindes-page-sub">Veja quem brindou com você, remova quem não interessar ou converse nos brindes mútuos</p>
+              </div>
+              <% unless Rails.env.production? %>
+                <button type="button" class="az-demo-toggle-pill" id="btnToggleBrindesDemo" onclick="window.azararApp.toggleBrindesDemoBar()" title="Abrir ferramentas de simulação (ambiente dev)">
+                  🧪 Simular
+                </button>
+              <% end %>
             </div>
-            <div class="likes-grid-container" id="likesGridContainer">
-              <!-- Dynamically populated -->
+
+            <% unless Rails.env.production? %>
+              <div class="az-demo-toolbar" id="brindesDemoToolbar" style="display: none;">
+                <span class="az-demo-toolbar-label">Modo Teste:</span>
+                <button type="button" class="az-btn-test-flow" onclick="window.azararApp.simulateNextBrinde()">+ Brinde Recebido</button>
+                <button type="button" class="az-btn-test-flow is-mutual" onclick="window.azararApp.simulateMutualBrindeTest()">+ Brinde Mútuo</button>
+                <button type="button" class="az-btn-test-flow is-reset" onclick="window.azararApp.resetBrindesTest()">↺ Zerar</button>
+              </div>
+            <% end %>
+
+            <!-- Sub-abas de filtro rápido na tela Brindes -->
+            <div class="az-brindes-filter-tabs" id="brindesFilterTabs">
+              <button type="button" class="az-brindes-ftab active" data-filter="all" onclick="window.azararApp.setBrindesTabFilter('all')">
+                Todos
+              </button>
+              <button type="button" class="az-brindes-ftab" data-filter="received" onclick="window.azararApp.setBrindesTabFilter('received')">
+                🍷 Recebidos (<span id="countReceivedBrindes">0</span>)
+              </button>
+              <button type="button" class="az-brindes-ftab" data-filter="mutual" onclick="window.azararApp.setBrindesTabFilter('mutual')">
+                💞 Brinde Mútuo (<span id="countMutualBrindes">0</span>)
+              </button>
+            </div>
+
+            <div class="az-brindes-sections-wrap" id="likesGridContainer">
+              <!-- Seção 1: Você recebeu um brinde -->
+              <section class="az-brindes-group-block" id="secBrindesReceived">
+                <div class="az-brindes-group-head">
+                  <h3 class="az-brindes-group-title is-red">🍷 Você recebeu um brinde (<span id="countReceivedBrindesHead">0</span>)</h3>
+                  <span class="az-brindes-group-desc">Retribua para liberar o chat ou remova se não tiver interesse</span>
+                </div>
+                <div class="az-brindes-page-grid" id="receivedBrindesList"></div>
+              </section>
+
+              <!-- Seção 2: Brinde Mútuo -->
+              <section class="az-brindes-group-block" id="secBrindesMutual">
+                <div class="az-brindes-group-head">
+                  <h3 class="az-brindes-group-title is-green">💞 Brinde Mútuo (<span id="countMutualBrindesHead">0</span>)</h3>
+                  <span class="az-brindes-group-desc">Conexões confirmadas — clique para iniciar o chat</span>
+                </div>
+                <div class="az-brindes-page-grid" id="mutualBrindesList"></div>
+              </section>
             </div>
           </div>
 
-        </div>
+        
+          <!-- TAB: FLASH BOOST (PÁGINA DEDICADA ENTRE TOPBAR E BOTTOM DOCK) -->
+          <div class="tab-page tab-boost" id="tabBoost">
+            <div class="boost-tiers-grid lateral-boost-grid" id="boostTiersGrid">
+              
+              <!-- COLUNA 1: PISTA (AZUL NEON) -->
+              <div class="boost-tier-col-card pista-boost-tier" id="tierCard1" data-tier="1" onclick="window.azararApp.selectBoostTier(1)">
+                
+                <div class="boost-col-header">
+                  <div class="boost-col-icon boost-icon-pista"><svg class="boost-head-svg" viewBox="0 0 24 24" width="26" height="26" fill="#00d2ff">
+  <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+</svg></div>
+                  <h4 class="boost-col-title pista-glow">PISTA</h4>
+                  <span class="boost-col-sub pista-sub">ENTRE NO JOGO</span>
+                </div>
+                
+                <ul class="boost-col-perks">
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="#00d2ff"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
+                    <div class="col-perk-content">
+                      <strong class="perk-borda-title"><span class="borda-label">BORDA</span> <span class="text-neon-pista">AZUL NEON</span></strong>
+                      <span class="col-perk-sub">destaque no radar</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+                    <div class="col-perk-content">
+                      <strong>30 min no Topo</strong>
+                      <span class="col-perk-sub">1º lugar no radar local</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Alcance de 5 km</strong>
+                      <span class="col-perk-sub">visibilidade na sua balada</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Brindes Ilimitados</strong>
+                      <span class="col-perk-sub">envio de drinks virtuais</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Destaque no Chat</strong>
+                      <span class="col-perk-sub">sua mensagem no topo</span>
+                    </div>
+                  </li>
+                </ul>
 
-        <!-- Floating Glassmorphic Bottom Navigation Dock (Matching Reference Image) -->
+                <div class="boost-col-avatars">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" class="mini-avatar-pista" alt="Preview Pista 1">
+                  <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80" class="mini-avatar-pista" alt="Preview Pista 2">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80" class="mini-avatar-pista" alt="Preview Pista 3">
+                </div>
+
+                <div class="boost-col-footer">
+                  <div class="boost-col-pricing">
+                    <div class="boost-col-price">R$ 19,99</div>
+                    <div class="boost-col-unit">por mês</div>
+                  </div>
+
+                  <button type="button" class="btn-col-action btn-pista-pill" onclick="event.stopPropagation(); window.azararApp.initiatePixPayment('boost', 1)">
+                    Turbinar!
+                  </button>
+                </div>
+
+              </div>
+
+              <!-- COLUNA 2: CAMAROTE (ROSA NEON) -->
+              <div class="boost-tier-col-card camarote-boost-tier active" id="tierCard2" data-tier="2" onclick="window.azararApp.selectBoostTier(2)">
+                
+                <div class="boost-col-header">
+                  <div class="boost-col-icon boost-icon-camarote"><svg class="boost-head-svg" viewBox="0 0 24 24" width="26" height="26" fill="#ff007f">
+  <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/>
+</svg></div>
+                  <h4 class="boost-col-title camarote-glow">CAMAROTE</h4>
+                  <span class="boost-col-sub camarote-sub">MAIS DESTAQUE, MAIS CHANCES</span>
+                </div>
+                
+                <ul class="boost-col-perks">
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="#ff007f"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
+                    <div class="col-perk-content">
+                      <strong class="perk-borda-title"><span class="borda-label">BORDA</span> <span class="text-neon-camarote">ROSA VIBRANTE</span></strong>
+                      <span class="col-perk-sub">destaque que supera a pista</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+                    <div class="col-perk-content">
+                      <strong>1 hora no Topo</strong>
+                      <span class="col-perk-sub">60 min de destaque total</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Super Raio 15 km</strong>
+                      <span class="col-perk-sub">visto em todas as baladas</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Brindes VIP</strong>
+                      <span class="col-perk-sub">drinks premium liberados</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Alerta de Olhar</strong>
+                      <span class="col-perk-sub">saiba quem abriu seu perfil</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Fura-Fila no Radar</strong>
+                      <span class="col-perk-sub">sempre acima de perfis sem boost</span>
+                    </div>
+                  </li>
+                </ul>
+
+                <div class="boost-col-avatars">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" class="mini-avatar-camarote" alt="Preview Camarote 1">
+                  <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80" class="mini-avatar-camarote" alt="Preview Camarote 2">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80" class="mini-avatar-camarote" alt="Preview Camarote 3">
+                </div>
+
+                <div class="boost-col-footer">
+                  <div class="boost-col-pricing">
+                    <div class="boost-col-price">R$ 29,99</div>
+                    <div class="boost-col-unit">por mês</div>
+                  </div>
+
+                  <button type="button" class="btn-col-action btn-camarote-pill" onclick="event.stopPropagation(); window.azararApp.initiatePixPayment('boost', 2)">
+                    Turbinar!
+                  </button>
+                </div>
+
+              </div>
+
+              <!-- COLUNA 3: ÁREA VIP (DOURADO NEON) -->
+              <div class="boost-tier-col-card vip-boost-tier" id="tierCard3" data-tier="3" onclick="window.azararApp.selectBoostTier(3)">
+                
+                <div class="boost-col-header">
+                  <div class="boost-col-icon boost-icon-vip"><svg class="boost-head-svg" viewBox="0 0 24 24" width="26" height="26" fill="#fbbf24">
+  <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/>
+</svg></div>
+                  <h4 class="boost-col-title vip-glow">ÁREA VIP</h4>
+                  <span class="boost-col-sub vip-sub">NO TOPO SEM LIMITES</span>
+                </div>
+                
+                <ul class="boost-col-perks">
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="#fbbf24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
+                    <div class="col-perk-content">
+                      <strong class="perk-borda-title"><span class="borda-label">BORDA</span> <span class="text-neon-vip">DOURADA REAL</span></strong>
+                      <span class="col-perk-sub">a moldura mais cobiçada</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+                    <div class="col-perk-content">
+                      <strong>2h no Topo Supremo</strong>
+                      <span class="col-perk-sub">120 min dominando a noite</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Alcance Total (50 km)</strong>
+                      <span class="col-perk-sub">toda a cidade e região</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="#fbbf24"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Top #1 Garantido</strong>
+                      <span class="col-perk-sub">prioridade absoluta no radar</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Champanhe & Fogos</strong>
+                      <span class="col-perk-sub">efeitos neon ao brindar</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="col-perk-ico"><svg class="perk-svg-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"></path></svg></span>
+                    <div class="col-perk-content">
+                      <strong>Modo Fantasma VIP</strong>
+                      <span class="col-perk-sub">visite sem ser notado</span>
+                    </div>
+                  </li>
+                </ul>
+
+                <div class="boost-col-avatars">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" class="mini-avatar-vip" alt="Preview VIP 1">
+                  <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80" class="mini-avatar-vip" alt="Preview VIP 2">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80" class="mini-avatar-vip" alt="Preview VIP 3">
+                </div>
+
+                <div class="boost-col-footer">
+                  <div class="boost-col-pricing">
+                    <div class="boost-col-price">R$ 49,99</div>
+                    <div class="boost-col-unit">por mês</div>
+                  </div>
+
+                  <button type="button" class="btn-col-action btn-vip-pill" onclick="event.stopPropagation(); window.azararApp.initiatePixPayment('boost', 3)">
+                    Turbinar!
+                  </button>
+                </div>
+
+              </div>
+
+            </div>
+
+            <button type="button" id="btnActivateFlashBoost" style="display:none;" onclick="window.azararApp.confirmActivateBoost()"></button>
+          </div>
+
+        </div><!-- Floating Glassmorphic Bottom Navigation Dock (Matching Reference Image) -->
         <nav class="az-floating-dock" id="appBottomNav">
           <button type="button" class="az-dock-btn active" id="navTabRadar" onclick="window.azararApp.switchTab('radar')" aria-label="Radar">
             <div class="az-dock-icon-wrap">
@@ -1123,16 +1667,17 @@
             <span class="az-dock-label">Radar</span>
           </button>
 
-          <button type="button" class="az-dock-btn" id="navTabLikes" onclick="window.azararApp.switchTab('likes')" aria-label="Curtidas">
-            <div class="az-dock-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <button type="button" class="az-dock-btn" id="navTabLikes" onclick="window.azararApp.switchTab('likes')" aria-label="Brindes">
+            <div class="az-dock-icon-wrap" style="position: relative;">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 8a3 3 0 0 1-3 2.7A3 3 0 0 1 9 10L8 2z"></path><line x1="12" y1="12.7" x2="12" y2="20"></line><line x1="8" y1="20" x2="16" y2="20"></line></svg>
+              <span class="az-dock-unread-badge" id="dockBrindesBadge" style="display: none;">0</span>
             </div>
-            <span class="az-dock-label">Curtidas</span>
+            <span class="az-dock-label">Brindes</span>
           </button>
 
           <!-- Center Floating Glowing Lightning Button ⚡ -->
           <div class="az-dock-center-fab-wrap">
-            <button type="button" class="az-fab-lightning-btn" onclick="window.azararApp.openFlashBoostModal()" aria-label="Turbinar Radar (Boost)" title="Turbinar Perfil Instantâneo">
+            <button type="button" class="az-fab-lightning-btn" id="btnDockFlashBoost" onclick="window.azararApp.toggleFlashBoostView()" aria-label="Turbinar Radar (Boost)" title="Turbinar Perfil Instantâneo">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
             </button>
           </div>
@@ -1361,6 +1906,20 @@
             </div>
           </div>
 
+          <!-- ATALHO PARA BANCO DE PERGUNTAS PROVOCANTES -->
+          <div class="az-edit-prompts-banner" onclick="window.azararApp.openPromptsWizardModal()">
+            <div class="az-edit-prompts-left">
+              <span class="az-edit-prompts-ico">🔥</span>
+              <div class="az-edit-prompts-text">
+                <strong>Banco de Perguntas Provocantes</strong>
+                <p id="editPromptsCounterBadge">0 de 20 respondidas • Toque para responder ou editar</p>
+              </div>
+            </div>
+            <button type="button" class="az-btn-edit-prompts-arrow">
+              <span>Responder ›</span>
+            </button>
+          </div>
+
           <button type="submit" class="az-btn-save-profile" id="btnSaveProfile">
             <span>Salvar Alterações</span>
           </button>
@@ -1542,7 +2101,7 @@
               <span class="plan-badge-bronze">Básico</span>
             </div>
             <ul class="plan-features">
-              <li>🚀 Radar estendido até <strong>15 km</strong></li>
+              <li>🚀 Radar estendido até <strong>20 km</strong></li>
               <li>🥂 15 Brindes diários</li>
               <li>🛡️ Selo Bronze no Perfil</li>
               <li>💬 Chat estendido de 6 horas</li>
@@ -1562,7 +2121,7 @@
               <span class="plan-badge-tier">Plus</span>
             </div>
             <ul class="plan-features">
-              <li>🚀 Radar metropolitano até <strong>30 km</strong></li>
+              <li>🚀 Radar metropolitano até <strong>50 km</strong></li>
               <li>🥂 30 Brindes diários</li>
               <li>👻 <strong>Modo Fantasma</strong> (Navegação Invisível)</li>
               <li>🛡️ Selo Prata no Perfil</li>
@@ -1584,7 +2143,7 @@
               <span class="plan-badge-gold">Recomendado</span>
             </div>
             <ul class="plan-features">
-              <li>🎯 Radar amplo até <strong>50 km</strong></li>
+              <li>🎯 Radar amplo até <strong>100 km</strong></li>
               <li>🥂 <strong>Brindes Ilimitados</strong></li>
               <li>👀 <strong>Ver quem te curtiu</strong> antes do match</li>
               <li>🔓 Acesso livre ao <strong>Lounge VIP</strong></li>
@@ -1606,7 +2165,7 @@
               <span class="plan-badge-plat">VIP Máximo</span>
             </div>
             <ul class="plan-features">
-              <li>🌍 Radar de alcance máximo até <strong>100 km</strong></li>
+              <li>🌍 Radar de alcance máximo até <strong>1.000 km</strong></li>
               <li>⚡ <strong>1 Flash Boost semanal grátis</strong> (topo da noite por 1h)</li>
               <li>⏳ <strong>Conversas Permanentes</strong> (Chat sem expiração)</li>
               <li>💎 Selo Platina Diamante & Verificação Prioritária</li>
@@ -1632,179 +2191,7 @@
         <!-- ============================================ -->
     <!-- MODAL: FLASH BOOST (3 NÍVEIS LATERAIS LADO A LADO) -->
     <!-- ============================================ -->
-    <div class="app-modal" id="modalFlashBoost" role="dialog" aria-modal="true">
-      <div class="modal-backdrop" onclick="window.azararApp.closeFlashBoostModal()"></div>
-      <div class="modal-card-sheet flash-boost-sheet">
-        <div class="modal-header">
-          <div>
-            <span class="boost-top-badge">⚡ HORÁRIO DE PICO DA NOITE</span>
-            <h3 class="modal-title">⚡ Flash Boost</h3>
-          </div>
-          <button class="modal-close-btn" onclick="window.azararApp.closeFlashBoostModal()">✕</button>
-        </div>
-
-        <div class="boost-hero-graphic">
-          <div class="boost-icon-pulse">⚡</div>
-          <h4 class="boost-callout-title">Domine o Topo do Radar da Balada!</h4>
-          <p class="boost-callout-desc">Seu perfil exibido em 1º lugar absoluto no Radar e no Lounge VIP com alcance máximo.</p>
-        </div>
-
-        <!-- 3 COLUNAS LATERAIS LADO A LADO (PISTA / CAMAROTE / ÁREA VIP) -->
-        <div class="boost-tiers-grid lateral-boost-grid" id="boostTiersGrid">
-          
-          <!-- COLUNA 1: PISTA (AZUL NEON) -->
-          <div class="boost-tier-col-card pista-boost-tier" id="tierCard1" data-tier="1" onclick="window.azararApp.selectBoostTier(1)">
-            <div class="boost-col-header">
-              <div class="boost-col-icon boost-icon-pista">🔥</div>
-              <h4 class="boost-col-title pista-glow">PISTA</h4>
-              <span class="boost-col-sub pista-sub">ENTRE NO JOGO</span>
-            </div>
-            
-            <ul class="boost-col-perks">
-              <li>
-                <span class="col-perk-ico">🕒</span>
-                <div class="col-perk-content">
-                  <strong>30 minutos</strong>
-                  <span class="col-perk-sub">no topo do raio</span>
-                </div>
-              </li>
-              <li>
-                <span class="col-perk-ico">🎁</span>
-                <div class="col-perk-content">
-                  <strong>Brindes ilimitados</strong>
-                </div>
-              </li>
-              <li>
-                <span class="col-perk-ico">⭐</span>
-                <div class="col-perk-content">
-                  Borda na cor <strong class="text-neon-pista">azul neon</strong> <span class="col-perk-sub">(diferente dos perfis normais)</span>
-                </div>
-              </li>
-            </ul>
-
-            <div class="boost-col-avatars">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" class="mini-avatar-pista" alt="Preview Pista 1">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="mini-avatar-pista" alt="Preview Pista 2">
-              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100" class="mini-avatar-pista" alt="Preview Pista 3">
-            </div>
-
-            <div class="boost-col-pricing">
-              <div class="boost-col-price pista-price">R$ 19,99</div>
-              <div class="boost-col-unit">por mês</div>
-            </div>
-
-            <button type="button" class="btn-col-action btn-pista-pill" onclick="event.stopPropagation(); window.azararApp.initiatePixPayment('boost', 1)">
-              ESCOLHER PLANO
-            </button>
-          </div>
-
-          <!-- COLUNA 2: CAMAROTE (ROSA NEON - MAIS ESCOLHIDO) -->
-          <div class="boost-tier-col-card camarote-boost-tier active featured-boost-tier" id="tierCard2" data-tier="2" onclick="window.azararApp.selectBoostTier(2)">
-            <div class="boost-col-badge-pop">MAIS ESCOLHIDO</div>
-            <div class="boost-col-header">
-              <div class="boost-col-icon boost-icon-camarote">👑</div>
-              <h4 class="boost-col-title camarote-glow">CAMAROTE</h4>
-              <span class="boost-col-sub camarote-sub">MAIS DESTAQUE</span>
-            </div>
-            
-            <ul class="boost-col-perks">
-              <li>
-                <span class="col-perk-ico">🕒</span>
-                <div class="col-perk-content">
-                  <strong>1 hora</strong>
-                  <span class="col-perk-sub">no topo do raio</span>
-                </div>
-              </li>
-              <li>
-                <span class="col-perk-ico">⭐</span>
-                <div class="col-perk-content">
-                  Borda na cor <strong class="text-neon-camarote">rosa vibrante</strong> <span class="col-perk-sub">(diferente da pista)</span>
-                </div>
-              </li>
-              <li>
-                <span class="col-perk-ico">🥂</span>
-                <div class="col-perk-content">
-                  <strong>Brindes ilimitados</strong>
-                </div>
-              </li>
-            </ul>
-
-            <div class="boost-col-avatars">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" class="mini-avatar-camarote" alt="Preview Camarote 1">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="mini-avatar-camarote" alt="Preview Camarote 2">
-              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100" class="mini-avatar-camarote" alt="Preview Camarote 3">
-            </div>
-
-            <div class="boost-col-pricing">
-              <div class="boost-col-price camarote-price">R$ 29,99</div>
-              <div class="boost-col-unit">por mês</div>
-            </div>
-
-            <button type="button" class="btn-col-action btn-camarote-pill" onclick="event.stopPropagation(); window.azararApp.initiatePixPayment('boost', 2)">
-              ESCOLHER PLANO
-            </button>
-          </div>
-
-          <!-- COLUNA 3: ÁREA VIP (DOURADO NEON - TOP 1 SUPREMO) -->
-          <div class="boost-tier-col-card vip-boost-tier gold-boost-tier" id="tierCard3" data-tier="3" onclick="window.azararApp.selectBoostTier(3)">
-            <div class="boost-col-badge-vip">TOP 1 SUPREMO</div>
-            <div class="boost-col-header">
-              <div class="boost-col-icon boost-icon-vip">👑</div>
-              <h4 class="boost-col-title vip-glow">ÁREA VIP</h4>
-              <span class="boost-col-sub vip-sub">NO TOPO SEM LIMITES</span>
-            </div>
-            
-            <ul class="boost-col-perks">
-              <li>
-                <span class="col-perk-ico">🕒</span>
-                <div class="col-perk-content">
-                  <strong>2 horas</strong>
-                  <span class="col-perk-sub">no topo do raio</span>
-                </div>
-              </li>
-              <li>
-                <span class="col-perk-ico">⭐</span>
-                <div class="col-perk-content">
-                  Borda na cor <strong class="text-neon-vip">dourada</strong> <span class="col-perk-sub">(exclusiva de Área VIP)</span>
-                </div>
-              </li>
-              <li>
-                <span class="col-perk-ico">🥇</span>
-                <div class="col-perk-content">
-                  <strong>Prioridade máxima</strong> <span class="col-perk-sub">(Topo #1 sempre)</span>
-                </div>
-              </li>
-            </ul>
-
-            <div class="boost-col-avatars">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" class="mini-avatar-vip" alt="Preview VIP 1">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="mini-avatar-vip" alt="Preview VIP 2">
-              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100" class="mini-avatar-vip" alt="Preview VIP 3">
-            </div>
-
-            <div class="boost-col-pricing">
-              <div class="boost-col-price vip-price">R$ 49,99</div>
-              <div class="boost-col-unit">por mês</div>
-            </div>
-
-            <button type="button" class="btn-col-action btn-vip-pill" onclick="event.stopPropagation(); window.azararApp.initiatePixPayment('boost', 3)">
-              ESCOLHER PLANO
-            </button>
-          </div>
-
-        </div>
-
-        <div class="boost-pricing-box lateral-bottom-box">
-          <button type="button" id="btnActivateFlashBoost" style="display:none;" onclick="window.azararApp.confirmActivateBoost()"></button>
-          <span class="boost-guarantee-note">🔒 Ativação instantânea com Pix Seguro (Mercado Pago)</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============================================ -->
-    
-<!-- ============================================ -->
-<!-- MODAL: PAGAMENTO PIX INSTANTÂNEO            -->
+    <!-- MODAL: PAGAMENTO PIX INSTANTÂNEO            -->
 <!-- ============================================ -->
 <div class="app-modal" id="modalPixPayment" role="dialog" aria-modal="true">
   <div class="modal-backdrop" onclick="window.azararApp.closePixPaymentModal()"></div>
@@ -1889,58 +2276,7 @@
         </div>
 
         <div class="radar-filters-body">
-          <!-- 1. O que exibir no Radar -->
-          <div class="filter-section-group">
-            <label class="filter-group-label">Exibir no Radar</label>
-            <div class="filter-options-grid three-cols">
-              <button type="button" class="filter-select-btn active" id="fBtnAll" onclick="window.azararApp.selectRadarDisplayType('all')">
-                <span class="f-icon">✨</span>
-                <span>Tudo</span>
-              </button>
-              <button type="button" class="filter-select-btn" id="fBtnVenues" onclick="window.azararApp.selectRadarDisplayType('venues')">
-                <span class="f-icon">📍</span>
-                <span>Locais</span>
-              </button>
-              <button type="button" class="filter-select-btn" id="fBtnPeople" onclick="window.azararApp.selectRadarDisplayType('people')">
-                <span class="f-icon">👥</span>
-                <span>Pessoas</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 2. Sub-categorias de Locais & Points -->
-          <div class="filter-section-group" id="groupVenueSubCategories">
-            <label class="filter-group-label">Tipos de Estabelecimentos & Points</label>
-            <div class="filter-subcategories-list">
-              <label class="filter-checkbox-item">
-                <input type="checkbox" class="venue-cat-chk" value="bar" checked onchange="window.azararApp.onVenueCategoryToggle()" />
-                <span class="chk-box-custom"></span>
-                <span class="chk-label">🍸 Bares & Petiscos</span>
-              </label>
-              <label class="filter-checkbox-item">
-                <input type="checkbox" class="venue-cat-chk" value="beach" checked onchange="window.azararApp.onVenueCategoryToggle()" />
-                <span class="chk-box-custom"></span>
-                <span class="chk-label">🏖️ Praias, Orla & Quiosques</span>
-              </label>
-              <label class="filter-checkbox-item">
-                <input type="checkbox" class="venue-cat-chk" value="convenience" checked onchange="window.azararApp.onVenueCategoryToggle()" />
-                <span class="chk-box-custom"></span>
-                <span class="chk-label">⛽ Postos & Esquenta de Balada</span>
-              </label>
-              <label class="filter-checkbox-item">
-                <input type="checkbox" class="venue-cat-chk" value="nightclub" checked onchange="window.azararApp.onVenueCategoryToggle()" />
-                <span class="chk-box-custom"></span>
-                <span class="chk-label">🔥 Baladas, Lounges & Música ao Vivo</span>
-              </label>
-              <label class="filter-checkbox-item">
-                <input type="checkbox" class="venue-cat-chk" value="restaurant" checked onchange="window.azararApp.onVenueCategoryToggle()" />
-                <span class="chk-box-custom"></span>
-                <span class="chk-label">🍽️ Restaurantes & Gastronomia</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- 3. Filtro de Vibes das Pessoas -->
+          <!-- Filtro de Vibes das Pessoas -->
           <div class="filter-section-group" id="groupPeopleVibes">
             <label class="filter-group-label">Filtrar Pessoas por Vibe</label>
             <div class="filter-options-grid three-cols">
@@ -1959,487 +2295,149 @@
     </div>
 
     <!-- ============================================ -->
-    <!-- MODAL: DETALHES DO LOCAL & POINT (B2B & ORGÂNICO) -->
+    <!-- MODAL: LIGHTBOX DE FOTOS DO PERFIL           -->
     <!-- ============================================ -->
-    <div class="app-modal" id="modalVenueDetails" role="dialog" aria-modal="true">
-      <div class="modal-backdrop" onclick="window.azararApp.closeVenueDetailsModal()"></div>
-      <div class="modal-card-sheet venue-details-sheet">
-        <div class="modal-header venue-sheet-header">
-          <div class="venue-header-badge-wrap" id="venueHeaderBadgeWrap">
-            <!-- Dynamically populated (e.g. ⭐ PARCEIRO OFICIAL AZARAR) -->
-          </div>
-          <button class="modal-close-btn" onclick="window.azararApp.closeVenueDetailsModal()">✕</button>
+    <div class="app-modal az-photo-lightbox-modal" id="modalPhotoLightbox" role="dialog" aria-modal="true" style="display: none;">
+      <div class="modal-backdrop" onclick="window.azararApp.closePhotoLightbox()"></div>
+      <div class="az-lightbox-content">
+        <button class="az-lightbox-close-btn" onclick="window.azararApp.closePhotoLightbox()">✕</button>
+        <div class="az-lightbox-img-wrap">
+          <img src="" id="lightboxImg" alt="Foto expandida" />
         </div>
-
-        <!-- Venue Modal Scroll Body -->
-        <div class="venue-modal-scroll-body" id="venueModalScrollBody">
-          <!-- Dynamically populated via renderVenueModalContent(venue) -->
-        </div>
+        <div class="az-lightbox-counter" id="lightboxCounter">1 / 16</div>
       </div>
     </div>
 
     <!-- ============================================ -->
-    <!-- MODAL: COMO IR ATÉ O LOCAL (UBER, 99, WAZE, MAPS) -->
+    <!-- MODAL: CADASTRO DE PERGUNTAS PROVOCANTES     -->
+    <!-- Wizard rápido, intuitivo e persistente       -->
     <!-- ============================================ -->
-    <div class="app-modal" id="modalRideOptions" role="dialog" aria-modal="true">
-      <div class="modal-backdrop" onclick="window.azararApp.closeRideOptionsModal()"></div>
-      <div class="modal-card-sheet az-ride-modal-sheet">
-        <div class="az-ride-modal-header">
-          <button class="modal-close-btn" onclick="window.azararApp.closeRideOptionsModal()" style="position: absolute; right: 14px; top: 14px;">✕</button>
-          <span class="az-ride-badge">COMO CHEGAR</span>
-          <h3 class="az-ride-modal-title" id="modalRideVenueName">Bar do Cuscuz</h3>
-          <p class="az-ride-modal-address" id="modalRideVenueAddress">R. dos Tabajaras, 439 - Tambaú</p>
-        </div>
+    <div class="app-modal" id="modalPromptsWizard" role="dialog" aria-modal="true" style="display: none;">
+      <div class="modal-backdrop" onclick="window.azararApp.closePromptsWizardModal()"></div>
+      <div class="modal-card-sheet az-prompts-wizard-sheet">
+        
+        <!-- Header do Wizard -->
+        <div class="az-wizard-header">
+          <div class="az-wizard-top-row">
+            <div class="az-wizard-title-wrap">
+              <span class="az-wizard-badge">🔥 BANCO DE PERGUNTAS</span>
+              <h3 class="az-wizard-title">Perguntas Provocantes</h3>
+            </div>
+            <button type="button" class="modal-close-btn" onclick="window.azararApp.closePromptsWizardModal()" title="Salvar e fechar">✕</button>
+          </div>
+          <p class="az-wizard-subtitle">Responda no seu ritmo. O que você não responder não aparecerá no seu perfil.</p>
 
-        <div class="az-ride-groups-container">
-          <!-- Carro por Aplicativo -->
-          <div class="az-ride-group">
-            <span class="az-ride-group-title">🚕 Carro por Aplicativo</span>
-            <div class="az-ride-group-items">
-              <button type="button" class="az-ride-option-btn uber" id="btnModalRideUber" onclick="window.azararApp.openRideApp('uber')">
-                <div class="az-ride-app-icon uber">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect width="24" height="24" rx="6" fill="#000"/><path d="M4.5 9h2.2v4.2c0 1.5.8 2.3 2.1 2.3s2.1-.8 2.1-2.3V9h2.2v4.2c0 2.8-1.7 4.3-4.3 4.3s-4.3-1.5-4.3-4.3V9z" fill="#fff"/><path d="M14.5 9h2v1.2c.4-.8 1.3-1.4 2.4-1.4 1.8 0 3 1.3 3 3.4v5.3h-2.1v-4.9c0-1.2-.6-1.9-1.6-1.9-1 0-1.7.7-1.7 1.9v4.9h-2V9z" fill="#fff"/></svg>
-                </div>
-                <div class="az-ride-btn-info">
-                  <strong>Uber</strong>
-                  <span>Abrir aplicativo com destino pronto</span>
-                </div>
-                <span class="az-ride-action-tag uber">Pedir ›</span>
-              </button>
-
-              <button type="button" class="az-ride-option-btn app99" id="btnModalRide99" onclick="window.azararApp.openRideApp('99')">
-                <div class="az-ride-app-icon app99">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect width="24" height="24" rx="6" fill="#ffd100"/><text x="12" y="16.5" font-family="-apple-system, sans-serif" font-weight="900" font-size="13" fill="#1a1100" text-anchor="middle">99</text></svg>
-                </div>
-                <div class="az-ride-btn-info">
-                  <strong>99 Pop</strong>
-                  <span>Abrir app 99 com endereço pré-definido</span>
-                </div>
-                <span class="az-ride-action-tag app99">Pedir ›</span>
-              </button>
+          <!-- Barra de Progresso e Contadores -->
+          <div class="az-wizard-progress-section">
+            <div class="az-wizard-meta-row">
+              <span class="az-wizard-step-label" id="wizardStepLabel">Pergunta 1 de 20</span>
+              <span class="az-wizard-answered-badge" id="wizardAnsweredBadge">✨ 0 respondidas</span>
+            </div>
+            <div class="az-wizard-progress-bar-bg">
+              <div class="az-wizard-progress-bar-fill" id="wizardProgressFill" style="width: 5%;"></div>
             </div>
           </div>
 
-          <!-- Seu Próprio Veículo -->
-          <div class="az-ride-group">
-            <span class="az-ride-group-title">🧭 Seu Próprio Veículo (Navegação GPS)</span>
-            <div class="az-ride-group-items">
-              <button type="button" class="az-ride-option-btn waze" id="btnModalRideWaze" onclick="window.azararApp.openRideApp('waze')">
-                <div class="az-ride-app-icon waze">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect width="24" height="24" rx="6" fill="#33ccff"/><path d="M18.5 12.8c0-3.5-2.9-6.3-6.5-6.3-3.6 0-6.5 2.8-6.5 6.3 0 1.2.3 2.3.9 3.2l-.7 2.1 2.4-.6c1.1.7 2.4 1.1 3.9 1.1 3.6 0 6.5-2.8 6.5-6.3z" fill="#fff"/><circle cx="9.5" cy="12.5" r="1.2" fill="#1e293b"/><circle cx="14.5" cy="12.5" r="1.2" fill="#1e293b"/><circle cx="8" cy="17" r="1" fill="#1e293b"/><circle cx="16" cy="17" r="1" fill="#1e293b"/></svg>
-                </div>
-                <div class="az-ride-btn-info">
-                  <strong>Waze</strong>
-                  <span>Rotas em tempo real e avisos de trânsito</span>
-                </div>
-                <span class="az-ride-action-tag waze">Navegar ›</span>
-              </button>
+          <!-- Quick-Jump Carousel (1 a 20) -->
+          <div class="az-wizard-dots-carousel" id="wizardDotsCarousel" aria-label="Navegação rápida de perguntas">
+            <!-- 20 pills geradas via JS -->
+          </div>
+        </div>
 
-              <button type="button" class="az-ride-option-btn gmaps" id="btnModalRideGmaps" onclick="window.azararApp.openRideApp('gmaps')">
-                <div class="az-ride-app-icon gmaps">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect width="24" height="24" rx="6" fill="#fff"/><path d="M12 3C8.4 3 5.5 5.9 5.5 9.5c0 4.8 6.5 11.5 6.5 11.5s6.5-6.7 6.5-11.5C18.5 5.9 15.6 3 12 3z" fill="#EA4335"/><circle cx="12" cy="9.5" r="2.8" fill="#fff"/><circle cx="12" cy="9.5" r="1.8" fill="#4285F4"/></svg>
-                </div>
-                <div class="az-ride-btn-info">
-                  <strong>Google Maps</strong>
-                  <span>Trajeto GPS completo de carro, moto ou a pé</span>
-                </div>
-                <span class="az-ride-action-tag gmaps">Ver Rota ›</span>
+        <!-- Card da Pergunta Atual -->
+        <div class="az-wizard-card" id="wizardCardCurrent">
+          <div class="az-wizard-card-icon-wrap" id="wizardCardIconWrap">
+            <span class="az-wizard-card-icon" id="wizardCardIcon">😈</span>
+          </div>
+
+          <h4 class="az-wizard-question-text" id="wizardCardQuestion">Qual dos sete pecados capitais você mais comete?</h4>
+          
+          <div class="az-wizard-input-wrap">
+            <textarea 
+              id="txtWizardAnswerInput" 
+              class="az-wizard-textarea" 
+              placeholder="Digite sua resposta provocante..." 
+              maxlength="220"
+              rows="3"
+              oninput="window.azararApp.onWizardAnswerInput(this)"
+            ></textarea>
+            <div class="az-wizard-input-footer">
+              <button type="button" class="az-wizard-clear-btn" id="btnWizardClearAnswer" onclick="window.azararApp.clearCurrentWizardAnswer()" style="display: none;">
+                Limpar resposta
               </button>
+              <span class="az-wizard-char-counter" id="wizardCharCounter">0 / 220</span>
             </div>
           </div>
         </div>
 
-        <button type="button" class="az-btn-copy-address" id="btnModalCopyAddress" onclick="window.azararApp.copyActiveVenueAddress()">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span>Copiar endereço completo</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- ============================================ -->
-    <!-- MODAL: CADASTRAR LOCAIS (ONBOARDING B2B & PLANOS DE ESTRELAS) -->
-    <!-- ============================================ -->
-    <div class="app-modal" id="modalRegisterVenueB2B" role="dialog" aria-modal="true">
-      <div class="modal-backdrop" onclick="window.azararApp.closeRegisterVenueModal()"></div>
-      <div class="modal-card-sheet az-b2b-modal-sheet">
-        <div class="az-b2b-modal-header">
-          <button type="button" class="modal-close-btn" onclick="window.azararApp.closeRegisterVenueModal()">✕</button>
-          <span class="az-b2b-badge">PARCEIROS AZARAR B2B</span>
-          <h3 class="az-b2b-title">Cadastrar Meu Estabelecimento</h3>
-          <p class="az-b2b-subtitle">Coloque seu bar, balada ou restaurante no radar dos solteiros mais ativos da cidade.</p>
-        </div>
-
-        <form id="formRegisterVenueB2B" class="az-b2b-form" onsubmit="window.azararApp.handleRegisterVenueSubmit(event)">
-          <!-- SEÇÃO 1: DADOS DO RESPONSÁVEL E LOCAL -->
-          <div class="az-b2b-section">
-            <span class="az-b2b-section-title">1. Dados do Responsável & Local</span>
-            <div class="az-form-group">
-              <label class="az-form-label">Nome do Responsável / Proprietário *</label>
-              <input type="text" id="venueOwnerName" class="az-form-input" placeholder="Ex: Roberto Alencar" required />
-            </div>
-
-            <div class="az-b2b-grid-2">
-              <div class="az-form-group">
-                <label class="az-form-label">CPF do Responsável *</label>
-                <input type="text" id="venueCpf" class="az-form-input" placeholder="000.000.000-00" maxlength="14" required oninput="window.azararApp.maskCPF(this)" />
-              </div>
-              <div class="az-form-group">
-                <label class="az-form-label">CNPJ do Local *</label>
-                <input type="text" id="venueCnpj" class="az-form-input" placeholder="00.000.000/0000-00" maxlength="18" required oninput="window.azararApp.maskCNPJ(this)" />
-              </div>
-            </div>
-
-            <div class="az-form-group">
-              <label class="az-form-label">Nome do Estabelecimento *</label>
-              <input type="text" id="venueName" class="az-form-input" placeholder="Ex: Boteco Sunset Orla" required />
-            </div>
-
-            <div class="az-b2b-grid-2">
-              <div class="az-form-group">
-                <label class="az-form-label">Categoria *</label>
-                <select id="venueCategory" class="az-form-select" required>
-                  <option value="bar">Bar & Petiscaria 🍸</option>
-                  <option value="nightclub">Balada & Nightclub 🔥</option>
-                  <option value="restaurant">Restaurante & Bistrô 🍽️</option>
-                  <option value="lounge">Lounge VIP ✨</option>
-                  <option value="beach">Praia & Barraca de Orla 🏖️</option>
-                </select>
-              </div>
-              <div class="az-form-group">
-                <label class="az-form-label">Telefone / WhatsApp *</label>
-                <input type="tel" id="venuePhone" class="az-form-input" placeholder="(83) 99999-8888" required oninput="window.azararApp.maskPhone(this)" />
-              </div>
-            </div>
-
-            <div class="az-form-group">
-              <label class="az-form-label">Endereço Completo do Local *</label>
-              <input type="text" id="venueAddress" class="az-form-input" placeholder="Ex: Av. Cabo Branco, 1420 - Cabo Branco, João Pessoa - PB" required />
-            </div>
-
-            <div class="az-form-group">
-              <label class="az-form-label">Instagram do Local (Opcional)</label>
-              <input type="text" id="venueInstagram" class="az-form-input" placeholder="@seuestabelecimento" />
-            </div>
-          </div>
-
-          <!-- SEÇÃO 2: PLANOS POR ESTRELAS (1 A 5 ESTRELAS) -->
-          <div class="az-b2b-section">
-            <span class="az-b2b-section-title">2. Escolha o Plano de Estrelas</span>
-            <p class="az-b2b-section-hint">Cada estrela concede direito a fotos e vídeos de alta visibilidade no radar:</p>
-            
-            <div class="az-b2b-star-plans-grid" id="b2bStarPlansGrid">
-              <!-- Plano 1 Estrela -->
-              <div class="az-star-plan-card" onclick="window.azararApp.selectStarPlan(1)" data-stars="1">
-                <div class="az-plan-radio-circle"></div>
-                <div class="az-star-plan-header">
-                  <span class="az-plan-stars">⭐ 1 Estrela</span>
-                  <span class="az-plan-price">R$ 99<small>/mês</small></span>
-                </div>
-                <div class="az-plan-benefits">
-                  <span>📸 <strong>1 Foto</strong> no perfil do local</span>
-                  <span>🎥 <strong>1 Vídeo</strong> demonstrativo</span>
-                  <span>📍 Presença oficial no radar</span>
-                </div>
-              </div>
-
-              <!-- Plano 2 Estrelas -->
-              <div class="az-star-plan-card" onclick="window.azararApp.selectStarPlan(2)" data-stars="2">
-                <div class="az-plan-radio-circle"></div>
-                <div class="az-star-plan-header">
-                  <span class="az-plan-stars">⭐⭐ 2 Estrelas</span>
-                  <span class="az-plan-price">R$ 179<small>/mês</small></span>
-                </div>
-                <div class="az-plan-benefits">
-                  <span>📸 <strong>2 Fotos</strong> em alta resolução</span>
-                  <span>🎥 <strong>2 Vídeos</strong> de ambiente</span>
-                  <span>🔥 Destaque com badge 2 Estrelas</span>
-                </div>
-              </div>
-
-              <!-- Plano 3 Estrelas -->
-              <div class="az-star-plan-card active" onclick="window.azararApp.selectStarPlan(3)" data-stars="3">
-                <div class="az-plan-popular-tag">MAIS ESCOLHIDO</div>
-                <div class="az-plan-radio-circle"></div>
-                <div class="az-star-plan-header">
-                  <span class="az-plan-stars">⭐⭐⭐ 3 Estrelas</span>
-                  <span class="az-plan-price">R$ 249<small>/mês</small></span>
-                </div>
-                <div class="az-plan-benefits">
-                  <span>📸 <strong>3 Fotos</strong> no carrossel</span>
-                  <span>🎥 <strong>3 Vídeos</strong> interativos</span>
-                  <span>⭐ Prioridade intermediária nas buscas</span>
-                </div>
-              </div>
-
-              <!-- Plano 4 Estrelas -->
-              <div class="az-star-plan-card" onclick="window.azararApp.selectStarPlan(4)" data-stars="4">
-                <div class="az-plan-radio-circle"></div>
-                <div class="az-star-plan-header">
-                  <span class="az-plan-stars">⭐⭐⭐⭐ 4 Estrelas</span>
-                  <span class="az-plan-price">R$ 349<small>/mês</small></span>
-                </div>
-                <div class="az-plan-benefits">
-                  <span>📸 <strong>4 Fotos</strong> profissionais</span>
-                  <span>🎥 <strong>4 Vídeos</strong> em destaque</span>
-                  <span>🥇 Selo Ouro de Parceiro Verificado</span>
-                </div>
-              </div>
-
-              <!-- Plano 5 Estrelas -->
-              <div class="az-star-plan-card is-vip-platinum" onclick="window.azararApp.selectStarPlan(5)" data-stars="5">
-                <div class="az-plan-vip-tag">MÁXIMA VISIBILIDADE</div>
-                <div class="az-plan-radio-circle"></div>
-                <div class="az-star-plan-header">
-                  <span class="az-plan-stars">⭐⭐⭐⭐⭐ 5 Estrelas</span>
-                  <span class="az-plan-price">R$ 499<small>/mês</small></span>
-                </div>
-                <div class="az-plan-benefits">
-                  <span>📸 <strong>5 Fotos</strong> de altíssima qualidade</span>
-                  <span>🎥 <strong>5 Vídeos</strong> da balada e drinks</span>
-                  <span>👑 Topo Absoluto no Radar & Busca</span>
-                </div>
-              </div>
-            </div>
-            <input type="hidden" id="selectedStarsTier" value="3" />
-          </div>
-
-          <!-- SEÇÃO 3: PERIODICIDADE DA ASSINATURA -->
-          <div class="az-b2b-section">
-            <span class="az-b2b-section-title">3. Periodicidade de Cobrança</span>
-            <div class="az-billing-cycles-row">
-              <label class="az-billing-cycle-card" onclick="window.azararApp.selectBillingCycle('monthly')">
-                <input type="radio" name="billingCycleRadio" value="monthly" checked />
-                <div class="az-cycle-content">
-                  <strong>Mensal</strong>
-                  <span>Cobrança a cada 30 dias</span>
-                  <em id="cyclePriceMonthly">R$ 249/mês</em>
-                </div>
-              </label>
-
-              <label class="az-billing-cycle-card" onclick="window.azararApp.selectBillingCycle('semiannual')">
-                <input type="radio" name="billingCycleRadio" value="semiannual" />
-                <div class="az-cycle-content">
-                  <span class="az-cycle-discount-pill">10% OFF</span>
-                  <strong>Semestral</strong>
-                  <span>Renovação a cada 6 meses</span>
-                  <em id="cyclePriceSemiannual">R$ 224/mês</em>
-                </div>
-              </label>
-
-              <label class="az-billing-cycle-card" onclick="window.azararApp.selectBillingCycle('annual')">
-                <input type="radio" name="billingCycleRadio" value="annual" />
-                <div class="az-cycle-content">
-                  <span class="az-cycle-discount-pill highlight">20% OFF</span>
-                  <strong>Anual</strong>
-                  <span>Renovação a cada 12 meses</span>
-                  <em id="cyclePriceAnnual">R$ 199/mês</em>
-                </div>
-              </label>
-            </div>
-            <input type="hidden" id="selectedBillingCycle" value="monthly" />
-
-            <!-- ALERTA DE BLOQUEIO POR INADIMPLÊNCIA CONFORME ESPECIFICADO NO ÁUDIO -->
-            <div class="az-b2b-warning-box">
-              <div class="az-warning-icon">⚠️</div>
-              <div class="az-warning-text">
-                <strong>Regra de Vencimento e Bloqueio:</strong>
-                <span>Na data de renovação da assinatura, o pagamento da próxima recorrência deve ser confirmado. Caso contrário, o acesso do estabelecimento ao Azarar será <strong>bloqueado</strong> e o local <strong>deixará de aparecer imediatamente</strong> no radar e nas buscas até a regularização.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- SEÇÃO 4: PAGAMENTO COM CARTÃO DE CRÉDITO -->
-          <div class="az-b2b-section">
-            <span class="az-b2b-section-title">4. Pagamento com Cartão de Crédito</span>
-            
-            <!-- Cartão Virtual Dinâmico -->
-            <div class="az-virtual-card-preview">
-              <div class="az-vcard-chip"></div>
-              <div class="az-vcard-brand" id="vcardBrand">VISA</div>
-              <div class="az-vcard-number" id="vcardNumber">•••• •••• •••• ••••</div>
-              <div class="az-vcard-footer">
-                <div>
-                  <small>TITULAR DO CARTÃO</small>
-                  <strong id="vcardHolder">SEU NOME AQUI</strong>
-                </div>
-                <div>
-                  <small>VALIDADE</small>
-                  <strong id="vcardExpiry">MM/AA</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="az-form-group">
-              <label class="az-form-label">Número do Cartão *</label>
-              <input type="text" id="cardInputNumber" class="az-form-input" placeholder="0000 0000 0000 0000" maxlength="19" required oninput="window.azararApp.handleCardNumberInput(this)" />
-            </div>
-
-            <div class="az-form-group">
-              <label class="az-form-label">Nome Impresso no Cartão *</label>
-              <input type="text" id="cardInputHolder" class="az-form-input" placeholder="Ex: ROBERTO M ALENCAR" required oninput="window.azararApp.handleCardHolderInput(this)" />
-            </div>
-
-            <div class="az-b2b-grid-2">
-              <div class="az-form-group">
-                <label class="az-form-label">Validade (MM/AA) *</label>
-                <input type="text" id="cardInputExpiry" class="az-form-input" placeholder="MM/AA" maxlength="5" required oninput="window.azararApp.handleCardExpiryInput(this)" />
-              </div>
-              <div class="az-form-group">
-                <label class="az-form-label">Código CVV *</label>
-                <input type="password" id="cardInputCvv" class="az-form-input" placeholder="123" maxlength="4" required />
-              </div>
-            </div>
-          </div>
-
-          <!-- SEÇÃO 5: UPLOAD DE MÍDIAS CONFORME O PLANO -->
-          <div class="az-b2b-section">
-            <div class="az-b2b-media-header">
-              <span class="az-b2b-section-title">5. Fotos e Vídeos do Estabelecimento</span>
-              <span class="az-b2b-quota-badge" id="b2bMediaQuotaBadge">Limite: 3 Fotos / 3 Vídeos</span>
-            </div>
-
-            <!-- MENSAGEM OBRIGATÓRIA DESTACADA DO ÁUDIO -->
-            <div class="az-b2b-notice-banner">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-              <span><strong>Aviso:</strong> Você pode alterar as fotos e os vídeos a qualquer momento no painel do local.</span>
-            </div>
-
-            <!-- Hidden inputs for real B2B photo and video file uploads -->
-            <input type="file" id="b2bUploadPhotoInput" accept="image/*" style="display: none;" onchange="window.azararApp.handleB2BFileInput('photo', this)">
-            <input type="file" id="b2bUploadVideoInput" accept="video/*" style="display: none;" onchange="window.azararApp.handleB2BFileInput('video', this)">
-
-            <div class="az-b2b-media-slots-container" id="b2bMediaSlotsContainer">
-              <!-- Gerado dinamicamente pelo JS de acordo com a quantidade de estrelas -->
-            </div>
-          </div>
-
-          <!-- BOTÃO FINALIZAR -->
-          <button type="submit" class="az-btn-submit-b2b" id="btnSubmitRegisterB2B">
-            <span>Aderir ao Plano e Ativar Local</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <!-- Toolbar de Navegação e Ações -->
+        <div class="az-wizard-actions-bar">
+          <button type="button" class="az-wizard-btn az-btn-prev" id="btnWizardPrev" onclick="window.azararApp.prevWizardQuestion()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>Anterior</span>
           </button>
-        </form>
+
+          <button type="button" class="az-wizard-btn az-btn-skip" id="btnWizardSkip" onclick="window.azararApp.skipWizardQuestion()" title="Pular esta pergunta sem responder">
+            <span>Pular</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <button type="button" class="az-wizard-btn az-btn-next-save" id="btnWizardNextSave" onclick="window.azararApp.saveAndNextWizardQuestion()">
+            <span id="lblWizardNextSave">Próximo</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <!-- Botão Salvar e Parar a Qualquer Momento -->
+        <div class="az-wizard-footer-finish">
+          <button type="button" class="az-wizard-finish-btn" onclick="window.azararApp.closePromptsWizardModal()">
+            <span>💾 Salvar e Parar por Aqui</span>
+          </button>
+        </div>
+
       </div>
     </div>
 
     <!-- ============================================ -->
-    <!-- MODAL: LOCAIS CADASTRADOS & BUSCA MULTI-CRITÉRIO -->
+    <!-- MODAL: OPÇÕES DO PERFIL DE OUTRO USUÁRIO      -->
     <!-- ============================================ -->
-    <div class="app-modal" id="modalRegisteredVenuesSearch" role="dialog" aria-modal="true">
-      <div class="modal-backdrop" onclick="window.azararApp.closeRegisteredVenuesSearchModal()"></div>
-      <div class="modal-card-sheet az-registered-venues-sheet">
-        <div class="az-venues-search-header">
-          <button type="button" class="modal-close-btn" onclick="window.azararApp.closeRegisteredVenuesSearchModal()">✕</button>
-          <span class="az-venues-badge">LOCAIS CADASTRADOS</span>
-          <h3 class="az-venues-title">Estabelecimentos no Azarar</h3>
-          <p class="az-venues-subtitle">Busca inteligente com algoritmo dinâmico de ordenação multi-critério.</p>
+    <div class="app-modal" id="modalOtherUserOptions" role="dialog" aria-modal="true" style="display: none;">
+      <div class="modal-backdrop" onclick="window.azararApp.closeOtherUserOptionsMenu()"></div>
+      <div class="modal-card-sheet az-options-modal-sheet" style="max-width: 380px; margin: auto; padding: 22px 18px; border-radius: 20px; background: #130722; border: 1px solid rgba(255, 255, 255, 0.12);">
+        <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px;">
+          <h3 class="modal-title" style="font-size: 16px; color: #f8fafc; font-weight: 600; margin: 0;">Opções do Perfil</h3>
+          <button type="button" class="modal-close-btn" onclick="window.azararApp.closeOtherUserOptionsMenu()" style="background: none; border: none; color: #94a3b8; font-size: 18px; cursor: pointer; padding: 4px;">✕</button>
         </div>
-
-        <!-- PAINEL DO ALGORITMO DE ORDENAÇÃO POR ORDEM -->
-        <div class="az-algorithm-sort-box">
-          <div class="az-algorithm-box-header">
-            <span class="az-algorithm-label">⚙️ Algoritmo de Prioridade na Busca:</span>
-            <span class="az-algorithm-hint">Escolha a ordem de prioridade dos 3 critérios</span>
-          </div>
-
-          <!-- Fila de 3 Critérios Ordenáveis -->
-          <div class="az-priority-order-row">
-            <div class="az-priority-slot">
-              <span class="az-priority-num">1º Lugar</span>
-              <select id="selectPriority1" class="az-priority-select" onchange="window.azararApp.onPriorityOrderChange()">
-                <option value="stars" selected>⭐ Estrelas</option>
-                <option value="people">👥 Pessoas no Local</option>
-                <option value="distance">📍 Distância</option>
-              </select>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button type="button" class="az-prof-option-item" onclick="window.azararApp.shareOtherUserProfile()">
+            <span class="az-opt-ico">🔗</span>
+            <div class="az-opt-text">
+              <strong>Compartilhar Perfil</strong>
+              <small>Copiar link direto para este perfil</small>
             </div>
-
-            <div class="az-priority-arrow">➔</div>
-
-            <div class="az-priority-slot">
-              <span class="az-priority-num">2º Lugar</span>
-              <select id="selectPriority2" class="az-priority-select" onchange="window.azararApp.onPriorityOrderChange()">
-                <option value="stars">⭐ Estrelas</option>
-                <option value="people" selected>👥 Pessoas no Local</option>
-                <option value="distance">📍 Distância</option>
-              </select>
+          </button>
+          <button type="button" class="az-prof-option-item" onclick="window.azararApp.muteOtherUser()">
+            <span class="az-opt-ico">🔕</span>
+            <div class="az-opt-text">
+              <strong>Silenciar Notificações</strong>
+              <small>Não receber avisos de aproximação</small>
             </div>
-
-            <div class="az-priority-arrow">➔</div>
-
-            <div class="az-priority-slot">
-              <span class="az-priority-num">3º Lugar</span>
-              <select id="selectPriority3" class="az-priority-select" onchange="window.azararApp.onPriorityOrderChange()">
-                <option value="stars">⭐ Estrelas</option>
-                <option value="people">👥 Pessoas no Local</option>
-                <option value="distance" selected>📍 Distância</option>
-              </select>
+          </button>
+          <button type="button" class="az-prof-option-item az-opt-danger" onclick="window.azararApp.blockOtherUser()">
+            <span class="az-opt-ico">🚫</span>
+            <div class="az-opt-text">
+              <strong>Bloquear Usuário</strong>
+              <small>Ocultar você e esta pessoa reciprocamente</small>
             </div>
-          </div>
-
-          <!-- Atalhos Rápidos para Combinações do Áudio -->
-          <div class="az-quick-order-presets">
-            <span style="font-size: 10px; color: #94a3b8; font-weight: 700;">Atalhos:</span>
-            <button type="button" class="az-order-preset-btn active" onclick="window.azararApp.applyOrderPreset(['stars', 'people', 'distance'])">
-              ⭐ Estrelas > 👥 Pessoas > 📍 Distância
-            </button>
-            <button type="button" class="az-order-preset-btn" onclick="window.azararApp.applyOrderPreset(['distance', 'people', 'stars'])">
-              📍 Distância > 👥 Pessoas > ⭐ Estrelas
-            </button>
-            <button type="button" class="az-order-preset-btn" onclick="window.azararApp.applyOrderPreset(['people', 'stars', 'distance'])">
-              👥 Pessoas > ⭐ Estrelas > 📍 Distância
-            </button>
-          </div>
+          </button>
+          <button type="button" class="az-prof-option-item az-opt-danger" onclick="window.azararApp.reportOtherUser()">
+            <span class="az-opt-ico">⚠️</span>
+            <div class="az-opt-text">
+              <strong>Denunciar Perfil</strong>
+              <small>Perfil falso, comportamento indevido ou spam</small>
+            </div>
+          </button>
         </div>
-
-        <!-- BARRA DE BUSCA POR TEXTO & RAIO -->
-        <div class="az-venues-filter-toolbar">
-          <div class="az-search-input-wrap">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#94a3b8" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="inputSearchRegisteredVenues" class="az-venues-search-input" placeholder="Buscar por nome, bairro ou estilo..." oninput="window.azararApp.onSearchRegisteredVenuesInput(this.value)" />
-          </div>
-
-          <div class="az-radius-pills-wrap">
-            <button type="button" class="az-radius-pill-btn" onclick="window.azararApp.setRegisteredSearchRadius(1000)">1 km</button>
-            <button type="button" class="az-radius-pill-btn" onclick="window.azararApp.setRegisteredSearchRadius(3000)">3 km</button>
-            <button type="button" class="az-radius-pill-btn active" onclick="window.azararApp.setRegisteredSearchRadius(5000)">5 km</button>
-            <button type="button" class="az-radius-pill-btn" onclick="window.azararApp.setRegisteredSearchRadius(15000)">15 km</button>
-            <button type="button" class="az-radius-pill-btn" onclick="window.azararApp.setRegisteredSearchRadius(30000)">30 km</button>
-          </div>
-        </div>
-
-        <!-- LISTAGEM DE RESULTADOS COM LAYOUT ESPECIFICADO NO ÁUDIO -->
-        <div class="az-registered-venues-results-list" id="registeredVenuesResultsContainer">
-          <!-- Injetado dinamicamente via JavaScript -->
-        </div>
-      </div>
-    </div>
-
-    <!-- ============================================ -->
-    <!-- MODAL: EDITAR FOTOS E VÍDEOS DO LOCAL -->
-    <!-- ============================================ -->
-    <div class="app-modal" id="modalEditVenueMedia" role="dialog" aria-modal="true">
-      <div class="modal-backdrop" onclick="window.azararApp.closeEditVenueMediaModal()"></div>
-      <div class="modal-card-sheet az-edit-media-sheet">
-        <div class="az-b2b-modal-header">
-          <button type="button" class="modal-close-btn" onclick="window.azararApp.closeEditVenueMediaModal()">✕</button>
-          <span class="az-b2b-badge">GERENCIAR MÍDIAS</span>
-          <h3 class="az-b2b-title" id="editMediaVenueName">Bar do Cuscuz</h3>
-          <p class="az-b2b-subtitle" id="editMediaVenueTier">Plano 3 Estrelas · 3 Fotos e 3 Vídeos</p>
-        </div>
-
-        <!-- AVISO OBRIGATÓRIO DO ÁUDIO -->
-        <div class="az-b2b-notice-banner" style="margin-bottom: 14px;">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          <span><strong>Você pode alterar as fotos e os vídeos a qualquer momento.</strong></span>
-        </div>
-
-        <div id="editMediaSlotsContainer" class="az-edit-media-slots-grid">
-          <!-- Injetado dinamicamente -->
-        </div>
-
-        <button type="button" class="az-btn-save-profile" style="margin-top: 16px;" onclick="window.azararApp.saveVenueMediaChanges()">
-          Salvar Alterações de Mídia
-        </button>
       </div>
     </div>
 
@@ -2453,7 +2451,6 @@
     window.__INITIAL_USER__ = <%= raw(@user_json ? @user_json.to_json : 'null') %>;
   </script>
 
-  <!-- JavaScript -->
-  <script src="/js/app.js?v=<%= Time.current.to_i %>"></script>
-</body>
-</html>
+  <!-- JavaScript (mtime cache-busted for production caching) -->
+  <% js_mtime = File.exist?(Rails.root.join("public/js/app.js")) ? File.mtime(Rails.root.join("public/js/app.js")).to_i : 1 %>
+  <script src="/js/app.js?v=<%= js_mtime %>"></script>

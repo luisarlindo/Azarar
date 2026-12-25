@@ -10,6 +10,9 @@ class User < ApplicationRecord
   has_many :received_messages, class_name: "DirectMessage", foreign_key: :recipient_id, dependent: :destroy
   has_many :subscriptions, dependent: :destroy
   has_many :payments, dependent: :destroy
+  has_many :sent_brindes, class_name: "Brinde", foreign_key: :sender_id, dependent: :destroy
+  has_many :received_brindes, class_name: "Brinde", foreign_key: :recipient_id, dependent: :destroy
+  has_many :profile_actions, foreign_key: :actor_id, dependent: :destroy
   has_one :active_subscription, -> { where(status: "active").where("expires_at IS NULL OR expires_at > ?", Time.current).order(created_at: :desc) }, class_name: "Subscription"
   belongs_to :current_venue, class_name: "Venue", optional: true
   has_many :checkins, dependent: :destroy
@@ -20,10 +23,10 @@ class User < ApplicationRecord
 
   PLANS = {
     "free" => { name: "Grátis", max_radius_meters: 5_000, price_cents: 0, badge: "Grátis" },
-    "bronze" => { name: "Bronze", max_radius_meters: 15_000, price_cents: 990, badge: "Bronze 🥉" },
-    "prata" => { name: "Prata", max_radius_meters: 30_000, price_cents: 1990, badge: "Prata 🥈" },
-    "ouro" => { name: "Ouro VIP", max_radius_meters: 50_000, price_cents: 3990, badge: "Ouro 🥇" },
-    "platina" => { name: "Platina Black", max_radius_meters: 100_000, price_cents: 6990, badge: "Platina 👑" }
+    "bronze" => { name: "Bronze", max_radius_meters: 20_000, price_cents: 990, badge: "Bronze 🥉" },
+    "prata" => { name: "Prata", max_radius_meters: 50_000, price_cents: 1990, badge: "Prata 🥈" },
+    "ouro" => { name: "Ouro VIP", max_radius_meters: 100_000, price_cents: 3990, badge: "Ouro 🥇" },
+    "platina" => { name: "Platina Black", max_radius_meters: 1_000_000, price_cents: 6990, badge: "Platina 👑" }
   }.freeze
 
   BOOST_TIERS = {
@@ -214,6 +217,7 @@ class User < ApplicationRecord
       )
       update!(plan: tier, plan_expires_at: expires)
     end
+    association(:active_subscription).reset
     true
   end
 
@@ -290,6 +294,17 @@ class User < ApplicationRecord
   def increment_boost_views!(count = 1)
     return unless boost_active?
     increment!(:boost_views_count, count)
+  end
+
+  def profile_completion_percentage
+    score = 20 # Base account (name, username, email)
+    score += 20 if avatar_image.attached? || avatar_url.present?
+    score += 15 if bio.present? && bio.strip.length >= 10
+    score += 20 if verified?
+    score += 10 if intentions.present?
+    prompts = preferences["prompts"]
+    score += 15 if prompts.is_a?(Hash) && prompts.values.any?(&:present?)
+    [score, 100].min
   end
 
   private

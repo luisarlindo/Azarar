@@ -4,21 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#07030e" />
+  <meta name="description" content="AZARAR — Conexões reais por proximidade com verificação facial, brindes instantâneos e chat efêmero." />
+  <meta property="og:title" content="AZARAR — Conecte-se com quem desperta seu interesse" />
+  <meta property="og:description" content="Encontre pessoas reais perto de você agora, ofereça um brinde e libere o chat instantâneo." />
+  <meta property="og:type" content="website" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.json" />
   <title>AZARAR - Conecte-se com quem desperta seu interesse</title>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
-  
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="/css/style.css?v=<%= Time.current.to_i %>" />
+
+  <% css_mtime = File.exist?(Rails.root.join("public/css/style.css")) ? File.mtime(Rails.root.join("public/css/style.css")).to_i : 1 %>
+  <link rel="stylesheet" href="/css/style.css?v=<%= css_mtime %>" />
 </head>
-<body style="margin: 0 !important; padding: 0 !important; background-color: #07030e; overflow: hidden; height: 100dvh; width: 100vw;">
+<body data-rails-env="<%= Rails.env %>" style="margin: 0 !important; padding: 0 !important; background-color: #07030e; overflow: hidden; height: 100dvh; width: 100vw;">
   <%= yield %>
 </body>
 </html>

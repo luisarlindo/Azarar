@@ -20,6 +20,8 @@ class HomeController < ApplicationController
       plan: u.current_plan,
       planBadge: u.plan_badge,
       radiusMeters: u.radius_meters,
+      maxRadiusMeters: u.max_radar_distance,
+      profileCompletion: u.profile_completion_percentage,
       preferences: u.preferences || {},
       sou: u.sou,
       acompanhado: u.acompanhado,

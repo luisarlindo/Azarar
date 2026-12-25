@@ -6,6 +6,7 @@ class SessionsController < ApplicationController
     user = User.where("lower(username) = ? OR lower(email_or_phone) = ?", identifier, identifier).first
 
     if user&.authenticate(params[:password])
+      reset_session
       session[:user_id] = user.id
       cookies.encrypted[:user_id] = user.id
       user.update(online_now: true)
@@ -29,7 +30,13 @@ class SessionsController < ApplicationController
               faceSimilarityScore: user.face_similarity_score || 98.8,
               bio: user.bio,
               intent: user.intentions || "Relacionamento Sério",
-              vibe: user.vibe || "🍹 No balcão do bar"
+              vibe: user.vibe || "🍹 No balcão do bar",
+              plan: user.current_plan,
+              planBadge: user.plan_badge,
+              radiusMeters: user.radius_meters,
+              maxRadiusMeters: user.max_radar_distance,
+              preferences: user.preferences || {},
+              profileCompletion: user.profile_completion_percentage
             }
           }
         end

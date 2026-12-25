@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_15_062952) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_204600) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -39,6 +39,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_15_062952) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "brindes", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "recipient_id", null: false
+    t.datetime "reciprocated_at"
+    t.integer "sender_id", null: false
+    t.string "status", default: "sent", null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipient_id", "status"], name: "index_brindes_on_recipient_id_and_status"
+    t.index ["recipient_id"], name: "index_brindes_on_recipient_id"
+    t.index ["sender_id", "recipient_id"], name: "index_brindes_on_sender_id_and_recipient_id", unique: true
+    t.index ["sender_id", "status"], name: "index_brindes_on_sender_id_and_status"
+    t.index ["sender_id"], name: "index_brindes_on_sender_id"
+  end
+
   create_table "checkins", force: :cascade do |t|
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
@@ -60,6 +74,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_15_062952) do
     t.integer "sender_id", null: false
     t.datetime "updated_at", null: false
     t.index ["recipient_id"], name: "index_direct_messages_on_recipient_id"
+    t.index ["sender_id", "recipient_id", "created_at"], name: "idx_direct_messages_conversation"
     t.index ["sender_id"], name: "index_direct_messages_on_sender_id"
   end
 
@@ -115,6 +130,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_15_062952) do
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.index ["user_id"], name: "index_posts_on_user_id"
+  end
+
+  create_table "profile_actions", force: :cascade do |t|
+    t.string "action_type", null: false
+    t.integer "actor_id", null: false
+    t.datetime "created_at", null: false
+    t.text "reason"
+    t.integer "target_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["actor_id", "action_type"], name: "index_profile_actions_on_actor_id_and_action_type"
+    t.index ["actor_id", "target_id", "action_type"], name: "idx_profile_actions_unique", unique: true
+    t.index ["actor_id"], name: "index_profile_actions_on_actor_id"
+    t.index ["target_id"], name: "index_profile_actions_on_target_id"
   end
 
   create_table "subscriptions", force: :cascade do |t|
@@ -220,6 +248,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_15_062952) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "brindes", "users", column: "recipient_id"
+  add_foreign_key "brindes", "users", column: "sender_id"
   add_foreign_key "checkins", "users"
   add_foreign_key "checkins", "venues"
   add_foreign_key "direct_messages", "users", column: "recipient_id"
@@ -229,5 +259,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_15_062952) do
   add_foreign_key "mural_messages", "users"
   add_foreign_key "payments", "users"
   add_foreign_key "posts", "users"
+  add_foreign_key "profile_actions", "users", column: "actor_id"
+  add_foreign_key "profile_actions", "users", column: "target_id"
   add_foreign_key "subscriptions", "users"
 end

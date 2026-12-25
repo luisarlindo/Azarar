@@ -114,7 +114,7 @@ html, body {
   position: relative;
   z-index: 10;
   width: 100% !important;
-  max-width: 480px !important;
+  max-width: 513px !important;
   height: 100% !important;
   height: 100dvh !important;
   max-height: 100dvh !important;
@@ -6466,8 +6466,9 @@ html, body {
 .az-topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 12px 18px;
+  min-height: 62px;
   background: rgba(7, 10, 20, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -6503,6 +6504,10 @@ html, body {
 }
 
 .az-topbar-brand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9683,474 +9688,498 @@ html, body {
   margin-bottom: 4px;
 }
 
+
+
+
+
+
 /* ==========================================================================
-   LATERAL 3-COLUMN FLASH BOOST LAYOUT (MATCHING REFERENCE DESIGN)
+   DEDICATED FLASH BOOST TAB (BETWEEN TOPBAR AND BOTTOM DOCK, TOGGLEABLE)
    ========================================================================== */
 
-.flash-boost-sheet {
-  padding-left: 8px !important;
-  padding-right: 8px !important;
+/* Register custom property for smooth clockwise border rotation */
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
 }
 
-.boost-hero-graphic {
-  text-align: center;
-  padding: 2px 8px 8px;
+@keyframes rotateBorderClockwise {
+  0% {
+    --border-angle: 0deg;
+  }
+  100% {
+    --border-angle: 360deg;
+  }
 }
 
-.boost-hero-graphic .boost-icon-pulse {
-  font-size: 22px;
-  line-height: 1;
-  margin-bottom: 2px;
+.tab-page.tab-boost {
+  display: none !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 513px !important;
+  height: 100% !important;
+  min-height: calc(100dvh - 142px) !important;
+  max-height: calc(100dvh - 142px) !important;
+  margin: 0 auto !important;
+  padding: 4px 2.5px 4px 2.5px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  animation: fadeIn 0.22s ease !important;
 }
 
-.boost-hero-graphic .boost-callout-title {
-  font-size: 13px;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0 0 2px 0;
+.tab-page.tab-boost.active {
+  display: flex !important;
 }
 
-.boost-hero-graphic .boost-callout-desc {
-  font-size: 9.5px;
-  color: #94a3b8;
-  margin: 0 auto;
-  max-width: 320px;
-  line-height: 1.3;
-}
-
-/* 3-Column Lateral Grid */
-.boost-tiers-grid.lateral-boost-grid {
+/* 3-Column Lateral Grid inside Tab Boost */
+.tab-boost .lateral-boost-grid {
   display: flex !important;
   flex-direction: row !important;
   align-items: stretch !important;
   justify-content: space-between !important;
-  gap: 6px !important;
-  margin: 8px 0 10px 0 !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  padding: 0 !important;
   width: 100% !important;
+  height: 100% !important;
+  flex: 1 1 0 !important;
   box-sizing: border-box !important;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  overflow: hidden !important;
 }
 
-.boost-tiers-grid.lateral-boost-grid::-webkit-scrollbar {
-  display: none;
+/* Card: Scaled to fit content area with high density and rich perks */
+.tab-boost .boost-tier-col-card {
+  position: relative !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  border-radius: 16px !important;
+  padding: 8px 2.5px 7px 2.5px !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  transform: none !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
 }
 
-/* Base Lateral Column Card */
-.boost-tier-col-card {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 105px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-radius: 18px;
-  padding: 12px 5px 10px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-sizing: border-box;
-  overflow: hidden;
+/* No translateY on hover to ensure top border is never hidden or clipped */
+.tab-boost .boost-tier-col-card:hover {
+  transform: none !important;
 }
 
-.boost-tier-col-card:hover {
-  transform: translateY(-2px);
+/* Remove mirror reflection completely */
+.tab-boost .boost-tier-col-card::after {
+  display: none !important;
+  content: none !important;
 }
 
-/* --- TIER 1: PISTA (AZUL NEON) --- */
-.boost-tier-col-card.pista-boost-tier {
-  border: 1.5px solid rgba(0, 210, 255, 0.4);
-  background: linear-gradient(180deg, rgba(8, 26, 46, 0.95) 0%, rgba(4, 14, 26, 0.98) 100%);
-  box-shadow: 0 0 14px rgba(0, 210, 255, 0.18), inset 0 0 12px rgba(0, 210, 255, 0.08);
+/* --- TIER 1: PISTA (COR SÓLIDA AZUL NEON EM REPOUSO; GIRO HORÁRIO TRICOLOR NO HOVER) --- */
+.tab-boost .boost-tier-col-card.pista-boost-tier {
+  border: 2px solid #00d2ff !important;
+  background: linear-gradient(180deg, rgba(2, 18, 36, 0.98) 0%, rgba(1, 8, 18, 0.99) 100%) !important;
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.28), inset 0 0 12px rgba(0, 210, 255, 0.06) !important;
 }
 
-.boost-tier-col-card.pista-boost-tier:hover,
-.boost-tier-col-card.pista-boost-tier.active {
-  border-color: #00d2ff !important;
-  box-shadow: 0 0 22px rgba(0, 210, 255, 0.55), inset 0 0 14px rgba(0, 210, 255, 0.18) !important;
-  transform: translateY(-2px);
+.tab-boost .boost-tier-col-card.pista-boost-tier:hover,
+.tab-boost .boost-tier-col-card.pista-boost-tier.hover-active {
+  border: 2px solid transparent !important;
+  background: 
+    linear-gradient(180deg, rgba(2, 18, 36, 0.98) 0%, rgba(1, 8, 18, 0.99) 100%) padding-box,
+    conic-gradient(from var(--border-angle), #00d2ff 0%, #ff007f 33.3%, #fbbf24 66.6%, #00d2ff 100%) border-box !important;
+  animation: rotateBorderClockwise 3.6s linear infinite !important;
+  box-shadow: 0 0 24px rgba(0, 210, 255, 0.7), 0 0 35px rgba(255, 0, 127, 0.4), inset 0 0 16px rgba(0, 210, 255, 0.15) !important;
 }
 
-/* --- TIER 2: CAMAROTE (ROSA NEON) --- */
-.boost-tier-col-card.camarote-boost-tier {
-  border: 1.5px solid rgba(255, 0, 127, 0.4);
-  background: linear-gradient(180deg, rgba(38, 8, 30, 0.95) 0%, rgba(18, 4, 16, 0.98) 100%);
-  box-shadow: 0 0 14px rgba(255, 0, 127, 0.18), inset 0 0 12px rgba(255, 0, 127, 0.08);
+/* --- TIER 2: CAMAROTE (COR SÓLIDA ROSA NEON EM REPOUSO; GIRO HORÁRIO TRICOLOR NO HOVER) --- */
+.tab-boost .boost-tier-col-card.camarote-boost-tier {
+  border: 2px solid #ff007f !important;
+  background: linear-gradient(180deg, rgba(32, 5, 25, 0.98) 0%, rgba(15, 2, 12, 0.99) 100%) !important;
+  box-shadow: 0 0 16px rgba(255, 0, 127, 0.28), inset 0 0 12px rgba(255, 0, 127, 0.06) !important;
 }
 
-.boost-tier-col-card.camarote-boost-tier:hover,
-.boost-tier-col-card.camarote-boost-tier.active {
-  border-color: #ff007f !important;
-  box-shadow: 0 0 22px rgba(255, 0, 127, 0.55), inset 0 0 14px rgba(255, 0, 127, 0.18) !important;
-  transform: translateY(-2px);
+.tab-boost .boost-tier-col-card.camarote-boost-tier:hover,
+.tab-boost .boost-tier-col-card.camarote-boost-tier.hover-active {
+  border: 2px solid transparent !important;
+  background: 
+    linear-gradient(180deg, rgba(32, 5, 25, 0.98) 0%, rgba(15, 2, 12, 0.99) 100%) padding-box,
+    conic-gradient(from var(--border-angle), #ff007f 0%, #fbbf24 33.3%, #00d2ff 66.6%, #ff007f 100%) border-box !important;
+  animation: rotateBorderClockwise 3.6s linear infinite !important;
+  box-shadow: 0 0 24px rgba(255, 0, 127, 0.7), 0 0 35px rgba(0, 210, 255, 0.4), inset 0 0 16px rgba(255, 0, 127, 0.15) !important;
 }
 
-/* --- TIER 3: ÁREA VIP (DOURADO NEON) --- */
-.boost-tier-col-card.vip-boost-tier {
-  border: 1.5px solid rgba(251, 191, 36, 0.45);
-  background: linear-gradient(180deg, rgba(38, 28, 6, 0.95) 0%, rgba(18, 12, 3, 0.98) 100%);
-  box-shadow: 0 0 14px rgba(251, 191, 36, 0.18), inset 0 0 12px rgba(251, 191, 36, 0.08);
+/* --- TIER 3: ÁREA VIP (COR SÓLIDA DOURADA EM REPOUSO; GIRO HORÁRIO TRICOLOR NO HOVER) --- */
+.tab-boost .boost-tier-col-card.vip-boost-tier {
+  border: 2px solid #fbbf24 !important;
+  background: linear-gradient(180deg, rgba(32, 23, 4, 0.98) 0%, rgba(15, 10, 1, 0.99) 100%) !important;
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.28), inset 0 0 12px rgba(251, 191, 36, 0.06) !important;
 }
 
-.boost-tier-col-card.vip-boost-tier:hover,
-.boost-tier-col-card.vip-boost-tier.active {
-  border-color: #fbbf24 !important;
-  box-shadow: 0 0 22px rgba(251, 191, 36, 0.55), inset 0 0 14px rgba(251, 191, 36, 0.18) !important;
-  transform: translateY(-2px);
-}
-
-/* Ribbons / Badges */
-.boost-col-badge-pop {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #ff007f, #ff2a7a);
-  color: #fff;
-  font-size: 6px;
-  font-weight: 900;
-  padding: 2px 6px;
-  border-radius: 0 0 6px 6px;
-  white-space: nowrap;
-  letter-spacing: 0.3px;
-  box-shadow: 0 2px 6px rgba(255, 0, 127, 0.5);
-  z-index: 3;
-}
-
-.boost-col-badge-vip {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #f59e0b, #fbbf24);
-  color: #1a0f00;
-  font-size: 6px;
-  font-weight: 900;
-  padding: 2px 6px;
-  border-radius: 0 0 6px 6px;
-  white-space: nowrap;
-  letter-spacing: 0.3px;
-  box-shadow: 0 2px 6px rgba(251, 191, 36, 0.6);
-  z-index: 3;
+.tab-boost .boost-tier-col-card.vip-boost-tier:hover,
+.tab-boost .boost-tier-col-card.vip-boost-tier.hover-active {
+  border: 2px solid transparent !important;
+  background: 
+    linear-gradient(180deg, rgba(32, 23, 4, 0.98) 0%, rgba(15, 10, 1, 0.99) 100%) padding-box,
+    conic-gradient(from var(--border-angle), #fbbf24 0%, #00d2ff 33.3%, #ff007f 66.6%, #fbbf24 100%) border-box !important;
+  animation: rotateBorderClockwise 3.6s linear infinite !important;
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.7), 0 0 35px rgba(255, 0, 127, 0.4), inset 0 0 16px rgba(251, 191, 36, 0.15) !important;
 }
 
 /* Card Header Section */
-.boost-col-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 4px;
+.tab-boost .boost-col-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+  flex-shrink: 0 !important;
 }
 
-.boost-col-icon {
-  font-size: 18px;
-  line-height: 1;
-  margin-bottom: 3px;
+.tab-boost .boost-head-svg {
+  display: block !important;
+  margin: 0 auto 2px auto !important;
+  width: 22px !important;
+  height: 22px !important;
 }
 
-.boost-icon-pista {
-  filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.9));
+.tab-boost .boost-icon-pista .boost-head-svg {
+  filter: drop-shadow(0 0 7px rgba(0, 210, 255, 0.95)) !important;
 }
 
-.boost-icon-camarote {
-  filter: drop-shadow(0 0 8px rgba(255, 0, 127, 0.9));
+.tab-boost .boost-icon-camarote .boost-head-svg {
+  filter: drop-shadow(0 0 7px rgba(255, 0, 127, 0.95)) !important;
 }
 
-.boost-icon-vip {
-  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.9));
+.tab-boost .boost-icon-vip .boost-head-svg {
+  filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.95)) !important;
 }
 
-.boost-col-title {
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  margin: 0 0 1px 0;
-  text-transform: uppercase;
-  white-space: nowrap;
+.tab-boost .boost-col-title {
+  font-size: 12.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.5px !important;
+  margin: 0 0 1px 0 !important;
+  text-transform: uppercase !important;
+  white-space: normal !important;
 }
 
-.boost-col-sub {
-  font-size: 6.5px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-  opacity: 0.9;
-  line-height: 1.15;
-  display: block;
+.tab-boost .pista-glow {
+  color: #00d2ff !important;
+  text-shadow: 0 0 8px rgba(0, 210, 255, 0.8) !important;
 }
 
-/* Perks List */
-.boost-col-perks {
-  list-style: none;
-  padding: 0;
-  margin: 5px 0 6px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-align: left;
+.tab-boost .camarote-glow {
+  color: #ff007f !important;
+  text-shadow: 0 0 8px rgba(255, 0, 127, 0.8) !important;
 }
 
-.boost-col-perks li {
-  display: flex;
-  align-items: flex-start;
-  gap: 3px;
-  font-size: 7.5px;
-  line-height: 1.22;
-  color: #e2e8f0;
+.tab-boost .vip-glow {
+  color: #fbbf24 !important;
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.8) !important;
 }
 
-.col-perk-ico {
-  font-size: 8px;
-  flex-shrink: 0;
-  line-height: 1.1;
-  margin-top: 0.5px;
+.tab-boost .boost-col-sub {
+  font-size: 6.6px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.3px !important;
+  text-transform: uppercase !important;
+  line-height: 1.1 !important;
+  display: block !important;
 }
 
-.col-perk-content {
-  flex: 1;
-  min-width: 0;
-  word-break: break-word;
+.tab-boost .pista-sub {
+  color: #38bdf8 !important;
 }
 
-.col-perk-sub {
-  display: block;
-  font-size: 6.5px;
-  color: #94a3b8;
-  font-weight: 400;
-  line-height: 1.1;
+.tab-boost .camarote-sub {
+  color: #f43f5e !important;
 }
 
-/* Avatars Row */
-.boost-col-avatars {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 3px;
-  margin: 4px 0 6px 0;
+.tab-boost .vip-sub {
+  color: #d97706 !important;
 }
 
-.boost-col-avatars img {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
+/* Detailed Perks List: Exact margins & spacing requested by user */
+.tab-boost .boost-col-perks {
+  list-style: none !important;
+  padding: 0 1px !important;
+  margin: 15px 0 6px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+}
+
+.tab-boost .boost-col-perks li {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin-bottom: 20px !important;
+}
+
+.tab-boost .boost-col-perks li:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Responsive adjustment for compact viewports under 660px height */
+@media (max-height: 660px) {
+  .tab-boost .boost-col-perks {
+    margin: 6px 0 4px 0 !important;
+  }
+  .tab-boost .boost-col-perks li {
+    margin-bottom: 3.5px !important;
+  }
+}
+
+/* Perk SVG Icons: 15px width and height */
+.tab-boost .perk-svg-ico {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+}
+
+.tab-boost .col-perk-content {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: calc(100% - 19px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Perk Titles */
+.tab-boost .col-perk-content strong {
+  color: #ffffff !important;
+  font-size: 11.8px !important;
+  display: block !important;
+  line-height: 1.15 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.15px !important;
+  white-space: normal !important;
+}
+
+/* Borda differentiation perk title: single line, fills width */
+.tab-boost .perk-borda-title {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 2.5px !important;
+  flex-wrap: wrap !important;
+  line-height: 1.1 !important;
+  width: 100% !important;
+}
+
+/* Borda label: exactly 10.8px font-size */
+.tab-boost .borda-label {
+  font-size: 10.8px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1px !important;
+  color: #cbd5e1 !important;
+  text-transform: uppercase !important;
+  flex-shrink: 0 !important;
+}
+
+/* Neon color labels: calibrated to 10.8px */
+.tab-boost .text-neon-pista {
+  color: #00d2ff !important;
+  font-size: 10.8px !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 6px rgba(0, 210, 255, 0.7) !important;
+  letter-spacing: -0.2px !important;
+  white-space: normal !important;
+}
+
+.tab-boost .text-neon-camarote {
+  color: #ff007f !important;
+  font-size: 10.8px !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 6px rgba(255, 0, 127, 0.7) !important;
+  letter-spacing: -0.2px !important;
+  white-space: normal !important;
+}
+
+.tab-boost .text-neon-vip {
+  color: #fbbf24 !important;
+  font-size: 10.8px !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.7) !important;
+  letter-spacing: -0.2px !important;
+  white-space: normal !important;
+}
+
+/* Perk Subtitles / Descriptions: clean, legible, fills width */
+.tab-boost .col-perk-sub {
+  display: block !important;
+  font-size: 9.2px !important;
+  color: #94a3b8 !important;
+  font-weight: 500 !important;
+  line-height: 1.15 !important;
+  margin-top: 1px !important;
+  letter-spacing: -0.15px !important;
+  white-space: normal !important;
+}
+
+/* Avatars Row: Anchored gracefully above pricing */
+.tab-boost .boost-col-avatars {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 3.5px !important;
+  margin-top: auto !important;
+  margin-bottom: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+.tab-boost .boost-col-avatars img {
+  width: 23px !important;
+  height: 23px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+.tab-boost .mini-avatar-pista {
+  border: 1.6px solid #00d2ff !important;
+  box-shadow: 0 0 6px rgba(0, 210, 255, 0.8) !important;
+}
+
+.tab-boost .mini-avatar-camarote {
+  border: 1.6px solid #ff007f !important;
+  box-shadow: 0 0 6px rgba(255, 0, 127, 0.8) !important;
+}
+
+.tab-boost .mini-avatar-vip {
+  border: 1.6px solid #fbbf24 !important;
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.8) !important;
+}
+
+/* Footer Section with Price and Button: Stays Strictly Inside Card */
+.tab-boost .boost-col-footer {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  margin-top: 0 !important;
+  flex-shrink: 0 !important;
+  padding-bottom: 2px !important;
 }
 
 /* Pricing Row */
-.boost-col-pricing {
-  margin: 3px 0 6px 0;
-  text-align: center;
+.tab-boost .boost-col-pricing {
+  margin: 0 0 3px 0 !important;
+  text-align: center !important;
+  flex-shrink: 0 !important;
 }
 
-.boost-col-price {
-  font-size: 13.5px;
-  font-weight: 900;
-  line-height: 1.1;
-  white-space: nowrap;
+.tab-boost .boost-col-price {
+  font-size: 15.5px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  white-space: normal !important;
+  color: #ffffff !important;
 }
 
-.boost-col-unit {
-  font-size: 7px;
-  color: #94a3b8;
-  font-weight: 600;
-  text-transform: lowercase;
-  margin-top: 1px;
+.tab-boost .boost-col-unit {
+  font-size: 7px !important;
+  color: #94a3b8 !important;
+  font-weight: 600 !important;
+  text-transform: lowercase !important;
+  margin-top: 1px !important;
 }
 
 /* Action Pill Buttons */
-.btn-col-action {
-  width: 100%;
-  border: none;
-  border-radius: 999px;
-  padding: 6px 2px;
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: block;
-  text-align: center;
-  white-space: nowrap;
-  box-sizing: border-box;
+.tab-boost .btn-col-action {
+  width: 100% !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 6.5px 2px !important;
+  font-size: 8.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  display: block !important;
+  text-align: center !important;
+  white-space: normal !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
 }
 
-.btn-pista-pill {
-  background: linear-gradient(135deg, #00d2ff, #00b4d8);
-  color: #021a2d;
-  box-shadow: 0 0 10px rgba(0, 210, 255, 0.45);
+.tab-boost .btn-pista-pill {
+  background: #00d2ff !important;
+  background: linear-gradient(135deg, #00d2ff, #0091ea) !important;
+  color: #02182b !important;
+  box-shadow: 0 0 9px rgba(0, 210, 255, 0.55) !important;
 }
 
-.btn-pista-pill:hover,
-.btn-pista-pill:active {
-  box-shadow: 0 0 16px rgba(0, 210, 255, 0.85);
-  transform: scale(1.02);
+.tab-boost .btn-pista-pill:hover,
+.tab-boost .btn-pista-pill:active {
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.9) !important;
+  transform: scale(1.02) !important;
 }
 
-.btn-camarote-pill {
-  background: linear-gradient(135deg, #ff007f, #ff2a7a);
-  color: #ffffff;
-  box-shadow: 0 0 10px rgba(255, 0, 127, 0.45);
+.tab-boost .btn-camarote-pill {
+  background: #ff007f !important;
+  background: linear-gradient(135deg, #ff007f, #e11d48) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 9px rgba(255, 0, 127, 0.5) !important;
 }
 
-.btn-camarote-pill:hover,
-.btn-camarote-pill:active {
-  box-shadow: 0 0 16px rgba(255, 0, 127, 0.85);
-  transform: scale(1.02);
+.tab-boost .btn-camarote-pill:hover,
+.tab-boost .btn-camarote-pill:active {
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.85) !important;
+  transform: scale(1.02) !important;
 }
 
-.btn-vip-pill {
-  background: linear-gradient(135deg, #fbbf24, #f59e0b);
-  color: #1e1302;
-  box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+.tab-boost .btn-vip-pill {
+  background: #fbbf24 !important;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+  color: #1a0f00 !important;
+  box-shadow: 0 0 9px rgba(251, 191, 36, 0.5) !important;
 }
 
-.btn-vip-pill:hover,
-.btn-vip-pill:active {
-  box-shadow: 0 0 16px rgba(251, 191, 36, 0.85);
-  transform: scale(1.02);
+.tab-boost .btn-vip-pill:hover,
+.tab-boost .btn-vip-pill:active {
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.85) !important;
+  transform: scale(1.02) !important;
 }
 
-.lateral-bottom-box {
-  margin-top: 4px !important;
-  padding: 4px 0 2px !important;
-  text-align: center;
+/* Floating Flash Boost FAB in Bottom Dock: Glow and Pulse when Active */
+.az-fab-lightning-btn.active {
+  background: linear-gradient(135deg, #00d2ff 0%, #ff007f 50%, #fbbf24 100%) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 25px rgba(255, 0, 127, 0.9), 0 0 45px rgba(0, 210, 255, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.6) !important;
+  animation: boostFabPulse 1.4s infinite alternate !important;
+  transform: translateY(-10px) scale(1.12) !important;
 }
 
-.boost-tier-radio {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  margin-top: 2px;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-  position: relative;
+@keyframes boostFabPulse {
+  0% {
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.8), 0 0 35px rgba(0, 210, 255, 0.6);
+    transform: translateY(-10px) scale(1.1);
+  }
+  100% {
+    box-shadow: 0 0 32px rgba(251, 191, 36, 1), 0 0 50px rgba(255, 0, 127, 0.9), 0 0 65px rgba(0, 210, 255, 0.8);
+    transform: translateY(-12px) scale(1.18);
+  }
 }
 
-.boost-tier-main {
-  flex: 1;
-  min-width: 0;
-}
-
-.boost-tier-title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2px;
-}
-
-.boost-tier-name {
-  font-size: 14px;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0;
-}
-
-.boost-tier-name.pista-glow {
-  color: #00d2ff !important;
-  text-shadow: 0 0 10px rgba(0, 210, 255, 0.75) !important;
-}
-
-.boost-tier-name.camarote-glow,
-.boost-tier-name.super-glow {
-  color: #ff007f !important;
-  text-shadow: 0 0 10px rgba(255, 0, 127, 0.7) !important;
-  background: none !important;
-  -webkit-background-clip: unset !important;
-  -webkit-text-fill-color: initial !important;
-}
-
-.boost-tier-name.vip-glow,
-.boost-tier-name.king-glow {
-  color: #fbbf24 !important;
-  text-shadow: 0 0 12px rgba(251, 191, 36, 0.8) !important;
-  background: none !important;
-  -webkit-background-clip: unset !important;
-  -webkit-text-fill-color: initial !important;
-}
-
-.boost-tier-sub {
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-  display: block;
-}
-
-.boost-tier-sub.pista-sub {
-  color: #38bdf8;
-}
-
-.boost-tier-sub.camarote-sub {
-  color: #ff5294;
-}
-
-.boost-tier-sub.vip-sub {
-  color: #fbbf24;
-}
-
-.boost-tier-price {
-  font-size: 14.5px;
-  font-weight: 900;
-  color: #fff;
-}
-
-.boost-tier-duration {
-  display: block;
-  font-size: 11px;
-  color: #94a3b8;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-/* Mini Avatars Preview */
-.boost-avatar-preview-row {
-  margin-top: 8px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.boost-mini-avatars {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.boost-mini-avatars img {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-}
-
-.mini-avatar-pista {
-  border: 2px solid #00d2ff !important;
-  box-shadow: 0 0 8px rgba(0, 210, 255, 0.85) !important;
-}
-
-.mini-avatar-camarote {
-  border: 2px solid #ff007f !important;
-  box-shadow: 0 0 8px rgba(255, 0, 127, 0.8) !important;
-}
-
-.mini-avatar-vip {
-  border: 2px solid #fbbf24 !important;
-  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8) !important;
-}
 
 /* Dynamic Buttons for Boost Tiers */
 .btn-activate-boost.btn-pista-boost {
-  background: linear-gradient(135deg, #00d2ff, #0091ea, #0284c7) !important;
+  background: linear-gradient(135deg, #00d2ff, #0091ea) !important;
   box-shadow: 0 0 24px rgba(0, 210, 255, 0.55) !important;
-  color: #ffffff !important;
+  color: #02182b !important;
   font-weight: 900 !important;
 }
 
@@ -10365,13 +10394,13 @@ html, body {
 .az-boost-live-hud.tier-pista .hud-rank-badge {
   border-color: rgba(0, 210, 255, 0.4) !important;
   color: #00d2ff !important;
-  background: rgba(0, 210, 255, 0.15) !important;
+  background: rgba(0, 210, 255, 0.1) !important;
 }
 
 .az-boost-live-hud.tier-pista .hud-timer-badge {
   border-color: rgba(0, 210, 255, 0.4) !important;
   color: #00d2ff !important;
-  background: rgba(0, 210, 255, 0.15) !important;
+  background: rgba(0, 210, 255, 0.1) !important;
 }
 
 .az-boost-live-hud.tier-pista .hud-pulse-dot {
@@ -10427,6 +10456,7 @@ html, body {
 .az-nearby-row.boosted-rank-1.boosted-pista {
   border: 1.5px solid rgba(0, 210, 255, 0.6) !important;
   box-shadow: 0 0 16px rgba(0, 210, 255, 0.3) !important;
+  background: linear-gradient(90deg, rgba(0, 210, 255, 0.12) 0%, rgba(20, 7, 34, 0.8) 100%) !important;
 }
 
 .az-nearby-row.boosted-rank-1.boosted-camarote {
@@ -10956,7 +10986,7 @@ html, body {
 .btn-toggle-pwd,
 .az-drawer-close-btn,
 .modal-close-btn {
-  white-space: nowrap !important;
+  white-space: normal !important;
   flex-shrink: 0;
 }
 
@@ -10965,7 +10995,7 @@ html, body {
 .az-logo-text {
   font-family: var(--font-brand);
   letter-spacing: -0.4px;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .brand-tagline {
@@ -10995,7 +11025,7 @@ html, body {
   font-size: clamp(15px, 4vw, 18px);
   font-weight: 800;
   letter-spacing: -0.2px;
-  white-space: nowrap !important;
+  white-space: normal !important;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -11012,18 +11042,18 @@ html, body {
 
 .form-submit-btn {
   font-size: clamp(13.5px, 3.6vw, 15px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .btn-primary .btn-text,
 .btn-secondary .btn-text {
-  white-space: nowrap !important;
+  white-space: normal !important;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .az-btn-demo-fill {
-  white-space: nowrap !important;
+  white-space: normal !important;
   font-size: clamp(10.5px, 2.9vw, 12px) !important;
   max-width: 100%;
   overflow: hidden;
@@ -11067,7 +11097,7 @@ html, body {
   font-weight: 700 !important;
   letter-spacing: -0.15px !important;
   line-height: 1.2 !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   display: flex !important;
@@ -11078,7 +11108,7 @@ html, body {
 }
 
 .vibe-chip {
-  white-space: nowrap !important;
+  white-space: normal !important;
   font-size: clamp(10.5px, 2.8vw, 12px) !important;
 }
 
@@ -11089,14 +11119,14 @@ html, body {
   font-size: clamp(9px, 2.5vw, 10.5px) !important;
   font-weight: 700;
   letter-spacing: 0.2px;
-  white-space: nowrap !important;
+  white-space: normal !important;
   text-align: center;
 }
 
 .az-topbar-brand .az-logo-text {
   font-size: clamp(18px, 4.8vw, 21px);
   font-weight: 900;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .online-status-badge {
@@ -11104,13 +11134,13 @@ html, body {
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .status-indicator-text {
   font-size: clamp(10px, 2.7vw, 11.5px) !important;
   font-weight: 700;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 /* 6. Side Drawer Menu Navigation */
@@ -11118,16 +11148,16 @@ html, body {
   font-size: clamp(9px, 2.4vw, 10px) !important;
   font-weight: 800;
   letter-spacing: 0.9px;
-  white-space: nowrap !important;
+  white-space: normal !important;
   text-transform: uppercase;
 }
 
 .az-drawer-item {
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .az-drawer-item > span:not(.az-drawer-icon):not(.az-drawer-tag-b2b) {
-  white-space: nowrap !important;
+  white-space: normal !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   font-size: clamp(12px, 3.2vw, 13.5px) !important;
@@ -11137,38 +11167,38 @@ html, body {
 .az-drawer-name {
   font-size: clamp(13.5px, 3.6vw, 15px) !important;
   font-weight: 800;
-  white-space: nowrap !important;
+  white-space: normal !important;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .az-drawer-handle {
   font-size: clamp(10px, 2.7vw, 11.5px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .az-drawer-tag-b2b {
-  white-space: nowrap !important;
+  white-space: normal !important;
   flex-shrink: 0;
   font-size: 9px !important;
 }
 
 /* 7. Active Flash Boost Dopamine HUD & Disputa Cockpit */
 .hud-rank-badge {
-  white-space: nowrap !important;
+  white-space: normal !important;
   flex-shrink: 0;
 }
 
 .hud-rank-badge strong {
   font-size: clamp(9.5px, 2.6vw, 11px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
   letter-spacing: 0.3px;
 }
 
 .hud-timer-badge {
-  white-space: nowrap !important;
+  white-space: normal !important;
   flex-shrink: 0;
   font-size: clamp(10px, 2.8vw, 11.5px) !important;
   font-family: var(--font-brand);
@@ -11177,7 +11207,7 @@ html, body {
 
 .hud-metric-label {
   font-size: clamp(9.5px, 2.5vw, 10.5px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .hud-metric-val {
@@ -11187,22 +11217,22 @@ html, body {
 
 .hud-metric-trend {
   font-size: clamp(8.5px, 2.3vw, 9.5px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .hud-perk-tag {
   font-size: clamp(8.5px, 2.4vw, 9.5px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .hud-test-dispute-btn {
   font-size: clamp(9px, 2.4vw, 10.5px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .dispute-title {
   font-size: clamp(11.5px, 3vw, 13px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .dispute-sub {
@@ -11212,7 +11242,7 @@ html, body {
 
 .btn-overboost-action {
   font-size: clamp(10px, 2.7vw, 11.5px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
   flex-shrink: 0;
   padding: 6px 10px;
 }
@@ -11231,30 +11261,30 @@ html, body {
 .az-radius-pill-badge {
   font-size: clamp(8.5px, 2.3vw, 9.5px) !important;
   font-weight: 800;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 #lblNearbyScopeSubtitle {
   font-size: clamp(8.5px, 2.3vw, 9.5px) !important;
   color: #ff5294 !important;
   font-weight: 700 !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .az-radius-chip {
   font-size: clamp(9px, 2.4vw, 10.5px) !important;
   font-weight: 700;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .az-gps-badge {
   font-size: clamp(8.5px, 2.3vw, 9.5px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .az-gps-coords-preview {
   font-size: clamp(8px, 2.2vw, 9px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -11262,25 +11292,25 @@ html, body {
 .az-nearby-name {
   font-size: 9px !important;
   font-weight: 800;
-  white-space: nowrap !important;
+  white-space: normal !important;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .az-status-text {
   font-size: 7.5px !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .az-nearby-dist {
   font-size: 8px !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
   flex-shrink: 0;
 }
 
 .az-btn-quick-checkin {
   font-size: clamp(9.5px, 2.5vw, 11px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 /* 9. Desempenho (Stats 4-Col Grid) */
@@ -11300,7 +11330,7 @@ html, body {
   font-family: var(--font-brand);
   font-size: 13.5px !important;
   font-weight: 900;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .az-stat-label {
@@ -11328,14 +11358,14 @@ html, body {
   font-size: clamp(9.5px, 2.5vw, 10.5px) !important;
   font-weight: 600;
   color: #94a3b8;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .az-about-v {
   font-size: clamp(10px, 2.7vw, 11.5px) !important;
   font-weight: 700;
   color: #ffffff;
-  white-space: nowrap !important;
+  white-space: normal !important;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -11343,7 +11373,7 @@ html, body {
 .az-interest-pill {
   font-size: clamp(9.5px, 2.5vw, 11px) !important;
   font-weight: 600;
-  white-space: nowrap !important;
+  white-space: normal !important;
   padding: 4px 9px;
 }
 
@@ -11351,13 +11381,13 @@ html, body {
   font-size: clamp(10.5px, 2.8vw, 12px) !important;
   font-weight: 800;
   letter-spacing: 0.4px;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .az-banner-sublabel {
   font-size: clamp(9.5px, 2.5vw, 10.5px) !important;
   letter-spacing: 0.9px;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .az-banner-headline {
@@ -11370,7 +11400,7 @@ html, body {
   font-size: clamp(9.5px, 2.5vw, 11px) !important;
   font-weight: 600 !important;
   color: #94a3b8 !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
   letter-spacing: 0.02em;
 }
 
@@ -11383,56 +11413,2618 @@ html, body {
 .boost-tier-name {
   font-size: clamp(12.5px, 3.4vw, 14.5px) !important;
   font-weight: 800;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .boost-tier-price {
   font-family: var(--font-brand);
   font-size: clamp(13px, 3.5vw, 15px) !important;
   font-weight: 900;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .boost-tier-duration {
   font-size: clamp(10px, 2.7vw, 11.5px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .plan-name {
   font-size: clamp(13px, 3.5vw, 15px) !important;
   font-weight: 800;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .plan-price {
   font-family: var(--font-brand);
   font-size: clamp(13.5px, 3.7vw, 16px) !important;
   font-weight: 900;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .btn-activate-boost {
   font-size: clamp(12.5px, 3.4vw, 14.5px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .boost-top-badge {
   font-size: clamp(9px, 2.4vw, 10px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
   letter-spacing: 0.7px;
 }
 
 .pix-order-summary .pix-price-tag {
   font-size: clamp(18px, 4.8vw, 22px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .pix-plan-name {
   font-size: clamp(13px, 3.5vw, 15px) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
 }
 
 .btn-pix-simulate {
   font-size: clamp(11.5px, 3vw, 13px) !important;
+  white-space: normal !important;
+}
+
+/* ==========================================================================
+   TELA DE VISUALIZAR PERFIL DE OUTRA PESSOA (LARA, 24)
+   Design System Azarar: 4 colunas de fotos, Botão Brindar com 2 taças neon
+   ========================================================================== */
+
+.az-dashboard-grid.is-viewing-profile {
+  display: block !important;
+}
+
+.az-dashboard-grid.is-viewing-profile .az-col-right {
+  display: none !important;
+}
+
+.az-dashboard-grid.is-viewing-profile .az-col-left-default {
+  display: none !important;
+}
+
+.az-dashboard-grid.is-viewing-profile .az-col-left {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.az-dashboard-grid.is-viewing-profile #otherUserProfilePanel {
+  display: block !important;
+}
+
+.az-col-left-default {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.az-other-profile-container,
+.az-other-profile-card {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 4px 4px 30px !important;
+  box-shadow: none !important;
+  position: relative !important;
+  overflow: visible !important;
+  animation: azProfFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes azProfFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Hero Profile Row (Photo on left, Details on right) */
+.az-prof-hero-row {
+  display: grid !important;
+  grid-template-columns: 135px 1fr !important;
+  gap: 12px !important;
+  align-items: start !important;
+  margin-bottom: 14px !important;
+}
+
+@media (max-width: 360px) {
+  .az-prof-hero-row {
+    grid-template-columns: 115px 1fr !important;
+    gap: 8px !important;
+  }
+}
+
+.az-prof-avatar-box {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 1 / 1.1 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+  background: #0d0818 !important;
+}
+
+.az-prof-hero-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  display: block !important;
+}
+
+.az-prof-hero-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+}
+
+.az-prof-name-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+}
+
+.az-prof-display-name {
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  line-height: 1.15 !important;
   white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.az-prof-blue-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.az-prof-online-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #00ff88 !important;
+  margin-top: 2px !important;
+}
+
+.az-prof-online-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #00ff88 !important;
+  box-shadow: 0 0 8px #00ff88 !important;
+  animation: azOnlinePulse 2s infinite ease-in-out !important;
+}
+
+@keyframes azOnlinePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.az-prof-dist-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 11.5px !important;
+  color: #38bdf8 !important;
+  font-weight: 500 !important;
+}
+
+.az-prof-short-quote {
+  font-size: 10.5px !important;
+  line-height: 1.35 !important;
+  color: #94a3b8 !important;
+  font-style: italic !important;
+  margin: 4px 0 8px 0 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+/* 3. Action Buttons Trio: Brindar, Chat, Mais */
+.az-prof-actions-trio {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 2px !important;
+}
+
+.az-prof-action-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.az-prof-action-btn {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.22s ease !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+
+.az-prof-action-btn:hover {
+  transform: scale(1.08) !important;
+}
+
+.az-btn-brindar {
+  border: 2px solid #00ff88 !important;
+  background: rgba(0, 255, 136, 0.12) !important;
+  box-shadow: 0 0 14px rgba(0, 255, 136, 0.45) !important;
+  color: #00ff88 !important;
+}
+
+.az-btn-brindar:hover {
+  box-shadow: 0 0 22px rgba(0, 255, 136, 0.75) !important;
+  background: rgba(0, 255, 136, 0.22) !important;
+}
+
+.az-prof-action-btn.cheers-tilted {
+  animation: azCheersClink 0.6s ease !important;
+}
+
+@keyframes azCheersClink {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.2) rotate(-15deg); }
+  60% { transform: scale(1.15) rotate(15deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.az-prof-action-caption {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #cbd5e1 !important;
+}
+
+.az-caption-green {
+  color: #00ff88 !important;
+  font-weight: 700 !important;
+}
+
+/* 4. Sub-Navigation Tabs */
+.az-prof-tabs-bar {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 5px !important;
+  margin-bottom: 12px !important;
+}
+
+.az-prof-tab-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 6px 3px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #94a3b8 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.az-prof-tab-pill:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.az-prof-tab-pill.active {
+  background: #00ff88 !important;
+  color: #040810 !important;
+  border-color: #00ff88 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.35) !important;
+}
+
+#profSubpanelFotos {
+  container-type: inline-size !important;
+  width: 100% !important;
+}
+
+/* 5. 4-Column Photo Grid (4 fotos por linha horizontal, exatamente 3 linhas exibidas) */
+.az-prof-photo-grid-4col {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  grid-auto-rows: calc((100cqw - 18px) / 4) !important;
+  gap: 6px !important;
+  height: calc(3 * ((100cqw - 18px) / 4) + 12px) !important;
+  max-height: calc(3 * ((100cqw - 18px) / 4) + 12px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  scroll-behavior: smooth !important;
+  padding-right: 0 !important;
+  margin-bottom: 14px !important;
+  border-radius: 12px !important;
+}
+
+.az-prof-photo-grid-4col::-webkit-scrollbar {
+  width: 4px;
+}
+
+.az-prof-photo-grid-4col::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 4px;
+}
+
+.az-prof-photo-grid-4col::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.4);
+  border-radius: 4px;
+}
+
+.az-prof-thumb-item {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: #100b1e !important;
+  cursor: pointer !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.az-prof-thumb-item:hover {
+  transform: scale(1.05) !important;
+  border-color: rgba(0, 255, 136, 0.6) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6) !important;
+  z-index: 2 !important;
+}
+
+.az-prof-thumb-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* 6. Section Cards: Sobre mim & O que eu busco */
+.az-prof-section-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  margin-bottom: 10px !important;
+}
+
+.az-prof-sec-title {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  margin: 0 0 6px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.az-prof-sec-quote {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  color: #94a3b8 !important;
+  font-style: italic !important;
+  margin: 0 0 10px 0 !important;
+}
+
+.az-prof-tags-wrap {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+}
+
+.az-prof-tag {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 4px 9px !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  font-size: 10.5px !important;
+  color: #e2e8f0 !important;
+}
+
+.az-tag-ico {
+  font-size: 11px !important;
+}
+
+.az-prof-intent-tag {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 5px 11px !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  font-size: 10.5px !important;
+  color: #94a3b8 !important;
+}
+
+.az-prof-intent-tag.active-green {
+  border: 1.5px solid #00ff88 !important;
+  background: rgba(0, 255, 136, 0.1) !important;
+  color: #00ff88 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.2) !important;
+}
+
+/* 7. Quick Pill in Header */
+.az-btn-pill-view-lara {
+  background: rgba(0, 255, 136, 0.15) !important;
+  border: 1px solid rgba(0, 255, 136, 0.4) !important;
+  color: #00ff88 !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  padding: 3px 8px !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+}
+
+.az-btn-pill-view-lara:hover {
+  background: rgba(0, 255, 136, 0.3) !important;
+  transform: scale(1.05) !important;
+}
+
+/* 8. Lightbox Modal */
+.az-photo-lightbox-modal:not(.active) {
+  display: none !important;
+}
+
+.az-photo-lightbox-modal.active {
+  z-index: 10500 !important;
+  position: fixed !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(0, 0, 0, 0.88) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.az-lightbox-content {
+  position: relative !important;
+  max-width: 90vw !important;
+  max-height: 85vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.az-lightbox-close-btn {
+  position: absolute !important;
+  top: -42px !important;
+  right: 0 !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #fff !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.az-lightbox-img-wrap img {
+  width: min(320px, 85vw) !important;
+  height: min(320px, 85vw) !important;
+  object-fit: cover !important;
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(0, 255, 136, 0.4) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 136, 0.2) !important;
+}
+
+.az-lightbox-counter {
+  color: #94a3b8 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* 9. Botão de Opções no Topo (3 Pontos na Vertical ⋮) */
+.az-prof-top-options-btn {
+  position: absolute !important;
+  top: 4px !important;
+  right: 6px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #94a3b8 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  z-index: 5 !important;
+}
+
+.az-prof-top-options-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  transform: scale(1.08) !important;
+}
+
+/* 10. Botão Desfazer Brinde & Brinde Mútuo */
+.az-btn-desfazer-brinde {
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+  transition: all 0.22s ease !important;
+}
+
+.az-btn-desfazer-brinde:hover,
+.az-btn-desfazer-brinde:active,
+.az-btn-desfazer-brinde.active-red {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.45) !important;
+  transform: scale(1.08) !important;
+}
+
+.az-btn-brindar.is-mutuo {
+  background: rgba(0, 255, 136, 0.22) !important;
+  border-color: #00ff88 !important;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.65), 0 0 8px #38bdf8 !important;
+  animation: azMutuoPulse 2s infinite ease-in-out !important;
+}
+
+@keyframes azMutuoPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(0, 255, 136, 0.5); }
+  50% { box-shadow: 0 0 24px rgba(0, 255, 136, 0.85), 0 0 12px #38bdf8; }
+}
+
+.az-caption-mutuo {
+  color: #00ff88 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+}
+
+/* 11. Estilização do Subpainel Sobre & Cards de Sintonia/Provocações */
+.az-prof-quote-header {
+  position: relative !important;
+  padding-left: 18px !important;
+  margin-bottom: 12px !important;
+}
+
+.az-quote-icon {
+  position: absolute !important;
+  left: 0 !important;
+  top: -6px !important;
+  font-size: 24px !important;
+  color: rgba(0, 255, 136, 0.45) !important;
+  font-family: Georgia, serif !important;
+  line-height: 1 !important;
+}
+
+.az-sec-title-icon {
+  font-size: 14px !important;
+}
+
+.az-tag-status-live {
+  background: rgba(0, 255, 136, 0.08) !important;
+  border-color: rgba(0, 255, 136, 0.3) !important;
+  color: #00ff88 !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+.az-online-glow-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #00ff88 !important;
+  box-shadow: 0 0 8px #00ff88 !important;
+  display: inline-block !important;
+}
+
+.az-prompts-header {
+  margin-bottom: 10px !important;
+}
+
+.az-prompts-title-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.az-prompts-flame {
+  font-size: 15px !important;
+}
+
+.az-prompts-subtitle {
+  font-size: 10.5px !important;
+  color: #94a3b8 !important;
+  margin: 2px 0 0 0 !important;
+}
+
+.az-prompts-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.az-prompt-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+  position: relative !important;
+}
+
+.az-prompt-card:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(0, 255, 136, 0.35) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+.az-prompt-card-top {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+.az-prompt-ico {
+  font-size: 13px !important;
+  flex-shrink: 0 !important;
+}
+
+.az-prompt-question {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #94a3b8 !important;
+  line-height: 1.3 !important;
+}
+
+.az-prompt-answer {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #f1f5f9 !important;
+  line-height: 1.45 !important;
+  margin: 0 0 8px 0 !important;
+}
+
+.az-prompt-reply-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: rgba(0, 255, 136, 0.1) !important;
+  border: 1px solid rgba(0, 255, 136, 0.25) !important;
+  color: #00ff88 !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  padding: 3px 8px !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.az-prompt-reply-btn:hover {
+  background: rgba(0, 255, 136, 0.2) !important;
+  border-color: #00ff88 !important;
+  transform: scale(1.04) !important;
+}
+
+/* Opções do Menu de 3 Pontinhos do Perfil */
+.az-prof-option-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #f1f5f9 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.az-prof-option-item:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  transform: translateY(-1px) !important;
+}
+
+.az-opt-ico {
+  font-size: 20px !important;
+  line-height: 1 !important;
+}
+
+.az-opt-text {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.az-opt-text strong {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #f8fafc !important;
+}
+
+.az-opt-text small {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+}
+
+.az-prof-option-item.az-opt-danger {
+  background: rgba(239, 68, 68, 0.06) !important;
+  border-color: rgba(239, 68, 68, 0.18) !important;
+}
+
+.az-prof-option-item.az-opt-danger:hover {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border-color: rgba(239, 68, 68, 0.35) !important;
+}
+
+.az-prof-option-item.az-opt-danger .az-opt-text strong {
+  color: #fca5a5 !important;
+}
+
+/* ========================================================================== */
+/* SEÇÃO: SINTONIA & PROVOCAÇÕES (MEU PERFIL & WIZARD MODAL)                  */
+/* ========================================================================== */
+.az-my-prompts-card {
+  background: rgba(22, 9, 32, 0.88) !important;
+  border: 1px solid rgba(255, 42, 122, 0.3) !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+  margin-bottom: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+.az-my-prompts-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+}
+
+.az-my-prompts-title-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.az-flame-badge {
+  font-size: 20px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  background: rgba(255, 42, 122, 0.15) !important;
+  border: 1px solid rgba(255, 42, 122, 0.35) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 12px rgba(255, 42, 122, 0.3) !important;
+}
+
+.az-my-prompts-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+.az-my-prompts-sub {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  margin: 2px 0 0 0 !important;
+}
+
+.az-btn-prompts-action {
+  background: linear-gradient(135deg, rgba(255, 42, 122, 0.2), rgba(0, 255, 136, 0.15)) !important;
+  border: 1px solid rgba(0, 255, 136, 0.4) !important;
+  color: #00ff88 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  padding: 6px 12px !important;
+  border-radius: 14px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: all 0.2s ease !important;
+}
+
+.az-btn-prompts-action:hover {
+  background: rgba(0, 255, 136, 0.25) !important;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.4) !important;
+  transform: scale(1.04) !important;
+}
+
+/* Banner de Estado Vazio */
+.az-prompts-empty-banner {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px dashed rgba(255, 255, 255, 0.15) !important;
+  border-radius: 14px !important;
+  padding: 16px 14px !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: all 0.22s ease !important;
+}
+
+.az-prompts-empty-banner:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(0, 255, 136, 0.4) !important;
+  transform: translateY(-1px) !important;
+}
+
+.az-empty-flame-icon {
+  font-size: 26px !important;
+  margin-bottom: 6px !important;
+}
+
+.az-empty-text h4 {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  margin: 0 0 4px 0 !important;
+}
+
+.az-empty-text p {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  margin: 0 0 12px 0 !important;
+  line-height: 1.4 !important;
+}
+
+.az-btn-start-prompts {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: linear-gradient(135deg, #ff2a7a, #9d174d) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  padding: 7px 16px !important;
+  border-radius: 20px !important;
+  border: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 0 14px rgba(255, 42, 122, 0.4) !important;
+  transition: all 0.2s ease !important;
+}
+
+.az-btn-start-prompts:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 0 20px rgba(255, 42, 122, 0.65) !important;
+}
+
+/* Grid de Provocações Respondidas */
+.az-prompts-my-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.my-prompt-card {
+  position: relative !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.my-prompt-card:hover {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border-color: rgba(255, 42, 122, 0.35) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+}
+
+.my-prompt-top {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-bottom: 8px !important;
+}
+
+.my-prompt-header-left {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.my-prompt-ico {
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  flex-shrink: 0 !important;
+}
+
+.my-prompt-question {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
+  flex: 1 !important;
+}
+
+.my-prompt-actions-inline {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+.my-prompt-btn-edit,
+.my-prompt-btn-del {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 7px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #94a3b8 !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  transition: all 0.18s ease !important;
+}
+
+.my-prompt-btn-edit:hover {
+  background: rgba(0, 255, 136, 0.18) !important;
+  color: #00ff88 !important;
+  border-color: rgba(0, 255, 136, 0.5) !important;
+  transform: scale(1.08) !important;
+}
+
+.my-prompt-btn-del:hover {
+  background: rgba(255, 42, 122, 0.18) !important;
+  color: #ff2a7a !important;
+  border-color: rgba(255, 42, 122, 0.5) !important;
+  transform: scale(1.08) !important;
+}
+
+.my-prompt-answer {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #38ef7d !important;
+  font-style: italic !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+  padding-left: 24px !important;
+}
+
+.az-prompts-add-more-row {
+  margin-top: 12px !important;
+  text-align: center !important;
+}
+
+.az-btn-add-more-prompts {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #cbd5e1 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  border-radius: 14px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.az-btn-add-more-prompts:hover {
+  background: rgba(0, 255, 136, 0.12) !important;
+  border-color: rgba(0, 255, 136, 0.35) !important;
+  color: #00ff88 !important;
+  transform: scale(1.02) !important;
+}
+
+/* Banner de Atalho em Editar Perfil */
+.az-edit-prompts-banner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  background: rgba(255, 42, 122, 0.08) !important;
+  border: 1px solid rgba(255, 42, 122, 0.25) !important;
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  margin-bottom: 16px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.az-edit-prompts-banner:hover {
+  background: rgba(255, 42, 122, 0.15) !important;
+  border-color: rgba(255, 42, 122, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
+
+.az-edit-prompts-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.az-edit-prompts-ico {
+  font-size: 22px !important;
+}
+
+.az-edit-prompts-text strong {
+  display: block !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.az-edit-prompts-text p {
+  font-size: 11px !important;
+  color: #cbd5e1 !important;
+  margin: 2px 0 0 0 !important;
+}
+
+.az-btn-edit-prompts-arrow {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+  white-space: nowrap !important;
+}
+
+/* ========================================================================== */
+/* WIZARD MODAL (CADASTRO DE PERGUNTAS PROVOCANTES)                           */
+/* ========================================================================== */
+.az-prompts-wizard-sheet {
+  max-width: 460px !important;
+  margin: auto !important;
+  background: #120621 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 24px !important;
+  padding: 20px 18px 24px !important;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 42, 122, 0.15) !important;
+}
+
+.az-wizard-header {
+  margin-bottom: 16px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding-bottom: 14px !important;
+}
+
+.az-wizard-top-row {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  margin-bottom: 4px !important;
+}
+
+.az-wizard-badge {
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  color: #ff2a7a !important;
+  display: block !important;
+  margin-bottom: 2px !important;
+}
+
+.az-wizard-title {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  margin: 0 !important;
+}
+
+.az-wizard-subtitle {
+  font-size: 11.5px !important;
+  color: #94a3b8 !important;
+  margin: 4px 0 12px 0 !important;
+  line-height: 1.4 !important;
+}
+
+.az-wizard-progress-section {
+  margin-bottom: 12px !important;
+}
+
+.az-wizard-meta-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  font-size: 11.5px !important;
+  margin-bottom: 6px !important;
+}
+
+.az-wizard-step-label {
+  font-weight: 700 !important;
+  color: #f1f5f9 !important;
+}
+
+.az-wizard-answered-badge {
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: #00ff88 !important;
+  background: rgba(0, 255, 136, 0.1) !important;
+  padding: 2px 8px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(0, 255, 136, 0.25) !important;
+}
+
+.az-wizard-progress-bar-bg {
+  width: 100% !important;
+  height: 6px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.az-wizard-progress-bar-fill {
+  height: 100% !important;
+  background: linear-gradient(90deg, #ff2a7a, #00ff88) !important;
+  border-radius: 8px !important;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.5) !important;
+}
+
+/* Quick-Jump Carousel */
+.az-wizard-dots-carousel {
+  display: flex !important;
+  gap: 6px !important;
+  overflow-x: auto !important;
+  padding: 4px 2px 8px !important;
+  scrollbar-width: thin !important;
+}
+
+.az-wizard-dots-carousel::-webkit-scrollbar {
+  height: 4px !important;
+}
+
+.az-wizard-dots-carousel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-radius: 4px !important;
+}
+
+.az-wizard-dot {
+  flex-shrink: 0 !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #94a3b8 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.az-wizard-dot:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+.az-wizard-dot.answered {
+  background: rgba(0, 255, 136, 0.16) !important;
+  border-color: #00ff88 !important;
+  color: #00ff88 !important;
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.25) !important;
+}
+
+.az-wizard-dot.current {
+  background: rgba(255, 42, 122, 0.25) !important;
+  border-color: #ff2a7a !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 12px rgba(255, 42, 122, 0.6) !important;
+  transform: scale(1.15) !important;
+}
+
+/* Card Central da Pergunta Atual */
+.az-wizard-card {
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 18px !important;
+  padding: 16px 14px !important;
+  margin-bottom: 16px !important;
+  text-align: center !important;
+}
+
+.az-wizard-card-icon-wrap {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  margin: 0 auto 10px auto !important;
+  background: rgba(255, 42, 122, 0.12) !important;
+  border: 1px solid rgba(255, 42, 122, 0.3) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 24px !important;
+  box-shadow: 0 0 16px rgba(255, 42, 122, 0.25) !important;
+}
+
+.az-wizard-question-text {
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  line-height: 1.4 !important;
+  margin: 0 0 12px 0 !important;
+}
+
+.az-wizard-input-wrap {
+  text-align: left !important;
+}
+
+.az-wizard-textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: rgba(8, 2, 14, 0.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  color: #f1f5f9 !important;
+  font-size: 13px !important;
+  font-family: inherit !important;
+  line-height: 1.45 !important;
+  resize: vertical !important;
+  outline: none !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+
+.az-wizard-textarea:focus {
+  border-color: #00ff88 !important;
+  box-shadow: 0 0 14px rgba(0, 255, 136, 0.3) !important;
+}
+
+.az-wizard-input-footer {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-top: 6px !important;
+}
+
+.az-wizard-clear-btn {
+  background: none !important;
+  border: none !important;
+  color: #ef4444 !important;
+  font-size: 11px !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  text-decoration: underline !important;
+}
+
+.az-wizard-char-counter {
+  font-size: 10.5px !important;
+  color: #94a3b8 !important;
+  margin-left: auto !important;
+}
+
+/* Toolbar de Ações */
+.az-wizard-actions-bar {
+  display: flex !important;
+  gap: 8px !important;
+  align-items: center !important;
+  margin-bottom: 12px !important;
+}
+
+.az-wizard-btn {
+  padding: 11px 12px !important;
+  border-radius: 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.az-btn-prev {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #94a3b8 !important;
+}
+
+.az-btn-prev:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.az-btn-prev:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+.az-btn-skip {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #cbd5e1 !important;
+}
+
+.az-btn-skip:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+}
+
+.az-btn-next-save {
+  flex: 1.4 !important;
+  background: linear-gradient(135deg, #00ff88, #00cc6a) !important;
+  color: #052e16 !important;
+  border: none !important;
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.45) !important;
+  font-weight: 700 !important;
+}
+
+.az-btn-next-save:hover {
+  transform: scale(1.02) !important;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.65) !important;
+}
+
+.az-wizard-footer-finish {
+  text-align: center !important;
+}
+
+.az-wizard-finish-btn {
+  width: 100% !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #94a3b8 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.az-wizard-finish-btn:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+}
+
+
+
+
+/* ==========================================================================
+   FAIXAS DE ALCANCE POR PLANO + ONLINE PROGRESSIVO + BRINDARAM / BRINDE MÚTUO
+   ========================================================================== */
+.az-profile-with-plans .az-profile-top-split {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.az-profile-with-plans .az-profile-photo-wrap {
+  width: 112px;
+  min-width: 112px;
+  height: auto;
+  min-height: 132px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.az-profile-right-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.az-plan-radius-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.az-plan-tier-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  min-width: 0;
+}
+
+.az-plan-tier-pill .az-tier-km {
+  white-space: nowrap;
+  font-size: 9.5px;
+  line-height: 1.1;
+}
+
+.az-plan-tier-pill .az-tier-lock-icon {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.az-plan-tier-pill.active {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: #22c55e;
+  color: #4ade80;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
+}
+
+.az-plan-tier-pill.is-locked {
+  opacity: 0.72;
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+}
+
+.az-plan-tier-pill:hover {
+  transform: translateY(-1px);
+  border-color: #ff2a7a;
+}
+
+.az-online-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.az-online-green-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  display: inline-block;
+}
+
+.az-online-title-green {
+  color: #4ade80 !important;
+}
+
+.az-online-scope-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.az-online-scrollable {
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.az-online-green-txt {
+  color: #4ade80 !important;
+  font-weight: 600;
+}
+
+.az-nearby-dist-inline {
+  font-size: 10.5px;
+  color: #94a3b8;
+  display: block;
+  margin-top: 1px;
+}
+
+.az-btn-row-brindar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.az-btn-row-brindar:hover {
+  transform: scale(1.08);
+  background: rgba(34, 197, 94, 0.28);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
+}
+
+.az-btn-row-brindar.is-sent {
+  border-color: #ec4899;
+  background: rgba(236, 72, 153, 0.22);
+}
+
+.az-btn-row-brindar.is-mutual {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.22);
+}
+
+.az-brindes-columns-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.az-brindes-col-card {
+  padding: 10px !important;
+  min-height: 110px;
+}
+
+.az-brindes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.az-brindes-empty {
+  font-size: 11px;
+  color: #64748b;
+  text-align: center;
+  padding: 18px 6px;
+}
+
+.az-brinde-mini-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.az-brinde-mini-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.az-brinde-mini-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.az-brinde-mini-info strong {
+  font-size: 11px;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.az-brinde-mini-info span {
+  font-size: 9.5px;
+  color: #94a3b8;
+}
+
+.az-mutual-tag {
+  color: #4ade80 !important;
+  font-weight: 700;
+}
+
+.az-btn-brindar-back,
+.az-btn-open-chat {
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 7px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.az-btn-open-chat {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+@media (max-width: 640px) {
+  #heroProfileCard.az-profile-with-plans {
+    grid-column: 1 / -1;
+  }
+  .az-profile-with-plans .az-profile-photo-wrap {
+    width: 84px;
+    min-width: 84px;
+    min-height: 98px;
+  }
+  .az-profile-with-plans .az-profile-top-split {
+    gap: 12px;
+    align-items: center;
+  }
+  .az-plan-radius-bar {
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .az-plan-tier-pill {
+    padding: 6px 2px;
+    border-radius: 9px;
+  }
+  .az-plan-tier-pill .az-tier-km {
+    font-size: 9.5px;
+    letter-spacing: -0.2px;
+  }
+  .az-plan-tier-pill .az-tier-lock-icon {
+    font-size: 10px;
+  }
+  .az-brindes-columns-grid {
+    grid-template-columns: 1fr;
+  }
+  .az-brinde-mini-row {
+    padding: 5px;
+    gap: 5px;
+  }
+  .az-btn-brindar-back,
+  .az-btn-open-chat {
+    padding: 3px 5px;
+    font-size: 9px;
+  }
+}
+
+.az-btn-test-flow {
+  border: 1px solid rgba(255, 42, 122, 0.45);
+  background: rgba(255, 42, 122, 0.14);
+  color: #f9a8d4;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.az-btn-test-flow:hover {
+  background: rgba(255, 42, 122, 0.28);
+  color: #fff;
+}
+
+.az-btn-test-flow.is-mutual {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+
+.az-btn-test-flow.is-reset {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  padding: 2px 6px;
+}
+
+/* ==========================================================================
+   SELETOR ARRASTÁVEL DE ALCANCE POR PLANO + MARCADORES (5km, 20km, 100km, 500km)
+   ========================================================================== */
+.az-plan-live-badge {
+  font-size: 10px;
+  font-weight: 800;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.az-plan-live-badge.is-locked {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.az-plan-slider-wrap {
+  padding-top: 22px;
+  padding-bottom: 4px;
+}
+
+.az-plan-slider-track-box {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.az-plan-slider-tooltip {
+  position: absolute;
+  top: -22px;
+  left: 25%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #22c55e, #10b981);
+  color: #03150a;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 10px rgba(34, 197, 94, 0.45);
+  transition: background 0.15s ease;
+}
+
+.az-plan-slider-tooltip.is-locked {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+}
+
+.az-plan-range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #22c55e 0%,
+    #38bdf8 var(--plan-pct, 25%),
+    rgba(255, 255, 255, 0.12) var(--plan-pct, 25%),
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.az-plan-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+
+.az-plan-range-input::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.16);
+}
+
+.az-plan-range-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+  cursor: grab;
+}
+
+.az-plan-markers-row {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  margin-top: 6px;
+}
+
+.az-plan-marker {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  color: #94a3b8;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.az-plan-marker.az-marker-end {
+  transform: translateX(-100%);
+  align-items: flex-end;
+}
+
+.az-marker-tick {
+  width: 2px;
+  height: 6px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.az-plan-marker.active {
+  color: #4ade80;
+}
+
+.az-plan-marker.active .az-marker-tick {
+  background: #4ade80;
+  height: 8px;
+}
+
+.az-plan-marker.is-locked {
+  color: #94a3b8;
+}
+
+/* ==========================================================================
+   SEPARADORES VERTICAIS (20/40/60/80%) E 5 FAIXAS COM CADEADO POR PLANO
+   ========================================================================== */
+.az-plan-separators {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.az-plan-sep {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+}
+
+.az-plan-range-input {
+  position: relative;
+  z-index: 3;
+}
+
+.az-plan-segments-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  margin-top: 6px;
+}
+
+.az-plan-segment {
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 2px 2px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  cursor: pointer;
+  min-width: 0;
+  color: #cbd5e1;
+  transition: color 0.2s ease;
+}
+
+.az-plan-segment:last-child {
+  border-right: none;
+}
+
+.az-seg-lock {
+  height: 12px;
+  line-height: 12px;
+  font-size: 9.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.az-seg-label {
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: -0.25px;
+  color: #cbd5e1;
+}
+
+.az-plan-segment.active .az-seg-label {
+  color: #4ade80;
+}
+
+.az-plan-segment.is-locked .az-seg-label {
+  color: #64748b;
+}
+
+.az-plan-segment:hover .az-seg-label {
+  color: #fff;
+}
+
+/* ==========================================================================
+   PAINEL DE BRINDES (2 COLUNAS: OFERECER AZUL / RECEBEU VERMELHO / MÚTUO VERDE)
+   ========================================================================== */
+.az-brindes-showcase-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.az-brindes-test-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 2px 2px;
+}
+
+.az-brindes-bar-title {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #cbd5e1;
+  letter-spacing: 0.4px;
+}
+
+.az-brindes-test-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.az-btn-test-flow.is-blue {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+
+.az-brindes-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.az-brindes-showcase-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.az-brinde-card-empty {
+  background: rgba(13, 20, 40, 0.72);
+  border: 1px dashed rgba(148, 163, 184, 0.25);
+  border-radius: 14px;
+  padding: 16px 8px;
+  text-align: center;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.az-brinde-neon-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(16, 22, 44, 0.96), rgba(10, 14, 30, 0.96));
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(139, 92, 246, 0.08);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  min-width: 0;
+}
+
+.az-brinde-neon-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(168, 85, 247, 0.7);
+}
+
+.az-brinde-photo-box {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.az-brinde-photo-box img {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.az-brinde-online-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #0b1022;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.az-brinde-card-mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.az-brinde-card-name {
+  font-size: 11px;
+  font-weight: 800;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.az-brinde-neon-pill {
+  width: 100%;
+  border-radius: 8px;
+  padding: 4px 5px;
+  font-size: 7.2px;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+
+.az-brinde-pill-blue {
+  background: rgba(14, 165, 233, 0.16);
+  border: 1.5px solid #38bdf8;
+  color: #e0f2fe;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+}
+
+.az-brinde-pill-red {
+  background: rgba(244, 63, 94, 0.16);
+  border: 1.5px solid #fb7185;
+  color: #ffe4e6;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.45);
+}
+
+.az-brinde-pill-green {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1.5px solid #22c55e;
+  color: #dcfce7;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
+}
+
+.az-brinde-glass-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.az-brinde-glass-svg {
+  width: 22px;
+  height: 26px;
+}
+
+.az-brinde-glass-svg.is-blue {
+  color: #38bdf8;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+}
+
+.az-brinde-glass-svg.is-red {
+  color: #fb7185;
+  filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.85));
+}
+
+@media (max-width: 520px) {
+  .az-brindes-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   DESCOBERTA DE PERFIS (HOME) + TELA DEDICADA DE BRINDES (#tabLikes)
+   ========================================================================== */
+.az-discovery-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.az-discovery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px;
+}
+
+.az-discovery-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.az-discovery-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.4px;
+}
+
+.az-discovery-hint {
+  font-size: 9.5px;
+  color: #94a3b8;
+}
+
+.az-discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.az-discovery-card,
+.az-brinde-neon-card.is-mutual {
+  position: relative;
+  padding-top: 10px;
+}
+
+.az-discovery-name-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+  padding-right: 0;
+}
+
+.az-discovery-card .az-brinde-card-name {
+  max-width: 100%;
+}
+
+.az-discovery-card .az-brinde-glass-btn {
+  margin-top: 14px;
+}
+
+.az-received-card .az-discovery-name-line {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.az-discovery-dist {
+  font-size: 9px;
+  font-weight: 700;
+  color: #38bdf8;
+  white-space: nowrap;
+}
+
+.az-btn-dismiss-profile {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  z-index: 2;
+}
+
+.az-btn-dismiss-profile:hover {
+  background: rgba(244, 63, 94, 0.25);
+  border-color: #fb7185;
+  color: #ffe4e6;
+  transform: scale(1.08);
+}
+
+.az-discovery-empty {
+  grid-column: 1 / -1;
+  background: rgba(13, 20, 40, 0.78);
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  border-radius: 14px;
+  padding: 18px 12px;
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.az-discovery-empty p {
+  font-size: 10px;
+  color: #94a3b8;
+  margin: 4px 0 10px;
+}
+
+.az-discovery-empty-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Tela Brindes (#tabLikes) */
+.tab-brindes {
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 14px 96px;
+}
+
+.az-brindes-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.az-brindes-page-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.az-brindes-filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.az-brindes-ftab {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.az-brindes-ftab.active {
+  background: linear-gradient(135deg, rgba(255, 42, 122, 0.28), rgba(139, 92, 246, 0.28));
+  border-color: #ff2a7a;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 42, 122, 0.3);
+}
+
+.az-brindes-sections-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.az-brindes-group-block {
+  background: rgba(13, 20, 40, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.az-brindes-group-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.az-brindes-group-title {
+  font-size: 13px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.az-brindes-group-title.is-red {
+  color: #fb7185;
+}
+
+.az-brindes-group-title.is-green {
+  color: #4ade80;
+}
+
+.az-brindes-group-desc {
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+.az-brindes-page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 10px;
+}
+
+.az-received-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.az-btn-remove-brinde {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.85);
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.az-btn-remove-brinde:hover {
+  background: rgba(244, 63, 94, 0.25);
+  border-color: #fb7185;
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .az-discovery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   AZARAR V2 — PRODUCTION POLISH, OVERFLOW FIXES & DATING UX COMPONENTS
+   ========================================================================== */
+.az-radar-card .az-card-header {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.az-radius-pill-badge {
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 9.5px !important;
+  padding: 3px 7px !important;
+}
+
+.az-radius-chips-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  overflow: visible !important;
+}
+
+.az-radius-chip {
+  flex: 1 1 calc(33.33% - 4px);
+  min-width: 42px;
+  text-align: center;
+  padding: 4px 4px !important;
+  font-size: 9.5px !important;
+}
+
+/* Profile Completion Meter */
+.az-profile-completion-wrap {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.az-profile-completion-wrap:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.az-profile-completion-wrap.is-complete {
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.az-completion-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 5px;
+}
+
+.az-completion-cta {
+  color: #38bdf8;
+  font-weight: 800;
+}
+
+.az-completion-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.az-completion-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2a7a, #8b5cf6, #38bdf8, #22c55e);
+  transition: width 0.35s ease;
+}
+
+/* Discovery Cards Enhanced Metadata & Rewind */
+.az-discovery-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.az-btn-test-flow.is-rewind {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+}
+
+.az-discovery-card .az-brinde-card-mid {
+  overflow: hidden;
+}
+
+.az-discovery-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.az-discovery-vibe-pill {
+  font-size: 7.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1px 5px;
+  border-radius: 999px;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.az-mini-verified {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+/* Brindes Demo Toggle & Empty State CTA */
+.az-demo-toggle-pill {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #94a3b8;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.az-demo-toggle-pill:hover {
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.az-demo-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px dashed rgba(56, 189, 248, 0.35);
+}
+
+.az-demo-toolbar-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #7dd3fc;
+  margin-right: 4px;
+}
+
+.az-empty-cta-btn {
+  margin-top: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.az-empty-cta-btn:hover {
+  background: rgba(56, 189, 248, 0.24);
+  color: #fff;
+}
+
+/* Keyboard Accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
 }

@@ -1,17 +1,21 @@
 # frozen_string_literal: true
 
 class LocationsController < ApplicationController
-  protect_from_forgery with: :null_session, if: -> { request.format.json? }
+  protect_from_forgery with: :null_session, if: -> { request.format.json? || request.content_type =~ /json/ }
+
+  MAX_GLOBAL_RADIUS = 1_000_000
 
   def update
-    user = current_user || User.find_by(id: params[:user_id]) || User.first
+    user = resolve_actor
     lat = params[:latitude].to_f
     lng = params[:longitude].to_f
-    radius = (params[:radius_meters] || params[:radius] || user&.radius_meters || 5000).to_i.clamp(5, 100_000)
+    max_allowed = user ? user.max_radar_distance : 5_000
+    requested = (params[:radius_meters] || params[:radius] || user&.radius_meters || 5_000).to_i
+    radius = requested.clamp(50, [max_allowed, MAX_GLOBAL_RADIUS].min)
 
     if lat.nonzero? && lng.nonzero? && user
       user.update(latitude: lat, longitude: lng, radius_meters: radius, online_now: true)
-    elsif user && params[:radius_meters].present?
+    elsif user && (params[:radius_meters].present? || params[:radius].present?)
       user.update(radius_meters: radius)
     end
 
@@ -20,34 +24,44 @@ class LocationsController < ApplicationController
       latitude: user&.latitude,
       longitude: user&.longitude,
       radius_meters: user&.radius_meters || radius,
+      max_radius_meters: max_allowed,
       online_now: user&.online_now
     }
   end
 
   def update_radius
-    user = current_user || User.find_by(id: params[:user_id]) || User.first
-    radius = params[:radius_meters].to_i.clamp(5, 100_000)
+    user = resolve_actor
+    max_allowed = user ? user.max_radar_distance : 5_000
+    requested = params[:radius_meters].to_i
+    radius = requested.clamp(50, [max_allowed, MAX_GLOBAL_RADIUS].min)
     user&.update(radius_meters: radius)
 
-    render json: { success: true, radius_meters: radius }
+    render json: {
+      success: true,
+      radius_meters: radius,
+      max_radius_meters: max_allowed,
+      clamped: requested > max_allowed
+    }
   end
 
   def nearby
-    user = current_user || User.find_by(id: params[:user_id]) || User.first
-    radius = (params[:radius] || params[:radius_meters] || user&.radius_meters || 5000).to_i.clamp(5, 100_000)
+    user = resolve_actor
+    max_allowed = user ? user.max_radar_distance : 5_000
+    requested = (params[:radius] || params[:radius_meters] || user&.radius_meters || 5_000).to_i
+    radius = requested.clamp(50, [max_allowed, MAX_GLOBAL_RADIUS].min)
+
     user_lat = params[:latitude].present? ? params[:latitude].to_f : user&.latitude
     user_lng = params[:longitude].present? ? params[:longitude].to_f : user&.longitude
 
-    # Calculate real distances to online users
-    users = User.online.where.not(id: user&.id)
+    hidden_ids = ProfileAction.hidden_user_ids_for(user)
+    excluded_ids = ([user&.id] + hidden_ids).compact.uniq
+
+    users = User.online.includes(:avatar_image_attachment).where.not(id: excluded_ids)
     nearby_users = users.map do |u|
       dist = if user_lat && user_lng && u.latitude && u.longitude
                (Geocoder::Calculations.distance_between([user_lat, user_lng], [u.latitude, u.longitude], units: :km) * 1000.0).round
-             else
-               nil
              end
 
-      # Skip if beyond selected radius (when coordinates are available)
       next if dist && dist > radius
 
       display_dist = dist || (u.radius_meters || 350)
@@ -68,69 +82,23 @@ class LocationsController < ApplicationController
         online: u.online_now?,
         boost_active: b_active,
         boost_tier: b_tier,
-        boost_badge: u.boost_tier_info&.dig(:badge),
-        current_venue_id: u.current_venue_id,
-        current_venue_name: u.current_venue&.name
+        boost_badge: u.boost_tier_info&.dig(:badge)
       }
     end.compact.sort_by { |item| [-item[:boost_tier], item[:distance_meters]] }
-
-    # Calculate real distances to registered venues
-    venues = Venue.visible_in_app.map do |v|
-      dist = if user_lat && user_lng && v.latitude && v.longitude
-               (Geocoder::Calculations.distance_between([user_lat, user_lng], [v.latitude, v.longitude], units: :km) * 1000.0).round
-             else
-               v.stars_tier * 300
-             end
-
-      {
-        id: v.id,
-        name: v.name,
-        slug: v.slug,
-        category: v.category,
-        category_label: v.formatted_category,
-        address: v.address,
-        neighborhood: v.neighborhood,
-        city: v.city,
-        state: v.state,
-        latitude: v.latitude,
-        longitude: v.longitude,
-        is_partner: v.is_partner,
-        partner_tier: v.partner_tier,
-        stars_tier: v.stars_tier,
-        cover_image_url: v.cover_image_url,
-        distance_meters: dist,
-        distance_label: dist >= 1000 ? "#{(dist / 1000.0).round(1).to_s.tr('.', ',')} km" : "#{dist} m",
-        checkins_count: v.checkins_count,
-        active_users_count: v.active_users_count,
-        perk_title: v.perk_title
-      }
-    end.select { |item| item[:distance_meters] <= [radius, 50_000].max }.sort_by { |item| [item[:is_partner] ? 0 : 1, item[:distance_meters]] }
-
-    # Proximity check-in detection: venue within 150m
-    closest = venues.select { |v| v[:distance_meters] <= 150 }.min_by { |v| v[:distance_meters] }
-    closest_venue = if closest
-      {
-        id: closest[:id],
-        name: closest[:name],
-        category: closest[:category],
-        category_label: closest[:category_label],
-        distance_meters: closest[:distance_meters],
-        distance_label: closest[:distance_label],
-        can_checkin: true,
-        already_checked_in: (user&.current_venue_id == closest[:id])
-      }
-    else
-      nil
-    end
 
     render json: {
       success: true,
       user_coordinates: user_lat && user_lng ? { latitude: user_lat, longitude: user_lng } : nil,
       radius_meters: radius,
+      max_radius_meters: max_allowed,
       count: nearby_users.size,
-      users: nearby_users,
-      venues: venues,
-      closest_venue: closest_venue
+      users: nearby_users
     }
+  end
+
+  private
+
+  def resolve_actor
+    current_user || (Rails.env.production? ? nil : (User.find_by(id: params[:user_id]) || User.first))
   end
 end

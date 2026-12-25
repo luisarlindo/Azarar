@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  # Health check endpoint for load balancers, Kamal, and uptime monitors
+  get "up" => "rails/health#show", as: :rails_health_check
+
   root "home#index"
 
   resource :registration, only: [:create]
@@ -32,16 +35,6 @@ Rails.application.routes.draw do
       post :overboost
     end
   end
-  resources :venues, only: [:index, :show, :create] do
-    collection do
-      post :register_b2b
-      get :search_registered
-    end
-    member do
-      post :checkin
-      patch :update_media
-    end
-  end
 
   post "upload_media", to: "api/v1/media#create"
 
@@ -54,21 +47,31 @@ Rails.application.routes.draw do
       post "update_location", to: "/locations#update"
       post "update_radius", to: "/locations#update_radius"
       post "update_plan", to: "/subscriptions#create"
+
+      # Brindes, Descoberta (Pass/Dismiss) & Segurança (Block/Report/Mute)
+      get "brindes", to: "brindes#index"
+      post "brindes", to: "brindes#create"
+      delete "brindes/:id", to: "brindes#destroy"
+      post "brindes/dismiss", to: "brindes#dismiss"
+      delete "brindes/dismiss", to: "brindes#restore_dismissed"
+      post "safety/action", to: "brindes#safety_action"
+
+      # Chat Efêmero 3h API
+      get "direct_messages/:id", to: "direct_messages#show"
+      post "direct_messages", to: "direct_messages#create"
+
+      # Pagamentos Pix & Mercado Pago
       post "payments/create_pix", to: "/payments#create_pix"
-get "payments/:id/status", to: "/payments#status"
-post "payments/:id/simulate_pay", to: "/payments#simulate_pay"
-post "webhooks/mercadopago", to: "/payments#webhook"
+      get "payments/:id/status", to: "/payments#status"
+      post "payments/:id/simulate_pay", to: "/payments#simulate_pay"
+      post "webhooks/mercadopago", to: "/payments#webhook"
+
+      # Flash Boost & Assinaturas
       post "activate_boost", to: "/boosts#create"
       post "overboost", to: "/boosts#overboost"
       get "boost_status", to: "/boosts#show"
       get "subscriptions", to: "/subscriptions#index"
       get "nearby_users", to: "/locations#nearby"
-      get "venues", to: "/venues#index"
-      get "venues/search_registered", to: "/venues#search_registered"
-      post "venues/register_b2b", to: "/venues#register_b2b"
-      get "venues/:id", to: "/venues#show"
-      post "venues/:id/checkin", to: "/venues#checkin"
-      patch "venues/:id/update_media", to: "/venues#update_media"
     end
   end
 end

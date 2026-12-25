@@ -10,7 +10,218 @@
   // ==========================================================================
   // 1. MOCK DATA SEEDING (Realistic Initial Data for MVP Validation)
   // ==========================================================================
+  // ==========================================================================
+  // PROFILE DE OUTRA PESSOA (LARA, 24)
+  // ==========================================================================
+  // BANCO OFICIAL DE PERGUNTAS PROVOCANTES DO AZARAR (CARDS DE SINTONIA)
+  // ==========================================================================
+  const OFFICIAL_PROMPTS_BANK = [
+    {
+      id: 1,
+      icon: '😈',
+      question: 'Qual dos sete pecados capitais você mais comete?',
+      placeholder: 'Ex: Gula nos restaurantes ou Luxúria no final de semana... 🔥'
+    },
+    {
+      id: 2,
+      icon: '✈️',
+      question: 'Qual país você gostaria de conhecer?',
+      placeholder: 'Ex: Japão, Grécia, Islândia ou algum lugar com praia paradisíaca...'
+    },
+    {
+      id: 3,
+      icon: '🧠',
+      question: 'O que mais te atrai em alguém: físico, caráter ou inteligência?',
+      placeholder: 'Ex: O físico chama atenção primeiro, mas inteligência e bom humor sustentam...'
+    },
+    {
+      id: 4,
+      icon: '💘',
+      question: 'Você se apaixona rápido ou demora para se entregar?',
+      placeholder: 'Ex: Demoro para confiar, mas quando entrego é de verdade...'
+    },
+    {
+      id: 5,
+      icon: '🔒',
+      question: 'O que não pode faltar em um relacionamento?',
+      placeholder: 'Ex: Cumplicidade, admiração mútua e muita química na cama...'
+    },
+    {
+      id: 6,
+      icon: '🙈',
+      question: 'Qual seu maior ponto fraco?',
+      placeholder: 'Ex: Um olhar penetrante e um perfume marcante...'
+    },
+    {
+      id: 7,
+      icon: '⭐',
+      question: 'Qual sua maior qualidade?',
+      placeholder: 'Ex: Lealdade inegociável, autenticidade e saber ouvir...'
+    },
+    {
+      id: 8,
+      icon: '🥀',
+      question: 'Você é mais romântico(a) ou desapegado(a)?',
+      placeholder: 'Ex: Romântico(a) raiz, mas bem resolvido(a)...'
+    },
+    {
+      id: 9,
+      icon: '🍸',
+      question: 'Prefere barzinho, balada, restaurante ou ficar em casa?',
+      placeholder: 'Ex: Barzinho para conversar ou balada para dançar até amanhecer...'
+    },
+    {
+      id: 10,
+      icon: '✨',
+      question: 'Qual seria seu encontro perfeito?',
+      placeholder: 'Ex: Um jantar sem hora para acabar, vinho bom e química no ar...'
+    },
+    {
+      id: 11,
+      icon: '🚩',
+      question: 'O que faz você perder o interesse imediatamente?',
+      placeholder: 'Ex: Falta de educação com o garçom, arrogância ou monossílabos...'
+    },
+    {
+      id: 12,
+      icon: '👀',
+      question: 'Você acredita em amor à primeira vista?',
+      placeholder: 'Ex: Acredito em atração fatal e química instantânea à primeira vista...'
+    },
+    {
+      id: 13,
+      icon: '🔥',
+      question: 'Você sente ciúmes?',
+      placeholder: 'Ex: Só o suficiente para demonstrar que me importo...'
+    },
+    {
+      id: 14,
+      icon: '🎭',
+      question: 'Prefere alguém parecido com você ou completamente diferente?',
+      placeholder: 'Ex: Valores parecidos, mas gostos diferentes para nos desafiarmos...'
+    },
+    {
+      id: 15,
+      icon: '👁️',
+      question: 'Qual característica física mais chama sua atenção?',
+      placeholder: 'Ex: Sorriso sincero, olhar marcante, altura...'
+    },
+    {
+      id: 16,
+      icon: '💬',
+      question: 'O que mais conquista você numa conversa?',
+      placeholder: 'Ex: Inteligência com senso de humor rápido e sem mimimi...'
+    },
+    {
+      id: 17,
+      icon: '🏖️',
+      question: 'Qual foi a viagem mais inesquecível da sua vida?',
+      placeholder: 'Ex: Réveillon em Noronha, mochilão pela Europa ou um fim de semana espontâneo...'
+    },
+    {
+      id: 18,
+      icon: '🧞',
+      question: 'Se pudesse realizar um desejo hoje, qual seria?',
+      placeholder: 'Ex: Teletransporte para uma praia paradisíaca agora mesmo...'
+    },
+    {
+      id: 19,
+      icon: '⚡',
+      question: 'Para você, química acontece na aparência, na conversa ou no toque?',
+      placeholder: 'Ex: Começa no olhar, confirma na conversa e explode no toque...'
+    },
+    {
+      id: 20,
+      icon: '🎯',
+      question: 'Complete: “Você me conquista se…”',
+      placeholder: 'Ex: Me fizer rir descontroladamente e souber o que quer da vida.'
+    }
+  ];
+
+  const OFFICIAL_PROMPTS_QUESTIONS = OFFICIAL_PROMPTS_BANK.map(q => q.question);
+
+  const LARA_PROFILE = {
+    id: 'usr_lara',
+    name: 'Lara',
+    username: 'lara.v',
+    age: 24,
+    distance: 320,
+    distance_label: '320 m de você',
+    location: 'João Pessoa - PB',
+    height: '1,68 m',
+    gender: 'Mulher',
+    civilStatus: 'Solteira',
+    signo: 'Leão',
+    momentStatus: 'Livre para conversar',
+    lifestyle: 'Academia',
+    avatar: '/images/profiles/lara/lara_hero.jpg',
+    intent: 'Encontro casual',
+    vibe: '🍹 No balcão do bar',
+    bio: 'A vida é mais interessante quando a gente se permite viver intensamente.',
+    quote: 'A vida é mais interessante quando a gente se permite viver intensamente.',
+    passions: ['🐾 Animais', '✈️ Viagens', '🎵 Música', '🍸 Sair à noite', '🏋️ Academia'],
+    isOnline: true,
+    verified: true,
+    following: false,
+    cheersSent: false,
+    postsCount: 28,
+    tags: ['24 anos', 'João Pessoa - PB', '1,68 m', 'Academia', 'Ama animais', 'Viagens', 'Música', 'Sair à noite'],
+    intentions: ['Relacionamento sério', 'Encontro casual', 'Amizade', 'Aventura', 'Conversas', 'Sexo sem compromisso'],
+    activeIntent: 'Encontro casual',
+    provocacoes: [
+      {
+        icon: '😈',
+        question: 'Qual dos sete pecados capitais você mais comete?',
+        answer: 'Gula... e uma pitadinha de Luxúria nos finais de semana 🥂'
+      },
+      {
+        icon: '⚡',
+        question: 'Para você, química acontece na aparência, na conversa ou no toque?',
+        answer: 'Começa na troca de olhares, mas só vinga se a conversa fluir e o toque arrepiar.'
+      },
+      {
+        icon: '🎯',
+        question: 'Complete: “Você me conquista se…”',
+        answer: 'Me fizer rir com facilidade e souber escolher um bom vinho ou drink.'
+      },
+      {
+        icon: '🍸',
+        question: 'Prefere barzinho, balada, restaurante ou ficar em casa?',
+        answer: 'Começar num bom barzinho e terminar na pista da balada.'
+      },
+      {
+        icon: '🚩',
+        question: 'O que faz você perder o interesse imediatamente?',
+        answer: 'Falta de atitude e conversa monossilábica.'
+      },
+      {
+        icon: '✈️',
+        question: 'Qual foi a viagem mais inesquecível da sua vida?',
+        answer: 'Réveillon em Fernando de Noronha, energia surreal!'
+      }
+    ],
+    photos: [
+      '/images/profiles/lara/lara_thumb_1.jpg',
+      '/images/profiles/lara/lara_thumb_2.jpg',
+      '/images/profiles/lara/lara_thumb_3.jpg',
+      '/images/profiles/lara/lara_thumb_4.jpg',
+      '/images/profiles/lara/lara_thumb_5.jpg',
+      '/images/profiles/lara/lara_thumb_6.jpg',
+      '/images/profiles/lara/lara_thumb_7.jpg',
+      '/images/profiles/lara/lara_thumb_8.jpg',
+      '/images/profiles/lara/lara_thumb_9.jpg',
+      '/images/profiles/lara/lara_thumb_10.jpg',
+      '/images/profiles/lara/lara_thumb_11.jpg',
+      '/images/profiles/lara/lara_thumb_12.jpg',
+      '/images/profiles/lara/lara_thumb_13.jpg',
+      '/images/profiles/lara/lara_thumb_14.jpg',
+      '/images/profiles/lara/lara_thumb_15.jpg',
+      '/images/profiles/lara/lara_thumb_16.jpg'
+    ]
+  };
+
   const SEED_USERS = [
+    LARA_PROFILE,
     {
       id: 'usr_1',
       name: 'Marina Silveira',
@@ -293,7 +504,8 @@
   // 3. APP STATE & REFERENCES
   // ==========================================================================
   let initialDbUser = (typeof window !== 'undefined') ? (window.__INITIAL_USER__ || window.INITIAL_CURRENT_USER) : null;
-  let currentUser = initialDbUser || Storage.getCurrentUser();
+  const storedUser = Storage.getCurrentUser();
+  let currentUser = initialDbUser || storedUser;
   if (currentUser) {
     if (!currentUser.avatar || currentUser.avatar.includes('unsplash') || currentUser.emailPhone === 'luisarlindo2@gmail.com' || currentUser.username === 'luisarlindo' || currentUser.name === 'Luis Arlindo') {
       currentUser.avatar = (currentUser.avatar && !currentUser.avatar.includes('unsplash')) ? currentUser.avatar : '/images/avatars/luisarlindo.jpg';
@@ -301,8 +513,22 @@
     }
     currentUser.plan = currentUser.plan || 'free';
     currentUser.preferences = currentUser.preferences || {};
+
+    // Sincronizar banco de provocações/perguntas salvas
+    if (storedUser && Array.isArray(storedUser.provocacoes) && (!currentUser.provocacoes || currentUser.provocacoes.length === 0)) {
+      currentUser.provocacoes = storedUser.provocacoes;
+    } else if (currentUser.preferences && Array.isArray(currentUser.preferences.provocacoes) && (!currentUser.provocacoes || currentUser.provocacoes.length === 0)) {
+      currentUser.provocacoes = currentUser.preferences.provocacoes;
+    } else if (!Array.isArray(currentUser.provocacoes)) {
+      currentUser.provocacoes = [];
+    }
+    currentUser.preferences.provocacoes = currentUser.provocacoes;
+
     Storage.saveCurrentUser(currentUser);
   }
+
+  let activeViewedProfile = null;
+  let laraBrindeState = 'none'; // 'none' | 'mutuo'
 
   function formatSouLabel(val) {
     switch (val) {
@@ -781,6 +1007,10 @@
     try { initGPSLocation(); } catch(e) { console.error('gps err:', e); }
     try { CableManager.init(); } catch(e) { console.error('cable err:', e); }
     try { renderRadarUsers(); } catch(e) { console.error('radar err:', e); }
+    try { renderPlanRadiusBar(); } catch(e) { console.error('plan bar err:', e); }
+    try { renderBrindesColumns(); } catch(e) { console.error('brindes err:', e); }
+    try { renderProfileCompletionBar(); } catch(e) { console.error('completion err:', e); }
+    try { syncBrindesFromServer(); } catch(e) { console.error('brindes sync err:', e); }
     try { activateRadarSpin(15); } catch(e) { console.error('spin err:', e); }
     try { initRadarIdlePulses(); } catch(e) { console.error('idle pulses err:', e); }
     try { renderMuralMessages(); } catch(e) { console.error('mural err:', e); }
@@ -788,9 +1018,11 @@
     try { renderLoungeVipMoments(); } catch(e) { console.error('lounge err:', e); }
     try { renderDirectConversations(); } catch(e) { console.error('chats err:', e); }
     try { renderProfilePhotoGrid(); } catch(e) { console.error('grid err:', e); }
+    try { renderMyProfilePrompts(); } catch(e) { console.error('prompts err:', e); }
   }
 
   function switchTab(tabId) {
+    if (tabId === 'venues') tabId = 'radar';
     if (navigator.vibrate) navigator.vibrate(10);
     currentActiveTab = tabId;
 
@@ -804,6 +1036,16 @@
     document.querySelectorAll('.nav-tab-item, .az-dock-btn, .az-drawer-item').forEach(btn => {
       btn.classList.remove('active');
     });
+
+    // Toggle active state on the Center Lightning FAB button
+    const fabBtn = document.getElementById('btnDockFlashBoost') || document.querySelector('.az-fab-lightning-btn');
+    if (fabBtn) {
+      if (tabId === 'boost') {
+        fabBtn.classList.add('active');
+      } else {
+        fabBtn.classList.remove('active');
+      }
+    }
 
     const capTab = tabId.charAt(0).toUpperCase() + tabId.slice(1);
     const activePage = document.getElementById(`tab${capTab}`);
@@ -822,8 +1064,13 @@
     toggleSideMenu(false);
 
     if (tabId === 'radar') {
+      if (typeof activeViewedProfile !== 'undefined' && activeViewedProfile) {
+        closeOtherUserProfile();
+      }
       activateRadarSpin(15);
       renderRadarUsers();
+    } else if (typeof activeViewedProfile !== 'undefined' && activeViewedProfile) {
+      closeOtherUserProfile();
     }
     if (tabId === 'venues') renderVenuesPage();
     if (tabId === 'feed') renderLoungeVipMoments();
@@ -834,27 +1081,13 @@
       updateVerificationUI();
       renderProfilePhotoGrid();
     }
+    if (tabId === 'boost') {
+      selectBoostTier(selectedBoostTier || 2);
+    }
   }
 
   function renderLikesTab() {
-    const container = document.getElementById('likesGridContainer');
-    if (!container) return;
-    const users = Storage.getUsers();
-    container.innerHTML = users.slice(0, 6).map(u => `
-      <div class="conversation-item" onclick="window.azararApp.openDirectChat('${u.id}')" style="margin-bottom: 8px;">
-        <div class="conv-avatar-wrap">
-          <img src="${u.avatar}" alt="${u.name}" class="conv-avatar" />
-          <span class="conv-online-dot"></span>
-        </div>
-        <div class="conv-details">
-          <div class="conv-top-row">
-            <h4 class="conv-name">${u.name}</h4>
-            <span class="conv-time">🥂 Brinde</span>
-          </div>
-          <p class="conv-last-msg">Enviou um brinde para você! Toque para brindar de volta.</p>
-        </div>
-      </div>
-    `).join('');
+    renderBrindesColumns();
   }
 
   function centerGPSLocation() {
@@ -1210,14 +1443,151 @@
   // ==========================================================================
   // 6. RADAR: CONTINUOUS PRECISION DISTANCE SELECTOR (5m - 100km)
   // ==========================================================================
-  const RADAR_STEPS = [5, 1000, 2000, 5000, 15000, 30000, 50000, 100000];
+  const RADAR_STEPS = [5, 500, 1000, 2000, 5000, 20000, 50000, 100000, 1000000];
   const PLAN_LIMITS = {
     free: 5000,
-    bronze: 15000,
-    prata: 30000,
-    ouro: 50000,
-    platina: 100000
+    bronze: 20000,
+    prata: 50000,
+    ouro: 100000,
+    platina: 1000000
   };
+  const PLAN_ORDER = ['free', 'bronze', 'prata', 'ouro', 'platina'];
+
+  // Mapeamento exato das 5 faixas (0..200, 200..400, 400..600, 600..800, 800..1000)
+  // alinhado aos 4 separadores em 20% (5km), 40% (20km), 60% (50km) e 80% (100km)
+  function planSliderValToMeters(val) {
+    const v = Math.max(0, Math.min(1000, parseFloat(val) || 0));
+    if (v <= 200) {
+      // 0..200 -> 50m..5km
+      const m = 50 + (v / 200) * 4950;
+      return Math.round(m / 50) * 50;
+    }
+    if (v <= 400) {
+      // 200..400 -> 5km..20km
+      const m = 5000 + ((v - 200) / 200) * 15000;
+      return Math.round(m / 500) * 500;
+    }
+    if (v <= 600) {
+      // 400..600 -> 20km..50km
+      const m = 20000 + ((v - 400) / 200) * 30000;
+      return Math.round(m / 1000) * 1000;
+    }
+    if (v <= 800) {
+      // 600..800 -> 50km..100km
+      const m = 50000 + ((v - 600) / 200) * 50000;
+      return Math.round(m / 1000) * 1000;
+    }
+    // 800..1000 -> 100km..1000km
+    const m = 100000 + ((v - 800) / 200) * 900000;
+    return Math.round(m / 10000) * 10000;
+  }
+
+  function metersToPlanSliderVal(meters) {
+    const m = Math.max(50, Math.min(1000000, parseInt(meters, 10) || 5000));
+    if (m <= 5000) return ((m - 50) / 4950) * 200;
+    if (m <= 20000) return 200 + ((m - 5000) / 15000) * 200;
+    if (m <= 50000) return 400 + ((m - 20000) / 30000) * 200;
+    if (m <= 100000) return 600 + ((m - 50000) / 50000) * 200;
+    return 800 + ((m - 100000) / 900000) * 200;
+  }
+
+  function updatePlanSliderVisual(meters, isBlockedAttempt = false) {
+    const slider = document.getElementById('planRadiusRange');
+    const liveBadge = document.getElementById('lblPlanLiveDistance');
+    const tooltip = document.getElementById('planSliderTooltip');
+    const maxAllowed = PLAN_LIMITS[currentVipPlan] || 5000;
+    const clampedMeters = Math.min(meters, maxAllowed);
+    const val = metersToPlanSliderVal(clampedMeters);
+    const pct = Math.max(0, Math.min(100, (val / 1000) * 100));
+    const formatted = formatRadiusLabel(clampedMeters);
+
+    if (slider) {
+      slider.value = Math.round(val);
+      slider.style.setProperty('--plan-pct', `${pct.toFixed(1)}%`);
+    }
+    if (liveBadge) {
+      liveBadge.textContent = isBlockedAttempt ? `🔒 ${formatted}` : formatted;
+      liveBadge.classList.toggle('is-locked', isBlockedAttempt);
+    }
+    if (tooltip) {
+      tooltip.textContent = isBlockedAttempt ? `🔒 ${formatted}` : formatted;
+      tooltip.style.left = `${pct.toFixed(1)}%`;
+      tooltip.classList.toggle('is-locked', isBlockedAttempt);
+    }
+  }
+
+  let planLockToastCooldown = 0;
+
+  function onPlanSliderInput(val) {
+    const requestedMeters = planSliderValToMeters(val);
+    const maxAllowed = PLAN_LIMITS[currentVipPlan] || 5000;
+
+    if (requestedMeters > maxAllowed) {
+      // Trava fisicamente o slider no limite máximo permitido pelo plano atual
+      currentRadius = maxAllowed;
+      updatePlanSliderVisual(maxAllowed, true);
+      const now = Date.now();
+      if (now - planLockToastCooldown > 1800) {
+        planLockToastCooldown = now;
+        showToast(`🔒 Limite do plano ${PLAN_NAMES[currentVipPlan] || 'Grátis'}: até ${formatRadiusLabel(maxAllowed)}. Faça upgrade para aumentar!`);
+      }
+      return;
+    }
+
+    currentRadius = requestedMeters;
+    updatePlanSliderVisual(requestedMeters, false);
+
+    const nearbySub = document.getElementById('lblNearbyScopeSubtitle');
+    if (nearbySub) nearbySub.textContent = `0 a ${formatRadiusLabel(requestedMeters)}`;
+    const radarPill = document.getElementById('lblRadarRadiusPill');
+    if (radarPill) radarPill.textContent = `RAIO: ${formatRadiusLabel(requestedMeters).toUpperCase()}`;
+
+    renderRadarUsers();
+    renderPlanRadiusBar();
+  }
+
+  function onPlanSliderChange(val) {
+    const requestedMeters = planSliderValToMeters(val);
+    const maxAllowed = PLAN_LIMITS[currentVipPlan] || 5000;
+    if (requestedMeters > maxAllowed) {
+      updatePlanSliderVisual(maxAllowed, false);
+      triggerLockFeedback(requestedMeters);
+      return;
+    }
+    setRadarRadius(requestedMeters);
+    renderPlanRadiusBar();
+  }
+
+  function renderPlanRadiusBar() {
+    const markersBox = document.getElementById('planSliderMarkers');
+    const currentIdx = Math.max(0, PLAN_ORDER.indexOf(currentVipPlan || 'free'));
+    if (markersBox) {
+      markersBox.querySelectorAll('.az-plan-segment').forEach((btn) => {
+        const planKey = btn.getAttribute('data-plan');
+        const idx = PLAN_ORDER.indexOf(planKey);
+        const isUnlocked = idx <= currentIdx;
+        const lockEl = btn.querySelector('.az-seg-lock');
+
+        btn.classList.toggle('is-locked', !isUnlocked);
+        btn.classList.toggle('active', idx === currentIdx);
+        if (lockEl) {
+          lockEl.textContent = isUnlocked ? '' : '🔒';
+        }
+      });
+    }
+    updatePlanSliderVisual(currentRadius, false);
+  }
+
+  function selectPlanRadiusTier(planKey, meters) {
+    const currentIdx = Math.max(0, PLAN_ORDER.indexOf(currentVipPlan || 'free'));
+    const targetIdx = PLAN_ORDER.indexOf(planKey);
+    if (targetIdx > currentIdx) {
+      triggerLockFeedback(meters);
+      return;
+    }
+    setRadarRadius(meters);
+    renderPlanRadiusBar();
+  }
   const PLAN_NAMES = {
     free: 'Grátis',
     bronze: 'Bronze',
@@ -1324,9 +1694,9 @@
     }
     const km = meters / 1000.0;
     if (meters % 1000 === 0) {
-      return `${km} km`;
+      return `${km.toLocaleString('pt-BR')} km`;
     }
-    return `${km.toFixed(1)} km`;
+    return `${km.toFixed(1).replace('.', ',')} km`;
   }
 
   function updateDiscreteSliderVisual(meters) {
@@ -3250,69 +3620,622 @@
   }
 
 
-  function renderRadarUsers() {
-    const container = document.getElementById('nearbyUsersList');
-    if (!container) return;
+  const BRINDES_STORAGE_KEY = 'azarar_v2_brindes_state';
 
-    const listToRender = (cachedNearbyUsers && cachedNearbyUsers.length > 0)
+  function loadBrindesLocalState() {
+    try {
+      const raw = localStorage.getItem(BRINDES_STORAGE_KEY);
+      if (!raw) return { received: [], mutual: [], sent: [], dismissed: [], blocked: [] };
+      const parsed = JSON.parse(raw);
+      return {
+        received: Array.isArray(parsed.received) ? parsed.received.map(String) : [],
+        mutual: Array.isArray(parsed.mutual) ? parsed.mutual.map(String) : [],
+        sent: Array.isArray(parsed.sent) ? parsed.sent.map(String) : [],
+        dismissed: Array.isArray(parsed.dismissed) ? parsed.dismissed.map(String) : [],
+        blocked: Array.isArray(parsed.blocked) ? parsed.blocked.map(String) : []
+      };
+    } catch (e) {
+      return { received: [], mutual: [], sent: [], dismissed: [], blocked: [] };
+    }
+  }
+
+  const initialBrindesState = loadBrindesLocalState();
+  let receivedBrindesIds = initialBrindesState.received;
+  let mutualBrindesIds = initialBrindesState.mutual;
+  let sentBrindesIds = initialBrindesState.sent;
+  let dismissedProfileIds = initialBrindesState.dismissed;
+  let blockedUserIds = initialBrindesState.blocked;
+  let lastDismissedUserId = null;
+  let activeBrindesFilter = 'all';
+
+  function persistBrindesLocalState() {
+    try {
+      localStorage.setItem(BRINDES_STORAGE_KEY, JSON.stringify({
+        received: receivedBrindesIds,
+        mutual: mutualBrindesIds,
+        sent: sentBrindesIds,
+        dismissed: dismissedProfileIds,
+        blocked: blockedUserIds
+      }));
+    } catch (e) {}
+  }
+
+  function csrfHeaders() {
+    return {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content || ''
+    };
+  }
+
+  function isNumericDbId(uid) {
+    return /^\d+$/.test(String(uid));
+  }
+
+  async function syncBrindesFromServer() {
+    try {
+      const res = await fetch('/api/v1/brindes', { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.success) return;
+
+      const mergeUnique = (a, b) => Array.from(new Set([...(a || []).map(String), ...(b || []).map(String)]));
+      sentBrindesIds = mergeUnique(sentBrindesIds, data.sent_ids);
+      receivedBrindesIds = mergeUnique(receivedBrindesIds, data.received_ids).filter(id => !(data.mutual_ids || []).includes(id));
+      mutualBrindesIds = mergeUnique(mutualBrindesIds, data.mutual_ids);
+      dismissedProfileIds = mergeUnique(dismissedProfileIds, data.dismissed_ids);
+      blockedUserIds = mergeUnique(blockedUserIds, data.blocked_ids);
+      persistBrindesLocalState();
+      renderBrindesColumns();
+      renderDiscoveryProfiles();
+      renderRadarUsers();
+    } catch (e) {
+      // Offline / guest fallback keeps localStorage state intact
+    }
+  }
+
+  function renderProfileCompletionBar() {
+    const lbl = document.getElementById('lblCompletionText');
+    const fill = document.getElementById('barCompletionFill');
+    const wrap = document.getElementById('heroProfileCompletion');
+    if (!lbl || !fill) return;
+
+    let pct = 35;
+    if (currentUser) {
+      if (typeof currentUser.profileCompletion === 'number') {
+        pct = currentUser.profileCompletion;
+      } else {
+        pct = 20;
+        if (currentUser.avatar) pct += 20;
+        if (currentUser.bio && currentUser.bio.trim().length >= 10) pct += 15;
+        if (currentUser.verified || currentUser.isVerified) pct += 20;
+        if (currentUser.intent) pct += 10;
+        const prompts = (currentUser.preferences && currentUser.preferences.prompts) || {};
+        if (Object.values(prompts).some(v => v && String(v).trim().length > 0)) pct += 15;
+      }
+    }
+    pct = Math.max(20, Math.min(100, Math.round(pct)));
+    lbl.textContent = pct >= 100 ? '✨ Perfil 100% completo' : `Perfil ${pct}% completo`;
+    fill.style.width = `${pct}%`;
+    if (wrap) wrap.classList.toggle('is-complete', pct >= 100);
+  }
+
+  function toggleBrindesDemoBar() {
+    const bar = document.getElementById('brindesDemoToolbar');
+    if (!bar) return;
+    const isHidden = bar.style.display === 'none' || !bar.style.display;
+    bar.style.display = isHidden ? 'flex' : 'none';
+  }
+
+  function findUserByIdAny(userId) {
+    if (userId === 'usr_lara' || userId === 'lara') return LARA_PROFILE;
+    const all = [...(cachedNearbyUsers || []), ...(Storage.getUsers() || [])];
+    return all.find(u => String(u.id) === String(userId)) || null;
+  }
+
+  function formatMetersCompact(meters) {
+    const m = Math.max(10, parseInt(meters, 10) || 10);
+    if (m < 1000) return `${m} m`;
+    return `${(m / 1000).toFixed(1).replace('.', ',')} km`;
+  }
+
+  function renderNeonWineGlassSvg(colorClass) {
+    return `
+      <svg class="az-brinde-glass-svg ${colorClass}" viewBox="0 0 40 44" width="24" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 11l9 4-4 10c-1.5 3.6-5.5 5.2-9 3.6-3.5-1.5-5.1-5.6-3.6-9.2L14 10l4 1z"/>
+        <line x1="16" y1="29" x2="12" y2="39"/>
+        <line x1="8" y1="38" x2="16" y2="41"/>
+        <line x1="25" y1="4" x2="27" y2="7"/>
+        <line x1="31" y1="7" x2="34" y2="6"/>
+        <line x1="32" y1="12" x2="36" y2="13"/>
+      </svg>
+    `;
+  }
+
+  function updateBrindesDockBadge() {
+    const badge = document.getElementById('dockBrindesBadge');
+    if (!badge) return;
+    const pending = receivedBrindesIds.length;
+    if (pending > 0) {
+      badge.textContent = pending > 99 ? '99+' : String(pending);
+      badge.style.display = 'flex';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  function setBrindesTabFilter(filterKey) {
+    activeBrindesFilter = filterKey || 'all';
+    document.querySelectorAll('#brindesFilterTabs .az-brindes-ftab').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-filter') === activeBrindesFilter);
+    });
+    const secRec = document.getElementById('secBrindesReceived');
+    const secMut = document.getElementById('secBrindesMutual');
+    if (secRec) secRec.style.display = (activeBrindesFilter === 'all' || activeBrindesFilter === 'received') ? 'block' : 'none';
+    if (secMut) secMut.style.display = (activeBrindesFilter === 'all' || activeBrindesFilter === 'mutual') ? 'block' : 'none';
+  }
+
+  function renderDiscoveryProfiles() {
+    const grid = document.getElementById('discoveryProfilesGrid');
+    if (!grid) return;
+
+    const rawList = (cachedNearbyUsers && cachedNearbyUsers.length > 0)
       ? cachedNearbyUsers
-      : Storage.getUsers().filter(u => (!currentUser || u.id !== currentUser.id) && ((u.distance || 0) <= currentRadius));
+      : Storage.getUsers().filter(u => !currentUser || u.id !== currentUser.id);
 
-    const countEl = document.getElementById('countOnlineUsers');
-    if (countEl) countEl.textContent = listToRender.length;
+    const hasLara = rawList.some(u => String(u.id) === 'usr_lara');
+    const basePool = hasLara ? rawList : [...rawList, LARA_PROFILE];
 
-    const scopeSubtitle = document.getElementById('lblNearbyScopeSubtitle');
-    if (scopeSubtitle) scopeSubtitle.textContent = `até ${formatRadiusLabel(currentRadius)}`;
+    const available = basePool
+      .filter(u => {
+        const uid = String(u.id);
+        const dist = u.distance_meters || u.distance || 0;
+        return dist <= currentRadius
+          && !blockedUserIds.includes(uid)
+          && !dismissedProfileIds.includes(uid)
+          && !sentBrindesIds.includes(uid)
+          && !mutualBrindesIds.includes(uid);
+      })
+      .sort((a, b) => (a.distance_meters || a.distance || 999999) - (b.distance_meters || b.distance || 999999));
 
-    if (listToRender.length === 0) {
-      container.innerHTML = `
-        <div style="text-align: center; padding: 16px 8px; color: var(--text-dim);">
-          <div style="font-size: 20px; margin-bottom: 4px;">📡</div>
-          <span style="color: #fff; font-size: 11px; font-weight: 700; display: block;">Ninguém encontrado no raio de ${formatRadiusLabel(currentRadius)}</span>
-          <p style="font-size: 10px; margin: 4px 0 0; color: #94a3b8;">Toque nos botões de raio para aumentar seu alcance</p>
+    const countEl = document.getElementById('countDiscoveryProfiles');
+    if (countEl) countEl.textContent = available.length;
+
+    const undoBtn = document.getElementById('btnUndoDismiss');
+    if (undoBtn) {
+      undoBtn.style.display = lastDismissedUserId ? 'inline-flex' : 'none';
+    }
+
+    const restoreBtn = document.getElementById('btnRestoreDiscovery');
+    if (restoreBtn) {
+      restoreBtn.style.display = (dismissedProfileIds.length > 0 || sentBrindesIds.length > 0) ? 'inline-flex' : 'none';
+    }
+
+    if (available.length === 0) {
+      grid.innerHTML = `
+        <div class="az-discovery-empty">
+          <div style="font-size: 20px; margin-bottom: 4px;">🥂</div>
+          <strong>Você já viu todos os perfis neste raio</strong>
+          <p>Aumente o Raio de Alcance acima ou restaure os perfis para rever.</p>
+          <div class="az-discovery-empty-actions">
+            <button type="button" class="az-btn-test-flow is-blue" onclick="window.azararApp.restoreDismissedProfiles()">↺ Restaurar Perfis</button>
+            <button type="button" class="az-btn-test-flow is-mutual" onclick="window.azararApp.switchTab('likes')">Ver aba Brindes 🥂</button>
+          </div>
         </div>
       `;
       return;
     }
 
-    container.innerHTML = listToRender.slice(0, 6).map((u, idx) => {
+    grid.innerHTML = available.slice(0, 6).map((u, idx) => {
       const firstName = (u.name || 'Usuário').split(' ')[0];
-      const distFormatted = u.distance_label 
-        ? u.distance_label 
-        : ((u.distance_meters || u.distance || 150) < 1000 
-            ? `${u.distance_meters || u.distance || (150 * (idx + 1))} m` 
-            : `${(((u.distance_meters || u.distance || 1200)) / 1000).toFixed(1).replace('.', ',')} km`);
-      const statusText = idx === 1 ? 'Curtiu você 💖' : (u.vibe || (idx === 3 ? 'Novo por aqui 🔷' : 'Online agora'));
-      const statusClass = idx === 1 ? 'pink' : (u.verified ? 'cyan' : 'green');
-      const isTopBoosted = (idx === 0 && currentBoostRemaining > 0);
-      let tierRowClass = '';
-      let tierAvatarClass = '';
-      let crownHtml = '';
-      if (isTopBoosted) {
-        if (selectedBoostTier === 1) {
-          tierRowClass = 'boosted-rank-1 boosted-pista';
-          tierAvatarClass = 'mini-avatar-pista';
-          crownHtml = '<span class="crown-badge-inline badge-pista">🔥 Pista #1</span>';
-        } else if (selectedBoostTier === 3) {
-          tierRowClass = 'boosted-rank-1 boosted-vip';
-          tierAvatarClass = 'mini-avatar-vip';
-          crownHtml = '<span class="crown-badge-inline badge-vip">👑 Área VIP #1</span>';
-        } else {
-          tierRowClass = 'boosted-rank-1 boosted-camarote';
-          tierAvatarClass = 'mini-avatar-camarote';
-          crownHtml = '<span class="crown-badge-inline badge-camarote">🔥 Camarote #1</span>';
-        }
-      }
+      const rawMeters = u.distance_meters || u.distance || (idx === 0 ? 25 : 80 * (idx + 1));
+      const dist = formatMetersCompact(rawMeters);
+      const vibeLabel = (u.intent || u.vibe || 'Conexões reais').replace(/^[^\wÀ-ÿ]+\s*/, '');
+      const verifiedSvg = u.verified
+        ? '<svg class="az-mini-verified" viewBox="0 0 24 24" width="11" height="11" fill="#38bdf8" aria-label="Verificado"><circle cx="12" cy="12" r="10" fill="#38bdf8"/><path d="M8.5 12l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
+        : '';
+
       return `
-        <div class="az-nearby-row ${tierRowClass}" onclick="window.azararApp.openDirectChat('${u.id}')" title="Conversar com ${firstName}">
+        <div class="az-brinde-neon-card az-discovery-card" id="discCard_${u.id}" onclick="window.azararApp.openOtherUserProfile('${u.id}')">
+          <button type="button" class="az-btn-dismiss-profile" onclick="event.stopPropagation(); window.azararApp.dismissDiscoveryProfile('${u.id}')" title="Não tenho interesse (apagar perfil)" aria-label="Apagar perfil">✕</button>
+          <div class="az-brinde-photo-box">
+            <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" loading="lazy" />
+            <span class="az-brinde-online-dot"></span>
+          </div>
+          <div class="az-brinde-card-mid">
+            <div class="az-discovery-name-line">
+              <strong class="az-brinde-card-name">${firstName}, ${u.age || 24} ${verifiedSvg}</strong>
+              <span class="az-discovery-meta-row"><span class="az-discovery-dist">${dist}</span><span class="az-discovery-vibe-pill">${vibeLabel}</span></span>
+            </div>
+            <button type="button" class="az-brinde-neon-pill az-brinde-pill-blue" onclick="event.stopPropagation(); window.azararApp.offerBrindeFromDiscovery('${u.id}')">
+              OFERECER UM BRINDE
+            </button>
+          </div>
+          <button type="button" class="az-brinde-glass-btn" onclick="event.stopPropagation(); window.azararApp.offerBrindeFromDiscovery('${u.id}')" title="Oferecer um brinde">
+            ${renderNeonWineGlassSvg('is-blue')}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function offerBrindeFromDiscovery(userId) {
+    const uid = String(userId);
+    const u = findUserByIdAny(uid);
+    const name = (u?.name || 'Usuário').split(' ')[0];
+
+    if (receivedBrindesIds.includes(uid)) {
+      reciprocateBrinde(uid);
+      return;
+    }
+
+    if (!sentBrindesIds.includes(uid)) {
+      sentBrindesIds.push(uid);
+    }
+    persistBrindesLocalState();
+
+    if (isNumericDbId(uid)) {
+      fetch('/api/v1/brindes', {
+        method: 'POST',
+        headers: csrfHeaders(),
+        body: JSON.stringify({ target_user_id: uid })
+      }).then(r => r.json()).then(data => {
+        if (data && data.mutual) {
+          reciprocateBrinde(uid);
+        }
+      }).catch(() => {});
+    }
+
+    if (navigator.vibrate) navigator.vibrate(25);
+    showToast(`🥂 Brinde oferecido para ${name}!`);
+    renderDiscoveryProfiles();
+    renderBrindesColumns();
+    renderRadarUsers();
+  }
+
+  function dismissDiscoveryProfile(userId) {
+    const uid = String(userId);
+    const u = findUserByIdAny(uid);
+    const name = (u?.name || 'Perfil').split(' ')[0];
+    if (!dismissedProfileIds.includes(uid)) {
+      dismissedProfileIds.push(uid);
+    }
+    lastDismissedUserId = uid;
+    persistBrindesLocalState();
+
+    if (isNumericDbId(uid)) {
+      fetch('/api/v1/brindes/dismiss', {
+        method: 'POST',
+        headers: csrfHeaders(),
+        body: JSON.stringify({ target_user_id: uid })
+      }).catch(() => {});
+    }
+
+    if (navigator.vibrate) navigator.vibrate(15);
+    showToast(`✕ ${name} removido da listagem • Use "↩ Desfazer" se mudou de ideia`);
+    renderDiscoveryProfiles();
+    renderRadarUsers();
+  }
+
+  function undoLastDismiss() {
+    if (!lastDismissedUserId) return;
+    const uid = lastDismissedUserId;
+    lastDismissedUserId = null;
+    dismissedProfileIds = dismissedProfileIds.filter(id => id !== uid);
+    persistBrindesLocalState();
+
+    if (isNumericDbId(uid)) {
+      fetch(`/api/v1/brindes/dismiss?target_user_id=${encodeURIComponent(uid)}`, {
+        method: 'DELETE',
+        headers: csrfHeaders()
+      }).catch(() => {});
+    }
+
+    renderDiscoveryProfiles();
+    renderRadarUsers();
+    showToast('↩ Perfil restaurado!');
+  }
+
+  function restoreDismissedProfiles() {
+    dismissedProfileIds = [];
+    lastDismissedUserId = null;
+    sentBrindesIds = sentBrindesIds.filter(uid => mutualBrindesIds.includes(uid));
+    persistBrindesLocalState();
+
+    fetch('/api/v1/brindes/dismiss', {
+      method: 'DELETE',
+      headers: csrfHeaders()
+    }).catch(() => {});
+
+    renderDiscoveryProfiles();
+    renderRadarUsers();
+    showToast('↺ Perfis restaurados na listagem de descoberta!');
+  }
+
+  function removeReceivedBrinde(userId) {
+    const uid = String(userId);
+    const u = findUserByIdAny(uid);
+    const name = (u?.name || 'Usuário').split(' ')[0];
+    receivedBrindesIds = receivedBrindesIds.filter(id => id !== uid);
+    if (!dismissedProfileIds.includes(uid)) {
+      dismissedProfileIds.push(uid);
+    }
+    persistBrindesLocalState();
+
+    if (isNumericDbId(uid)) {
+      fetch(`/api/v1/brindes/${encodeURIComponent(uid)}?dismiss=true`, {
+        method: 'DELETE',
+        headers: csrfHeaders()
+      }).catch(() => {});
+    }
+
+    if (navigator.vibrate) navigator.vibrate(15);
+    showToast(`✕ Brinde de ${name} removido`);
+    renderBrindesColumns();
+    renderDiscoveryProfiles();
+    renderRadarUsers();
+  }
+
+  function removeMutualBrinde(userId) {
+    const uid = String(userId);
+    const u = findUserByIdAny(uid);
+    const name = (u?.name || 'Usuário').split(' ')[0];
+    mutualBrindesIds = mutualBrindesIds.filter(id => id !== uid);
+    sentBrindesIds = sentBrindesIds.filter(id => id !== uid);
+    persistBrindesLocalState();
+
+    if (isNumericDbId(uid)) {
+      fetch(`/api/v1/brindes/${encodeURIComponent(uid)}`, {
+        method: 'DELETE',
+        headers: csrfHeaders()
+      }).catch(() => {});
+    }
+
+    if (navigator.vibrate) navigator.vibrate(15);
+    showToast(`Brinde mútuo com ${name} desfeito`);
+    renderBrindesColumns();
+    renderDiscoveryProfiles();
+    renderRadarUsers();
+  }
+
+  function renderBrindesColumns() {
+    const recEl = document.getElementById('receivedBrindesList');
+    const mutEl = document.getElementById('mutualBrindesList');
+    const recCountEl = document.getElementById('countReceivedBrindes');
+    const recHeadEl = document.getElementById('countReceivedBrindesHead');
+    const mutCountEl = document.getElementById('countMutualBrindes');
+    const mutHeadEl = document.getElementById('countMutualBrindesHead');
+
+    const receivedOnly = receivedBrindesIds.filter(uid => !mutualBrindesIds.includes(uid));
+
+    if (recCountEl) recCountEl.textContent = receivedOnly.length;
+    if (recHeadEl) recHeadEl.textContent = receivedOnly.length;
+    if (mutCountEl) mutCountEl.textContent = mutualBrindesIds.length;
+    if (mutHeadEl) mutHeadEl.textContent = mutualBrindesIds.length;
+
+    updateBrindesDockBadge();
+    setBrindesTabFilter(activeBrindesFilter);
+
+    if (recEl) {
+      if (receivedOnly.length === 0) {
+        recEl.innerHTML = `
+          <div class="az-brinde-card-empty">
+            <div style="font-size:18px;margin-bottom:4px;">🍷</div>
+            <div>Nenhum brinde recebido ainda</div>
+            <button type="button" class="az-empty-cta-btn" onclick="window.azararApp.switchTab('radar')">Explorar pessoas no Radar 🔮</button>
+          </div>`;
+      } else {
+        recEl.innerHTML = receivedOnly.map((uid) => {
+          const u = findUserByIdAny(uid);
+          if (!u) return '';
+          const firstName = (u.name || 'Usuário').split(' ')[0];
+          const dist = formatMetersCompact(u.distance_meters || u.distance || 120);
+
+          return `
+            <div class="az-brinde-neon-card az-received-card" onclick="window.azararApp.openOtherUserProfile('${u.id}')">
+              <div class="az-brinde-photo-box">
+                <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" />
+                <span class="az-brinde-online-dot"></span>
+              </div>
+              <div class="az-brinde-card-mid">
+                <div class="az-discovery-name-line">
+                  <strong class="az-brinde-card-name">${firstName}, ${u.age || 24}</strong>
+                  <span class="az-discovery-dist">${dist}</span>
+                </div>
+                <div class="az-received-actions-row">
+                  <button type="button" class="az-brinde-neon-pill az-brinde-pill-red" onclick="event.stopPropagation(); window.azararApp.reciprocateBrinde('${u.id}')">
+                    VOCÊ RECEBEU UM BRINDE
+                  </button>
+                  <button type="button" class="az-btn-remove-brinde" onclick="event.stopPropagation(); window.azararApp.removeReceivedBrinde('${u.id}')" title="Não gostei (remover quem brindou)" aria-label="Remover brinde">
+                    ✕
+                  </button>
+                </div>
+              </div>
+              <button type="button" class="az-brinde-glass-btn" onclick="event.stopPropagation(); window.azararApp.reciprocateBrinde('${u.id}')" title="Retribuir brinde">
+                ${renderNeonWineGlassSvg('is-red')}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    if (mutEl) {
+      if (mutualBrindesIds.length === 0) {
+        mutEl.innerHTML = `<div class="az-brinde-card-empty">Nenhum brinde mútuo ainda. Retribua um brinde recebido para liberar o chat!</div>`;
+      } else {
+        mutEl.innerHTML = mutualBrindesIds.map((uid) => {
+          const u = findUserByIdAny(uid);
+          if (!u) return '';
+          const firstName = (u.name || 'Usuário').split(' ')[0];
+          return `
+            <div class="az-brinde-neon-card is-mutual" onclick="window.azararApp.openDirectChat('${u.id}')">
+              <button type="button" class="az-btn-dismiss-profile" onclick="event.stopPropagation(); window.azararApp.removeMutualBrinde('${u.id}')" title="Remover brinde mútuo" aria-label="Remover brinde mútuo">✕</button>
+              <div class="az-brinde-photo-box">
+                <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" />
+                <span class="az-brinde-online-dot"></span>
+              </div>
+              <div class="az-brinde-card-mid">
+                <strong class="az-brinde-card-name">${firstName}, ${u.age || 24}</strong>
+                <button type="button" class="az-brinde-neon-pill az-brinde-pill-green" onclick="event.stopPropagation(); window.azararApp.openDirectChat('${u.id}')">
+                  BRINDE MÚTUO • CHAT 💬
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+  }
+
+  function simulateOfferBrindeTest() {
+    restoreDismissedProfiles();
+  }
+
+  function receiveBrindeFromUser(userId) {
+    const uid = String(userId);
+    if (mutualBrindesIds.includes(uid) || receivedBrindesIds.includes(uid) || blockedUserIds.includes(uid)) return;
+    receivedBrindesIds.push(uid);
+    persistBrindesLocalState();
+    renderBrindesColumns();
+    const u = findUserByIdAny(uid);
+    if (u) showToast(`🍷 ${(u.name || 'Alguém').split(' ')[0]} enviou um brinde para você!`);
+  }
+
+  function reciprocateBrinde(userId) {
+    const uid = String(userId);
+    receivedBrindesIds = receivedBrindesIds.filter(id => id !== uid);
+    if (!mutualBrindesIds.includes(uid)) mutualBrindesIds.push(uid);
+    if (!sentBrindesIds.includes(uid)) sentBrindesIds.push(uid);
+    persistBrindesLocalState();
+
+    if (isNumericDbId(uid)) {
+      fetch('/api/v1/brindes', {
+        method: 'POST',
+        headers: csrfHeaders(),
+        body: JSON.stringify({ target_user_id: uid })
+      }).catch(() => {});
+    }
+
+    renderBrindesColumns();
+    renderDiscoveryProfiles();
+    renderRadarUsers();
+    const u = findUserByIdAny(uid);
+    if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
+    showToast(`💞 Brinde Mútuo com ${(u?.name || 'Conexão').split(' ')[0]}! Chat liberado!`);
+  }
+
+  function sendQuickBrinde(userId) {
+    offerBrindeFromDiscovery(userId);
+  }
+
+  function getTestableUsersPool() {
+    const list = (cachedNearbyUsers && cachedNearbyUsers.length > 0)
+      ? cachedNearbyUsers
+      : Storage.getUsers().filter(u => !currentUser || u.id !== currentUser.id);
+    const hasLara = list.some(u => String(u.id) === 'usr_lara');
+    return hasLara ? list : [LARA_PROFILE, ...list];
+  }
+
+  function simulateNextBrinde() {
+    const pool = getTestableUsersPool();
+    const nextUser = pool.find(u => {
+      const uid = String(u.id);
+      return !receivedBrindesIds.includes(uid) && !mutualBrindesIds.includes(uid);
+    });
+    if (!nextUser) {
+      showToast('Todas as pessoas de teste já brindaram! Use ↺ Zerar para reiniciar.');
+      return;
+    }
+    receiveBrindeFromUser(nextUser.id);
+  }
+
+  function simulateMutualBrindeTest() {
+    if (receivedBrindesIds.length > 0) {
+      reciprocateBrinde(receivedBrindesIds[0]);
+      return;
+    }
+    const pool = getTestableUsersPool();
+    const nextUser = pool.find(u => !mutualBrindesIds.includes(String(u.id)));
+    if (!nextUser) {
+      showToast('Todos os perfis de teste já estão em Brinde Mútuo! Use ↺ Zerar para reiniciar.');
+      return;
+    }
+    reciprocateBrinde(nextUser.id);
+  }
+
+  function resetBrindesTest() {
+    receivedBrindesIds = [];
+    mutualBrindesIds = [];
+    sentBrindesIds = [];
+    dismissedProfileIds = [];
+    blockedUserIds = [];
+    lastDismissedUserId = null;
+    persistBrindesLocalState();
+    renderBrindesColumns();
+    renderDiscoveryProfiles();
+    renderRadarUsers();
+    showToast('↺ Listas de brindes zeradas para novo teste!');
+  }
+
+  function renderRadarUsers() {
+    const container = document.getElementById('nearbyUsersList');
+    if (!container) return;
+
+    const rawList = (cachedNearbyUsers && cachedNearbyUsers.length > 0)
+      ? cachedNearbyUsers
+      : Storage.getUsers().filter(u => (!currentUser || u.id !== currentUser.id) && ((u.distance_meters || u.distance || 0) <= currentRadius));
+
+    // Garante ordenação crescente por distância e oculta perfis apagados ou bloqueados
+    const listToRender = [...rawList]
+      .filter(u => {
+        const uid = String(u.id);
+        return (u.distance_meters || u.distance || 0) <= currentRadius
+          && !dismissedProfileIds.includes(uid)
+          && !blockedUserIds.includes(uid);
+      })
+      .sort((a, b) => (a.distance_meters || a.distance || 999999) - (b.distance_meters || b.distance || 999999));
+
+    const countEl = document.getElementById('countOnlineUsers');
+    if (countEl) countEl.textContent = listToRender.length;
+
+    const scopeSubtitle = document.getElementById('lblNearbyScopeSubtitle');
+    if (scopeSubtitle) scopeSubtitle.textContent = `0 a ${formatRadiusLabel(currentRadius)}`;
+
+    // Mantém a grade de Descoberta sincronizada com o raio atual
+    try { renderDiscoveryProfiles(); } catch (e) {}
+
+    if (listToRender.length === 0) {
+      container.innerHTML = `
+        <div style="text-align: center; padding: 16px 8px; color: var(--text-dim);">
+          <div style="font-size: 20px; margin-bottom: 4px;">📡</div>
+          <span style="color: #fff; font-size: 11px; font-weight: 700; display: block;">Ninguém online no raio de ${formatRadiusLabel(currentRadius)}</span>
+          <p style="font-size: 10px; margin: 4px 0 0; color: #94a3b8;">Selecione um alcance maior no topo</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = listToRender.slice(0, 15).map((u, idx) => {
+      const firstName = (u.name || 'Usuário').split(' ')[0];
+      const rawMeters = u.distance_meters || u.distance || (idx === 0 ? 10 : 120 * (idx + 1));
+      const distFormatted = formatMetersCompact(rawMeters);
+      const isBrinded = sentBrindesIds.includes(String(u.id));
+      const isMutual = mutualBrindesIds.includes(String(u.id));
+
+      return `
+        <div class="az-nearby-row" onclick="window.azararApp.openOtherUserProfile('${u.id}')" title="Ver perfil de ${firstName}">
           <div class="az-nearby-avatar-wrap">
-            <img src="${u.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'}" class="${tierAvatarClass}" alt="${firstName}" />
+            <img src="${u.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'}" alt="${firstName}" />
             <span class="az-nearby-green-dot"></span>
           </div>
           <div class="az-nearby-info">
-            <span class="az-nearby-name">${firstName}, ${u.age || 24}${crownHtml} <span class="az-status-dot ${statusClass}">●</span> <span class="az-status-text">${statusText}</span></span>
+            <span class="az-nearby-name">${firstName}, ${u.age || 24} <span class="az-status-dot green">●</span> <span class="az-status-text az-online-green-txt">Online</span></span>
+            <span class="az-nearby-dist-inline">${distFormatted}</span>
           </div>
-          <span class="az-nearby-dist">${distFormatted} ›</span>
+          <button type="button" class="az-btn-row-brindar ${isBrinded ? 'is-sent' : ''} ${isMutual ? 'is-mutual' : ''}" onclick="event.stopPropagation(); window.azararApp.sendQuickBrinde('${u.id}')" title="Brindar com ${firstName}">
+            🥂
+          </button>
         </div>
       `;
     }).join('');
@@ -3403,15 +4326,30 @@
     if (modal) modal.classList.remove('active');
   }
 
+  
+  let previousTabBeforeBoost = 'radar';
+
+  function toggleFlashBoostView() {
+    if (navigator.vibrate) navigator.vibrate(12);
+    if (currentActiveTab === 'boost') {
+      const target = (previousTabBeforeBoost && previousTabBeforeBoost !== 'boost') ? previousTabBeforeBoost : 'radar';
+      switchTab(target);
+    } else {
+      previousTabBeforeBoost = currentActiveTab || 'radar';
+      switchTab('boost');
+    }
+  }
+
   function openFlashBoostModal() {
-    const modal = document.getElementById('modalFlashBoost');
-    if (modal) modal.classList.add('active');
-    selectBoostTier(selectedBoostTier || 2);
+    if (currentActiveTab !== 'boost') {
+      toggleFlashBoostView();
+    }
   }
 
   function closeFlashBoostModal() {
-    const modal = document.getElementById('modalFlashBoost');
-    if (modal) modal.classList.remove('active');
+    if (currentActiveTab === 'boost') {
+      toggleFlashBoostView();
+    }
   }
 
   function selectVipPlan(planKey) {
@@ -3451,6 +4389,7 @@
 
     closeVipPlansModal();
     updateDiscreteSliderVisual(currentRadius);
+    renderPlanRadiusBar();
     activateRadarSpin(15);
     renderRadarUsers();
     renderLoungeVipMoments();
@@ -3471,7 +4410,9 @@
       card.classList.remove('active');
     });
     const selected = document.getElementById(`tierCard${selectedBoostTier}`) || document.querySelector(`[data-tier="${selectedBoostTier}"]`);
-    if (selected) selected.classList.add('active');
+    if (selected) {
+      selected.classList.add('active');
+    }
 
     const btn = document.getElementById('btnActivateFlashBoost');
     if (btn) {
@@ -3982,7 +4923,11 @@ function handlePixPaymentSuccess(data) {
   }
 
   function closeCheersModal() {
-    document.getElementById('modalCheersCelebration')?.classList.remove('active');
+    const modal = document.getElementById('modalCheersCelebration');
+    if (modal) {
+      modal.classList.remove('active');
+      modal.style.display = 'none';
+    }
     activeCheersUser = null;
   }
 
@@ -4572,6 +5517,7 @@ function handlePixPaymentSuccess(data) {
     }).join('');
   }
 
+  let activeChatUserId = null;
   let chatCountdownTimer = null;
   let chatSecondsRemaining = 3 * 3600; // 3 hours
 
@@ -4600,7 +5546,10 @@ function handlePixPaymentSuccess(data) {
   function openDirectChat(targetUserId) {
     activeChatUserId = targetUserId;
     const users = Storage.getUsers();
-    const target = users.find(u => u.id === targetUserId);
+    let target = users.find(u => u.id === targetUserId);
+    if (!target && (targetUserId === 'usr_lara' || targetUserId === 'lara')) {
+      target = LARA_PROFILE;
+    }
     if (!target) return;
 
     const modal = document.getElementById('modalDirectChat');
@@ -4687,6 +5636,15 @@ function handlePixPaymentSuccess(data) {
     Storage.saveDirectMessages(allChats);
     input.value = '';
     renderDirectChatMessages();
+
+    // Persist in Rails DB for real user accounts
+    if (isNumericDbId(activeChatUserId)) {
+      fetch('/api/v1/direct_messages', {
+        method: 'POST',
+        headers: csrfHeaders(),
+        body: JSON.stringify({ recipient_id: activeChatUserId, content: text })
+      }).catch(() => {});
+    }
 
     // Broadcast over ActionCable WebSocket to real connected user
     CableManager.send('DirectChatChannel', 'speak', {
@@ -5694,6 +6652,739 @@ function handlePixPaymentSuccess(data) {
   }
 
   // ==========================================================================
+  // TELA DE VISUALIZAR PERFIL DE OUTRA PESSOA (LARA, 24)
+  // Design System Azarar: 4 colunas de fotos roláveis, Botão Brindar 🥂
+  // ==========================================================================
+  // State initialized at top: activeViewedProfile, laraBrindeState
+
+  function updateBrindeProfileUI() {
+    const btnBrindar = document.getElementById('btnBrindarProfile');
+    const lblBrindar = document.getElementById('lblBrindarCaption');
+    if (!btnBrindar || !lblBrindar) return;
+
+    if (laraBrindeState === 'mutuo') {
+      btnBrindar.classList.add('is-mutuo');
+      btnBrindar.title = 'Brinde Mútuo 🥂';
+      lblBrindar.textContent = 'Brinde Mútuo 🥂';
+      lblBrindar.classList.add('az-caption-mutuo');
+    } else {
+      btnBrindar.classList.remove('is-mutuo');
+      btnBrindar.title = 'Brindar';
+      lblBrindar.textContent = 'Brindar';
+      lblBrindar.classList.remove('az-caption-mutuo');
+    }
+  }
+
+  function openOtherUserProfile(userParam) {
+    let user = null;
+    if (!userParam || userParam === 'usr_lara' || userParam === 'lara') {
+      user = LARA_PROFILE;
+    } else if (typeof userParam === 'string') {
+      user = Storage.getUsers().find(u => u.id === userParam) || (userParam === 'usr_lara' ? LARA_PROFILE : null);
+      if (!user) user = LARA_PROFILE;
+    } else if (typeof userParam === 'object') {
+      user = userParam;
+    } else {
+      user = LARA_PROFILE;
+    }
+
+    activeViewedProfile = user;
+
+    // Sincronizar estado visual dos botões de brinde
+    updateBrindeProfileUI();
+
+    // Foto principal Hero
+    const heroImg = document.getElementById('otherProfHeroAvatar');
+    if (heroImg) {
+      heroImg.src = user.avatar || '/images/profiles/lara/lara_hero.jpg';
+      heroImg.alt = user.name || 'Lara';
+    }
+
+    // Nome e Idade
+    const nameEl = document.getElementById('otherProfDisplayName');
+    if (nameEl) nameEl.textContent = `${user.name || 'Lara'}, ${user.age || 24}`;
+
+    // Distância
+    const distEl = document.getElementById('otherProfDistTxt');
+    if (distEl) distEl.textContent = user.distance_label || `${user.distance || 320} m de você`;
+
+    // Citação curta
+    const quoteEl = document.getElementById('otherProfBioQuote');
+    if (quoteEl) quoteEl.textContent = `“${user.bio || user.quote || 'A vida é mais interessante quando a gente se permite viver intensamente.'}”`;
+
+    const aboutQuoteEl = document.getElementById('otherProfAboutQuote');
+    if (aboutQuoteEl) aboutQuoteEl.textContent = `“${user.bio || user.quote || 'A vida é mais interessante quando a gente se permite viver intensamente.'}”`;
+
+    // 4 Colunas de Fotos (rolável verticalmente)
+    const photoGrid = document.getElementById('otherProfPhotoGrid');
+    if (photoGrid) {
+      const photos = (user.photos && user.photos.length > 0) ? user.photos : LARA_PROFILE.photos;
+      photoGrid.innerHTML = photos.map((p, idx) => `
+        <div class="az-prof-thumb-item" onclick="window.azararApp.openPhotoLightbox('${p}', ${idx + 1})" title="Foto ${idx + 1}">
+          <img src="${p}" alt="Foto ${idx + 1} de ${user.name}" class="az-prof-thumb-img" loading="lazy" />
+        </div>
+      `).join('');
+    }
+
+    // Tags do Sobre Mim & Identidade
+    const tagsWrap = document.getElementById('otherProfAboutTags');
+    if (tagsWrap) {
+      const tags = [];
+      if (user.age) tags.push({ icon: '📅', text: `${user.age} anos` });
+      if (user.location) tags.push({ icon: '📍', text: user.location });
+      if (user.height) tags.push({ icon: '📏', text: user.height });
+      if (user.gender) tags.push({ icon: '👩', text: user.gender });
+      if (user.civilStatus) tags.push({ icon: '💍', text: user.civilStatus });
+      if (user.signo) tags.push({ icon: '♌', text: user.signo });
+      if (user.momentStatus) tags.push({ icon: '🟢', text: user.momentStatus, live: true });
+
+      if (user.tags) {
+        user.tags.forEach(t => {
+          if (!tags.some(existing => existing.text.toLowerCase().includes(t.toLowerCase()))) {
+            let icon = '✦';
+            if (t.includes('Academia') || t.includes('Fitness')) icon = '🏋️';
+            else if (t.includes('animais') || t.includes('Pets')) icon = '🐾';
+            else if (t.includes('Viagens')) icon = '✈️';
+            else if (t.includes('Música')) icon = '🎵';
+            else if (t.includes('noite') || t.includes('Balada') || t.includes('Bar')) icon = '🍸';
+            tags.push({ icon, text: t });
+          }
+        });
+      }
+
+      tagsWrap.innerHTML = tags.map(t => {
+        if (t.live) {
+          return `<span class="az-prof-tag az-tag-status-live"><span class="az-online-glow-dot"></span> ${t.text}</span>`;
+        }
+        return `<span class="az-prof-tag"><span class="az-tag-ico">${t.icon}</span> ${t.text}</span>`;
+      }).join('');
+    }
+
+    // Tags do O que eu busco
+    const intentWrap = document.getElementById('otherProfIntentTags');
+    if (intentWrap) {
+      const intents = user.intentions || LARA_PROFILE.intentions;
+      const activeIntent = (user.activeIntent || user.intent || 'Encontro casual').toLowerCase().trim();
+      intentWrap.innerHTML = intents.map(it => {
+        const isActive = it.toLowerCase().trim() === activeIntent;
+        return `<span class="az-prof-intent-tag ${isActive ? 'active-green' : ''}">${it}</span>`;
+      }).join('');
+    }
+
+    // Cards de Sintonia & Provocações (Icebreakers)
+    const promptsList = document.getElementById('otherProfPromptsList');
+    if (promptsList) {
+      const provocacoes = user.provocacoes || LARA_PROFILE.provocacoes || [];
+      if (provocacoes.length > 0) {
+        promptsList.innerHTML = provocacoes.map(pr => `
+          <div class="az-prompt-card" onclick="window.azararApp.openPromptIcebreaker('${pr.question.replace(/'/g, "\\'")}', '${pr.answer.replace(/'/g, "\\'")}')">
+            <div class="az-prompt-card-top">
+              <span class="az-prompt-ico">${pr.icon || '🔥'}</span>
+              <span class="az-prompt-question">${pr.question}</span>
+            </div>
+            <p class="az-prompt-answer">“${pr.answer}”</p>
+            <button type="button" class="az-prompt-reply-btn" onclick="event.stopPropagation(); window.azararApp.openPromptIcebreaker('${pr.question.replace(/'/g, "\\'")}', '${pr.answer.replace(/'/g, "\\'")}')" title="Puxar assunto no chat">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <span>Puxar assunto</span>
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Resetar para aba Fotos
+    switchOtherProfileSubTab('fotos');
+    const photoGridEl = document.getElementById('otherProfPhotoGrid');
+    if (photoGridEl) photoGridEl.scrollTop = 0;
+
+    // Alternar para aba Radar se não estiver nela
+    if (currentActiveTab !== 'radar') {
+      switchTab('radar');
+    }
+
+    // Ocultar coluna padrão e exibir painel do perfil em largura total
+    const colDefault = document.getElementById('colLeftDefault');
+    const profPanel = document.getElementById('otherUserProfilePanel');
+    const dashGrid = document.querySelector('.az-dashboard-grid');
+    if (dashGrid) dashGrid.classList.add('is-viewing-profile');
+    if (colDefault) colDefault.style.display = 'none';
+    if (profPanel) {
+      profPanel.style.display = 'block';
+      profPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function closeOtherUserProfile() {
+    activeViewedProfile = null;
+    const colDefault = document.getElementById('colLeftDefault');
+    const profPanel = document.getElementById('otherUserProfilePanel');
+    const dashGrid = document.querySelector('.az-dashboard-grid');
+    if (dashGrid) dashGrid.classList.remove('is-viewing-profile');
+    if (profPanel) profPanel.style.display = 'none';
+    if (colDefault) colDefault.style.display = 'flex';
+  }
+
+  function switchOtherProfileSubTab(subTab) {
+    const tabs = ['fotos', 'videos', 'posts', 'sobre'];
+    tabs.forEach(t => {
+      const btn = document.getElementById(`profTabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+      const panel = document.getElementById(`profSubpanel${t.charAt(0).toUpperCase() + t.slice(1)}`);
+      if (btn) {
+        if (t === subTab) btn.classList.add('active');
+        else btn.classList.remove('active');
+      }
+      if (panel) {
+        if (t === subTab) panel.style.display = 'block';
+        else panel.style.display = 'none';
+      }
+    });
+
+    if (subTab === 'sobre') {
+      const aboutBox = document.querySelector('.az-prof-about-box');
+      if (aboutBox) aboutBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function handleBrindarFromProfile() {
+    const user = activeViewedProfile || LARA_PROFILE;
+    laraBrindeState = 'mutuo';
+    updateBrindeProfileUI();
+
+    // Animar o botão de brindar com tilt
+    const btn = document.getElementById('btnBrindarProfile');
+    if (btn) {
+      btn.classList.add('cheers-tilted');
+      setTimeout(() => btn.classList.remove('cheers-tilted'), 800);
+    }
+
+    showToast(`🥂 Brinde Mútuo! Você e ${user.name} estão conectados!`);
+
+    // Abrir modal de brinde mútuo (celebração com duas taças)
+    const celebrationModal = document.getElementById('modalCheersCelebration');
+    if (celebrationModal) {
+      const myAvatar = document.getElementById('cheersMyAvatar');
+      const theirAvatar = document.getElementById('cheersTheirAvatar');
+      const subtitle = document.getElementById('cheersSubtitle');
+
+      if (myAvatar && currentUser) myAvatar.src = currentUser.avatar || '/images/avatars/luisarlindo.jpg';
+      if (theirAvatar) theirAvatar.src = user.avatar || '/images/profiles/lara/lara_hero.jpg';
+      if (subtitle) subtitle.textContent = `Brinde Mútuo! Você e ${user.name} brindaram e estão na mesma vibração!`;
+
+      celebrationModal.classList.add('active');
+      celebrationModal.style.display = 'flex';
+    }
+  }
+
+  function handleDesfazerBrindeFromProfile() {
+    const user = activeViewedProfile || LARA_PROFILE;
+    const btnDesfazer = document.getElementById('btnDesfazerBrindeProfile');
+    if (btnDesfazer) {
+      btnDesfazer.classList.add('active-red');
+      setTimeout(() => btnDesfazer.classList.remove('active-red'), 700);
+    }
+
+    if (laraBrindeState === 'none') {
+      showToast('Nenhum brinde pendente para desfazer.');
+      return;
+    }
+
+    laraBrindeState = 'none';
+    updateBrindeProfileUI();
+    closeCheersModal();
+    showToast(`↩️ Brinde com ${user.name} desfeito.`);
+  }
+
+  function openDirectChatFromProfile() {
+    const user = activeViewedProfile || LARA_PROFILE;
+    openDirectChat(user.id);
+  }
+
+  function openPromptIcebreaker(question, answer) {
+    const user = activeViewedProfile || LARA_PROFILE;
+    openDirectChat(user.id);
+    setTimeout(() => {
+      const input = document.getElementById('txtDirectChatInput');
+      if (input) {
+        input.value = `Vi sua resposta sobre "${question}": "${answer}" 💬 `;
+        input.focus();
+      }
+    }, 150);
+  }
+
+  function openOtherUserOptionsMenu() {
+    const modal = document.getElementById('modalOtherUserOptions');
+    if (modal) {
+      modal.classList.add('active');
+      modal.style.display = 'flex';
+    } else {
+      showToast('⚙️ Opções do Perfil: Compartilhar · Silenciar · Denunciar');
+    }
+  }
+
+  function closeOtherUserOptionsMenu() {
+    const modal = document.getElementById('modalOtherUserOptions');
+    if (modal) {
+      modal.classList.remove('active');
+      modal.style.display = 'none';
+    }
+  }
+
+  function shareOtherUserProfile() {
+    const user = activeViewedProfile || LARA_PROFILE;
+    closeOtherUserOptionsMenu();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.origin + '/perfil/' + (user.username || 'lara.v')).catch(() => {});
+    }
+    showToast(`🔗 Link do perfil de ${user.name} copiado com sucesso!`);
+  }
+
+  function muteOtherUser() {
+    const user = activeViewedProfile || LARA_PROFILE;
+    closeOtherUserOptionsMenu();
+    if (isNumericDbId(user.id)) {
+      fetch('/api/v1/safety/action', {
+        method: 'POST',
+        headers: csrfHeaders(),
+        body: JSON.stringify({ target_user_id: user.id, action_type: 'mute' })
+      }).catch(() => {});
+    }
+    showToast(`🔕 Notificações de ${user.name} silenciadas.`);
+  }
+
+  function blockOtherUser() {
+    const user = activeViewedProfile || LARA_PROFILE;
+    const uid = String(user.id);
+    closeOtherUserOptionsMenu();
+    if (!blockedUserIds.includes(uid)) blockedUserIds.push(uid);
+    receivedBrindesIds = receivedBrindesIds.filter(id => id !== uid);
+    mutualBrindesIds = mutualBrindesIds.filter(id => id !== uid);
+    sentBrindesIds = sentBrindesIds.filter(id => id !== uid);
+    persistBrindesLocalState();
+
+    if (isNumericDbId(uid)) {
+      fetch('/api/v1/safety/action', {
+        method: 'POST',
+        headers: csrfHeaders(),
+        body: JSON.stringify({ target_user_id: uid, action_type: 'block' })
+      }).catch(() => {});
+    }
+
+    renderBrindesColumns();
+    renderDiscoveryProfiles();
+    renderRadarUsers();
+    showToast(`🚫 ${user.name} bloqueado(a) com segurança.`);
+    closeOtherUserProfile();
+  }
+
+  function reportOtherUser() {
+    const user = activeViewedProfile || LARA_PROFILE;
+    closeOtherUserOptionsMenu();
+    if (isNumericDbId(user.id)) {
+      fetch('/api/v1/safety/action', {
+        method: 'POST',
+        headers: csrfHeaders(),
+        body: JSON.stringify({ target_user_id: user.id, action_type: 'report', reason: 'Denúncia via menu do perfil' })
+      }).catch(() => {});
+    }
+    showToast('⚠️ Denúncia enviada para a moderação do Azarar. Obrigado!');
+  }
+
+  // Accessibility: Escape key closes active modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.app-modal.active').forEach((m) => {
+      m.classList.remove('active');
+      if (m.style.display === 'flex') m.style.display = 'none';
+    });
+    toggleSideMenu(false);
+  });
+
+  function openPhotoLightbox(imgSrc, index) {
+    const modal = document.getElementById('modalPhotoLightbox');
+    const img = document.getElementById('lightboxImg');
+    const counter = document.getElementById('lightboxCounter');
+    if (!modal || !img) return;
+    img.src = imgSrc;
+    if (counter) counter.textContent = `${index || 1} / 16`;
+    modal.classList.add('active');
+    modal.style.display = 'flex';
+  }
+
+  function closePhotoLightbox() {
+    const modal = document.getElementById('modalPhotoLightbox');
+    if (modal) {
+      modal.classList.remove('active');
+      modal.style.display = 'none';
+    }
+  }
+
+  // ==========================================================================
+  // BANCO DE PERGUNTAS PROVOCANTES (WIZARD MODAL & MY PROFILE PROMPTS)
+  // ==========================================================================
+  let currentWizardIndex = 0;
+
+  function ensureUserProvocacoes() {
+    if (!currentUser) return [];
+    if (!Array.isArray(currentUser.provocacoes)) {
+      currentUser.provocacoes = (currentUser.preferences && Array.isArray(currentUser.preferences.provocacoes))
+        ? currentUser.preferences.provocacoes
+        : [];
+    }
+    return currentUser.provocacoes;
+  }
+
+  function getAnswerForPrompt(promptId) {
+    const list = ensureUserProvocacoes();
+    const bankItem = OFFICIAL_PROMPTS_BANK.find(b => b.id === promptId);
+    if (!bankItem) return '';
+    const found = list.find(p => p.id === promptId || p.question === bankItem.question);
+    return (found && found.answer) ? found.answer.trim() : '';
+  }
+
+  function savePromptAnswer(promptId, answerText) {
+    if (!currentUser) return;
+    const list = ensureUserProvocacoes();
+    const bankItem = OFFICIAL_PROMPTS_BANK.find(b => b.id === promptId);
+    if (!bankItem) return;
+
+    const text = (answerText || '').trim();
+    const existingIdx = list.findIndex(p => p.id === promptId || p.question === bankItem.question);
+
+    if (text.length > 0) {
+      const itemData = {
+        id: promptId,
+        icon: bankItem.icon,
+        question: bankItem.question,
+        answer: text
+      };
+      if (existingIdx !== -1) {
+        list[existingIdx] = itemData;
+      } else {
+        list.push(itemData);
+      }
+    } else {
+      // Se a resposta estiver vazia, remove da lista para NÃO aparecer no perfil
+      if (existingIdx !== -1) {
+        list.splice(existingIdx, 1);
+      }
+    }
+
+    currentUser.provocacoes = list;
+    if (!currentUser.preferences) currentUser.preferences = {};
+    currentUser.preferences.provocacoes = list;
+
+    // Persistir em LocalStorage
+    Storage.saveCurrentUser(currentUser);
+    const users = Storage.getUsers();
+    const uIdx = users.findIndex(u => u.id === currentUser.id);
+    if (uIdx !== -1) {
+      users[uIdx] = {
+        ...users[uIdx],
+        provocacoes: list,
+        preferences: { ...(users[uIdx].preferences || {}), provocacoes: list }
+      };
+      Storage.saveUsers(users);
+    }
+
+    // Tentar sincronizar em background com o backend Rails caso rota /profile esteja disponível
+    try {
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+      if (csrfToken) {
+        fetch('/profile', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': csrfToken,
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            user: {
+              preferences: currentUser.preferences
+            }
+          })
+        }).catch(() => {});
+      }
+    } catch(e) {}
+  }
+
+  function renderMyProfilePrompts() {
+    const list = ensureUserProvocacoes();
+    const validAnswers = list.filter(p => p.answer && p.answer.trim().length > 0);
+    const total = OFFICIAL_PROMPTS_BANK.length;
+    const answeredCount = validAnswers.length;
+
+    // Atualizar subtítulo no card do perfil
+    const subEl = document.getElementById('myPromptsCountSub');
+    if (subEl) {
+      subEl.textContent = `${answeredCount} de ${total} respondidas • Perguntas que quebram o gelo`;
+    }
+
+    // Atualizar botão de ação no topo do card
+    const btnActionLbl = document.getElementById('lblBtnPromptsAction');
+    if (btnActionLbl) {
+      if (answeredCount === 0) {
+        btnActionLbl.textContent = '🔥 Começar Agora';
+      } else if (answeredCount === total) {
+        btnActionLbl.textContent = '✨ Editar Todas';
+      } else {
+        btnActionLbl.textContent = `🔥 Continuar (${answeredCount}/${total})`;
+      }
+    }
+
+    // Atualizar contador no banner do modal de edição de perfil
+    const editCounterBadge = document.getElementById('editPromptsCounterBadge');
+    if (editCounterBadge) {
+      editCounterBadge.textContent = `${answeredCount} de ${total} respondidas • Toque para responder ou editar`;
+    }
+
+    // Container de exibição no perfil
+    const container = document.getElementById('myPromptsDisplayList');
+    if (!container) return;
+
+    if (answeredCount === 0) {
+      container.innerHTML = `
+        <div class="az-prompts-empty-banner">
+          <div class="az-empty-flame-icon">🔥</div>
+          <div class="az-empty-banner-text">
+            <strong>Dê voz à sua personalidade!</strong>
+            <p>Responda às perguntas provocantes para quebrar o gelo. Perguntas sem resposta não aparecem no seu perfil.</p>
+          </div>
+          <button type="button" class="az-btn-empty-start" onclick="window.azararApp.openPromptsWizardModal(0)">
+            <span>Começar Agora</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      `;
+    } else {
+      // Renderiza grid/lista com as perguntas respondidas
+      container.innerHTML = `
+        <div class="az-prompts-my-grid">
+          ${validAnswers.map(item => {
+            const bankItem = OFFICIAL_PROMPTS_BANK.find(b => b.id === item.id || b.question === item.question);
+            const bankIdx = bankItem ? OFFICIAL_PROMPTS_BANK.indexOf(bankItem) : 0;
+            return `
+              <div class="my-prompt-card" onclick="window.azararApp.openPromptsWizardModal(${bankIdx})">
+                <div class="my-prompt-top">
+                  <div class="my-prompt-header-left">
+                    <span class="my-prompt-ico">${escapeHtml(item.icon || '🔥')}</span>
+                    <span class="my-prompt-question">${escapeHtml(item.question)}</span>
+                  </div>
+                  <div class="my-prompt-actions-inline">
+                    <button type="button" class="my-prompt-btn-edit" onclick="event.stopPropagation(); window.azararApp.openPromptsWizardModal(${bankIdx})" title="Editar resposta">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    </button>
+                    <button type="button" class="my-prompt-btn-del" onclick="event.stopPropagation(); window.azararApp.deleteMyPromptAnswer(${item.id || (bankItem ? bankItem.id : 1)})" title="Excluir resposta">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                  </div>
+                </div>
+                <p class="my-prompt-answer">“${escapeHtml(item.answer)}”</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+  }
+
+  function deleteMyPromptAnswer(promptId) {
+    savePromptAnswer(promptId, '');
+    renderMyProfilePrompts();
+    showToast('Resposta removida do seu perfil.');
+  }
+
+  function openPromptsWizardModal(initialIndex) {
+    if (typeof initialIndex === 'number' && initialIndex >= 0 && initialIndex < OFFICIAL_PROMPTS_BANK.length) {
+      currentWizardIndex = initialIndex;
+    } else {
+      // Procura a primeira pergunta ainda não respondida
+      const firstUnanswered = OFFICIAL_PROMPTS_BANK.findIndex(b => !getAnswerForPrompt(b.id));
+      currentWizardIndex = (firstUnanswered !== -1) ? firstUnanswered : 0;
+    }
+
+    const modal = document.getElementById('modalPromptsWizard');
+    if (modal) {
+      modal.classList.add('active');
+      modal.style.display = 'flex';
+    }
+
+    renderWizardStep();
+  }
+
+  function closePromptsWizardModal() {
+    saveCurrentWizardAnswer(false);
+    const modal = document.getElementById('modalPromptsWizard');
+    if (modal) {
+      modal.classList.remove('active');
+      modal.style.display = 'none';
+    }
+    renderMyProfilePrompts();
+  }
+
+  function updateWizardNextBtnLabel() {
+    const lbl = document.getElementById('lblWizardNextSave');
+    const textarea = document.getElementById('txtWizardAnswerInput');
+    const text = textarea ? textarea.value.trim() : '';
+    const isLast = (currentWizardIndex === OFFICIAL_PROMPTS_BANK.length - 1);
+
+    if (lbl) {
+      if (isLast) {
+        lbl.textContent = text.length > 0 ? 'Salvar & Concluir' : 'Concluir';
+      } else {
+        lbl.textContent = text.length > 0 ? 'Salvar & Próximo' : 'Próximo';
+      }
+    }
+  }
+
+  function renderWizardStep() {
+    const currentPrompt = OFFICIAL_PROMPTS_BANK[currentWizardIndex];
+    if (!currentPrompt) return;
+
+    const total = OFFICIAL_PROMPTS_BANK.length;
+    const stepNumber = currentWizardIndex + 1;
+    const list = ensureUserProvocacoes();
+    const validAnswers = list.filter(p => p.answer && p.answer.trim().length > 0);
+    const answeredCount = validAnswers.length;
+
+    // Labels & Progresso
+    const stepLabel = document.getElementById('wizardStepLabel');
+    if (stepLabel) stepLabel.textContent = `Pergunta ${stepNumber} de ${total}`;
+
+    const answeredBadge = document.getElementById('wizardAnsweredBadge');
+    if (answeredBadge) answeredBadge.textContent = `✨ ${answeredCount} respondida${answeredCount === 1 ? '' : 's'}`;
+
+    const progressFill = document.getElementById('wizardProgressFill');
+    if (progressFill) {
+      const percent = Math.round((stepNumber / total) * 100);
+      progressFill.style.width = `${percent}%`;
+    }
+
+    // Quick-Jump Carousel (1 a 20)
+    const dotsCarousel = document.getElementById('wizardDotsCarousel');
+    if (dotsCarousel) {
+      dotsCarousel.innerHTML = OFFICIAL_PROMPTS_BANK.map((p, idx) => {
+        const isCur = (idx === currentWizardIndex);
+        const ans = getAnswerForPrompt(p.id);
+        const isAns = Boolean(ans && ans.length > 0);
+        let cls = 'az-wizard-dot';
+        if (isCur) cls += ' active';
+        if (isAns) cls += ' answered';
+        return `<button type="button" class="${cls}" onclick="window.azararApp.jumpToWizardQuestion(${idx})" title="Pergunta ${idx + 1}: ${p.question.replace(/"/g, '&quot;')}">${idx + 1}${isAns ? ' ✓' : ''}</button>`;
+      }).join('');
+
+      // Rola o carrossel suavemente para manter o dot ativo visível
+      const activeDot = dotsCarousel.children[currentWizardIndex];
+      if (activeDot) {
+        activeDot.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    // Pergunta e Ícone
+    const cardIcon = document.getElementById('wizardCardIcon');
+    if (cardIcon) cardIcon.textContent = currentPrompt.icon || '🔥';
+
+    const cardQuestion = document.getElementById('wizardCardQuestion');
+    if (cardQuestion) cardQuestion.textContent = currentPrompt.question;
+
+    // Textarea de Resposta
+    const textarea = document.getElementById('txtWizardAnswerInput');
+    if (textarea) {
+      const existingVal = getAnswerForPrompt(currentPrompt.id);
+      textarea.value = existingVal || '';
+      textarea.placeholder = currentPrompt.placeholder || 'Digite sua resposta provocante...';
+      onWizardAnswerInput(textarea);
+    }
+
+    // Botão Anterior
+    const btnPrev = document.getElementById('btnWizardPrev');
+    if (btnPrev) {
+      btnPrev.disabled = (currentWizardIndex === 0);
+      btnPrev.style.opacity = (currentWizardIndex === 0) ? '0.4' : '1';
+      btnPrev.style.pointerEvents = (currentWizardIndex === 0) ? 'none' : 'auto';
+    }
+
+    // Botão Próximo / Salvar
+    updateWizardNextBtnLabel();
+  }
+
+  function onWizardAnswerInput(el) {
+    if (!el) return;
+    const val = el.value || '';
+    const counter = document.getElementById('wizardCharCounter');
+    if (counter) counter.textContent = `${val.length} / 220`;
+
+    const clearBtn = document.getElementById('btnWizardClearAnswer');
+    if (clearBtn) clearBtn.style.display = val.length > 0 ? 'inline-block' : 'none';
+
+    updateWizardNextBtnLabel();
+  }
+
+  function saveCurrentWizardAnswer(showFeedback = false) {
+    const textarea = document.getElementById('txtWizardAnswerInput');
+    if (!textarea) return;
+    const currentPrompt = OFFICIAL_PROMPTS_BANK[currentWizardIndex];
+    if (!currentPrompt) return;
+
+    const val = textarea.value.trim();
+    savePromptAnswer(currentPrompt.id, val);
+
+    if (showFeedback && val.length > 0) {
+      showToast(`Pergunta ${currentWizardIndex + 1} salva! ✨`);
+    }
+  }
+
+  function saveAndNextWizardQuestion() {
+    saveCurrentWizardAnswer(false);
+    if (currentWizardIndex < OFFICIAL_PROMPTS_BANK.length - 1) {
+      currentWizardIndex++;
+      renderWizardStep();
+    } else {
+      closePromptsWizardModal();
+      showToast('🎉 Questionário salvo com sucesso!');
+    }
+  }
+
+  function skipWizardQuestion() {
+    saveCurrentWizardAnswer(false);
+    if (currentWizardIndex < OFFICIAL_PROMPTS_BANK.length - 1) {
+      currentWizardIndex++;
+      renderWizardStep();
+    } else {
+      closePromptsWizardModal();
+    }
+  }
+
+  function prevWizardQuestion() {
+    saveCurrentWizardAnswer(false);
+    if (currentWizardIndex > 0) {
+      currentWizardIndex--;
+      renderWizardStep();
+    }
+  }
+
+  function jumpToWizardQuestion(index) {
+    if (index >= 0 && index < OFFICIAL_PROMPTS_BANK.length) {
+      saveCurrentWizardAnswer(false);
+      currentWizardIndex = index;
+      renderWizardStep();
+    }
+  }
+
+  function clearCurrentWizardAnswer() {
+    const textarea = document.getElementById('txtWizardAnswerInput');
+    if (textarea) {
+      textarea.value = '';
+      onWizardAnswerInput(textarea);
+    }
+    const currentPrompt = OFFICIAL_PROMPTS_BANK[currentWizardIndex];
+    if (currentPrompt) {
+      savePromptAnswer(currentPrompt.id, '');
+    }
+    renderWizardStep();
+    showToast('Resposta limpa.');
+  }
+
+  // ==========================================================================
   // 11. EXPOSE API
   // ==========================================================================
   window.azararApp = {
@@ -5715,6 +7406,7 @@ function handlePixPaymentSuccess(data) {
     closeVipPlansModal,
     selectVipPlan,
     subscribeToPlan,
+    toggleFlashBoostView,
     openFlashBoostModal,
     closeFlashBoostModal,
     selectBoostTier,
@@ -5825,7 +7517,59 @@ simulatePixPayment,
     renderEditMediaSlots,
     swapEditMedia,
     saveVenueMediaChanges,
-    toast: showToast
+    selectPlanRadiusTier,
+    renderPlanRadiusBar,
+    onPlanSliderInput,
+    onPlanSliderChange,
+    sendQuickBrinde,
+    receiveBrindeFromUser,
+    reciprocateBrinde,
+    renderBrindesColumns,
+    simulateNextBrinde,
+    simulateOfferBrindeTest,
+    simulateMutualBrindeTest,
+    resetBrindesTest,
+    renderDiscoveryProfiles,
+    offerBrindeFromDiscovery,
+    dismissDiscoveryProfile,
+    undoLastDismiss,
+    restoreDismissedProfiles,
+    removeReceivedBrinde,
+    removeMutualBrinde,
+    setBrindesTabFilter,
+    toggleBrindesDemoBar,
+    renderProfileCompletionBar,
+    syncBrindesFromServer,
+    toast: showToast,
+    openOtherUserProfile,
+    closeOtherUserProfile,
+    switchOtherProfileSubTab,
+    handleBrindarFromProfile,
+    handleDesfazerBrindeFromProfile,
+    openDirectChatFromProfile,
+    openOtherUserOptionsMenu,
+    closeOtherUserOptionsMenu,
+    shareOtherUserProfile,
+    muteOtherUser,
+    blockOtherUser,
+    reportOtherUser,
+    openPromptIcebreaker,
+    openPhotoLightbox,
+    closePhotoLightbox,
+    openPromptsWizardModal,
+    closePromptsWizardModal,
+    renderWizardStep,
+    onWizardAnswerInput,
+    saveCurrentWizardAnswer,
+    saveAndNextWizardQuestion,
+    skipWizardQuestion,
+    prevWizardQuestion,
+    jumpToWizardQuestion,
+    clearCurrentWizardAnswer,
+    deleteMyPromptAnswer,
+    renderMyProfilePrompts,
+    OFFICIAL_PROMPTS_BANK,
+    OFFICIAL_PROMPTS_QUESTIONS
   };
 
 })();

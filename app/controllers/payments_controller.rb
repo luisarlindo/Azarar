@@ -40,7 +40,7 @@ class PaymentsController < ApplicationController
 
   # GET /api/v1/payments/:id/status
   def status
-    payment = Payment.find_by(id: params[:id])
+    payment = @user.payments.find_by(id: params[:id])
     unless payment
       return render json: { error: 'Pagamento não encontrado' }, status: :not_found
     end
@@ -63,9 +63,13 @@ class PaymentsController < ApplicationController
     }
   end
 
-  # POST /api/v1/payments/:id/simulate_pay (Modo de Testes / Sandbox)
+  # POST /api/v1/payments/:id/simulate_pay (Modo de Testes / Sandbox apenas)
   def simulate_pay
-    payment = Payment.find_by(id: params[:id])
+    if Rails.env.production? && MercadoPagoService.live_mode?
+      return render json: { success: false, error: 'Simulação desabilitada em produção.' }, status: :forbidden
+    end
+
+    payment = @user.payments.find_by(id: params[:id])
     unless payment
       return render json: { error: 'Pagamento não encontrado' }, status: :not_found
     end
@@ -115,21 +119,15 @@ class PaymentsController < ApplicationController
     when 'overboost'
       490 # R$ 4,90
     when 'vip_plan'
-      case tier.to_s.downcase
-      when 'platina'
-        6990 # R$ 69,90
-      when 'ouro'
-        3490 # R$ 34,90
-      else
-        1990
-      end
+      plan_key = tier.to_s.downcase
+      User::PLANS.dig(plan_key, :price_cents) || 1990
     else
       1490
     end
   end
 
   def set_current_user_or_guest
-    @user = current_user || User.first
+    @user = current_user || (Rails.env.production? ? nil : User.first)
     unless @user
       render json: { error: 'Usuário não autenticado' }, status: :unauthorized
     end
