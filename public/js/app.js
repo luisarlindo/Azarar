@@ -3843,6 +3843,7 @@
           && !blockedUserIds.includes(uid)
           && !dismissedProfileIds.includes(uid)
           && !sentBrindesIds.includes(uid)
+          && !receivedBrindesIds.includes(uid)
           && !mutualBrindesIds.includes(uid);
       })
       .sort((a, b) => (a.distance_meters || a.distance || 999999) - (b.distance_meters || b.distance || 999999));
@@ -3868,6 +3869,7 @@
           <button type="button" class="az-split-empty-btn" onclick="window.azararApp.restoreDismissedProfiles()">↺ Restaurar</button>
         </div>
       `;
+      renderHomeReceivedBrindes();
       renderHomeMutualBrindes();
       return;
     }
@@ -3878,37 +3880,77 @@
       const dist = formatMetersCompact(rawMeters);
 
       return `
-        <div class="az-split-profile-card" id="discCard_${u.id}" onclick="window.azararApp.openOtherUserProfile('${u.id}')">
-          <button type="button" class="az-split-dismiss-x" onclick="event.stopPropagation(); window.azararApp.dismissDiscoveryProfile('${u.id}')" title="Dispensar perfil" aria-label="Dispensar">✕</button>
-          <div class="az-split-avatar-box">
+        <div class="az-tri-card is-blue" id="discCard_${u.id}" onclick="window.azararApp.openOtherUserProfile('${u.id}')">
+          <div class="az-tri-photo-wrap">
             <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" loading="lazy" />
-            <span class="az-split-online-dot"></span>
+            <span class="az-tri-online-dot"></span>
+            <button type="button" class="az-tri-dismiss-x" onclick="event.stopPropagation(); window.azararApp.dismissDiscoveryProfile('${u.id}')" title="Dispensar perfil" aria-label="Dispensar">✕</button>
+            <span class="az-tri-dist-badge">${dist}</span>
           </div>
-          <div class="az-split-card-body">
-            <strong class="az-split-name">${firstName}, ${u.age || 24}</strong>
-            <span class="az-split-dist">${dist}</span>
-            <button type="button" class="az-split-btn-blue" onclick="event.stopPropagation(); window.azararApp.offerBrindeFromDiscovery('${u.id}')">
-              BRINDAR
-            </button>
+          <div class="az-tri-info-bar">
+            <strong class="az-tri-name">${firstName}, ${u.age || 24}</strong>
           </div>
+          <button type="button" class="az-tri-action-btn is-blue" onclick="event.stopPropagation(); window.azararApp.offerBrindeFromDiscovery('${u.id}')">
+            BRINDAR
+          </button>
         </div>
       `;
     }).join('');
 
+    renderHomeReceivedBrindes();
     renderHomeMutualBrindes();
+  }
+
+  function renderHomeReceivedBrindes() {
+    const recHomeEl = document.getElementById('homeReceivedBrindesList');
+    if (!recHomeEl) return;
+
+    const receivedOnly = receivedBrindesIds.filter(uid => !mutualBrindesIds.includes(uid));
+    if (receivedOnly.length === 0) {
+      recHomeEl.innerHTML = `
+        <div class="az-split-empty">
+          <div>🍷</div>
+          <span>Sem brindes recebidos</span>
+        </div>
+      `;
+      return;
+    }
+
+    recHomeEl.innerHTML = receivedOnly.map((uid, idx) => {
+      const u = findUserByIdAny(uid);
+      if (!u) return '';
+      const firstName = (u.name || 'Usuário').split(' ')[0];
+      const rawMeters = u.distance_meters || u.distance || (90 * (idx + 1));
+      const dist = formatMetersCompact(rawMeters);
+
+      return `
+        <div class="az-tri-card is-red" onclick="window.azararApp.openOtherUserProfile('${u.id}')">
+          <div class="az-tri-photo-wrap">
+            <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" loading="lazy" />
+            <span class="az-tri-online-dot"></span>
+            <button type="button" class="az-tri-dismiss-x" onclick="event.stopPropagation(); window.azararApp.removeReceivedBrinde('${u.id}')" title="Remover quem brindou" aria-label="Remover">✕</button>
+            <span class="az-tri-dist-badge is-red">${dist}</span>
+          </div>
+          <div class="az-tri-info-bar">
+            <strong class="az-tri-name">${firstName}, ${u.age || 24}</strong>
+          </div>
+          <button type="button" class="az-tri-action-btn is-red" onclick="event.stopPropagation(); window.azararApp.reciprocateBrinde('${u.id}')">
+            BRINDAR
+          </button>
+        </div>
+      `;
+    }).join('');
   }
 
   function renderHomeMutualBrindes() {
     const mutHomeEl = document.getElementById('homeMutualBrindesList');
-    const mutCountHome = document.getElementById('countHomeMutual');
-    if (mutCountHome) mutCountHome.textContent = mutualBrindesIds.length;
     if (!mutHomeEl) return;
 
     if (mutualBrindesIds.length === 0) {
       mutHomeEl.innerHTML = `
         <div class="az-split-empty">
-          <div>💞</div>
-          <span>Nenhum brinde mútuo ainda</span>
+          <div>🥂</div>
+          <span>Sem brindes mútuos</span>
         </div>
       `;
       return;
@@ -3922,18 +3964,21 @@
       const dist = formatMetersCompact(rawMeters);
 
       return `
-        <div class="az-split-profile-card is-mutual" onclick="window.azararApp.openDirectChat('${u.id}')">
-          <div class="az-split-avatar-box">
+        <div class="az-tri-card is-green" onclick="window.azararApp.openDirectChat('${u.id}')">
+          <div class="az-tri-photo-wrap">
             <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" loading="lazy" />
-            <span class="az-split-online-dot"></span>
+            <span class="az-tri-online-dot"></span>
+            <span class="az-tri-dist-badge is-green">${dist}</span>
           </div>
-          <div class="az-split-card-body">
-            <strong class="az-split-name">${firstName}, ${u.age || 24}</strong>
-            <span class="az-split-dist is-green">${dist}</span>
-            <button type="button" class="az-split-btn-green" onclick="event.stopPropagation(); window.azararApp.openDirectChat('${u.id}')">
-              CHAT 💬
-            </button>
+          <div class="az-tri-info-bar">
+            <strong class="az-tri-name">${firstName}, ${u.age || 24}</strong>
           </div>
+          <button type="button" class="az-tri-action-btn is-green" onclick="event.stopPropagation(); window.azararApp.openDirectChat('${u.id}')">
+            <span>CHAT</span>
+            <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </button>
         </div>
       `;
     }).join('');
@@ -4095,6 +4140,7 @@
 
     updateBrindesDockBadge();
     setBrindesTabFilter(activeBrindesFilter);
+    renderHomeReceivedBrindes();
     renderHomeMutualBrindes();
 
     if (recEl) {
@@ -4179,6 +4225,7 @@
     receivedBrindesIds.push(uid);
     persistBrindesLocalState();
     renderBrindesColumns();
+    renderDiscoveryProfiles();
     const u = findUserByIdAny(uid);
     if (u) showToast(`🍷 ${(u.name || 'Alguém').split(' ')[0]} enviou um brinde para você!`);
   }
@@ -7603,6 +7650,7 @@ simulatePixPayment,
     onPlanSliderInput,
     onPlanSliderChange,
     toggleFixRadius,
+    renderHomeReceivedBrindes,
     renderHomeMutualBrindes,
     sendQuickBrinde,
     receiveBrindeFromUser,

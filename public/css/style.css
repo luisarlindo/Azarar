@@ -14393,3 +14393,261 @@ textarea:focus-visible {
   padding: 3px 8px;
   cursor: pointer;
 }
+
+/* ==========================================================================
+   PAINEL 3 COLUNAS (BRINDAR | BRINDADO | BRINDE MÚTUO) + CARDS VERTICAIS GRANDES
+   ========================================================================== */
+.az-tri-board {
+  padding: 7px 5px !important;
+}
+
+.az-tri-brindes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  align-items: stretch;
+}
+
+.az-tri-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 4px;
+}
+
+.az-tri-col-brindar {
+  padding-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.az-tri-col-brindado {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.az-tri-col-mutuo {
+  padding-right: 0;
+}
+
+.az-tri-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 2px 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 24px;
+}
+
+.az-tri-head-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  font-size: 7.2px;
+  font-weight: 900;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.az-tri-col-mutuo .az-tri-head-label {
+  font-size: 6.7px;
+  letter-spacing: 0;
+  gap: 2px;
+}
+
+.az-tri-head-svg {
+  flex-shrink: 0;
+}
+
+.az-tri-head-label.is-blue {
+  color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+}
+
+.az-tri-head-label.is-red {
+  color: #fb7185;
+  text-shadow: 0 0 10px rgba(244, 63, 94, 0.55);
+}
+
+.az-tri-head-label.is-green {
+  color: #22c55e;
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.55);
+}
+
+.az-tri-scroll-list {
+  height: 416px;
+  max-height: 416px;
+  gap: 7px;
+  padding-right: 1px;
+}
+
+/* Card Vertical "Perfil Grande": foto 100% no topo + nome + botão 100% na base */
+.az-tri-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(16, 23, 46, 0.96), rgba(9, 13, 28, 0.98));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, border-color 0.18s ease;
+}
+
+.az-tri-card.is-red {
+  border-color: rgba(244, 63, 94, 0.38);
+}
+
+.az-tri-card.is-green {
+  border-color: rgba(34, 197, 94, 0.38);
+}
+
+.az-tri-card:hover {
+  transform: translateY(-1px);
+}
+
+.az-tri-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  overflow: hidden;
+  background: #0b1022;
+}
+
+.az-tri-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.az-tri-online-dot {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 1.5px solid #070b18;
+  box-shadow: 0 0 7px #22c55e;
+}
+
+.az-tri-dismiss-x {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(7, 10, 22, 0.78);
+  color: #e2e8f0;
+  font-size: 8.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.az-tri-dismiss-x:hover {
+  background: rgba(244, 63, 94, 0.85);
+  border-color: #fda4af;
+  color: #fff;
+}
+
+.az-tri-dist-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(7, 10, 22, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+  font-size: 7.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.az-tri-dist-badge.is-red {
+  border-color: rgba(244, 63, 94, 0.5);
+  color: #fda4af;
+}
+
+.az-tri-dist-badge.is-green {
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #86efac;
+}
+
+.az-tri-info-bar {
+  padding: 4px 4px 3px;
+  text-align: center;
+}
+
+.az-tri-name {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.az-tri-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 2px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.az-tri-action-btn:hover {
+  filter: brightness(1.18);
+}
+
+.az-tri-action-btn.is-blue {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.36), rgba(37, 99, 235, 0.45));
+  border-top-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.az-tri-action-btn.is-red {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.38), rgba(225, 29, 72, 0.48));
+  border-top-color: #fb7185;
+  color: #ffe4e6;
+}
+
+.az-tri-action-btn.is-green {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.36), rgba(16, 185, 129, 0.48));
+  border-top-color: #22c55e;
+  color: #dcfce7;
+}
+
+@media (min-width: 520px) {
+  .az-tri-head-label,
+  .az-tri-col-mutuo .az-tri-head-label {
+    font-size: 8.2px;
+    gap: 3.5px;
+    letter-spacing: 0.15px;
+  }
+
+  .az-tri-scroll-list {
+    height: 398px;
+    max-height: 398px;
+  }
+}
