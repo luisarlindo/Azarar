@@ -1491,6 +1491,40 @@
     return 800 + ((m - 100000) / 900000) * 200;
   }
 
+  let isRadiusFixed = false;
+  try {
+    isRadiusFixed = localStorage.getItem('azarar_radius_fixed') === 'true';
+  } catch (e) {}
+
+  function updateFixRadiusUI() {
+    const btn = document.getElementById('btnFixRadius');
+    const sq = document.getElementById('fixRadiusSquare');
+    const slider = document.getElementById('planRadiusRange');
+    if (btn) {
+      btn.classList.toggle('is-fixed', isRadiusFixed);
+      btn.setAttribute('aria-pressed', isRadiusFixed ? 'true' : 'false');
+    }
+    if (sq) {
+      sq.textContent = isRadiusFixed ? '✓' : '';
+    }
+    if (slider) {
+      slider.classList.toggle('is-manual-fixed', isRadiusFixed);
+    }
+  }
+
+  function toggleFixRadius() {
+    isRadiusFixed = !isRadiusFixed;
+    try {
+      localStorage.setItem('azarar_radius_fixed', isRadiusFixed ? 'true' : 'false');
+    } catch (e) {}
+    updateFixRadiusUI();
+    if (navigator.vibrate) navigator.vibrate(15);
+    showToast(isRadiusFixed
+      ? `📌 Raio fixado manualmente em ${formatRadiusLabel(currentRadius)}`
+      : '🔓 Raio destravado para ajuste livre'
+    );
+  }
+
   function updatePlanSliderVisual(meters, isBlockedAttempt = false) {
     const slider = document.getElementById('planRadiusRange');
     const liveBadge = document.getElementById('lblPlanLiveDistance');
@@ -1514,11 +1548,22 @@
       tooltip.style.left = `${pct.toFixed(1)}%`;
       tooltip.classList.toggle('is-locked', isBlockedAttempt);
     }
+    updateFixRadiusUI();
   }
 
   let planLockToastCooldown = 0;
 
   function onPlanSliderInput(val) {
+    if (isRadiusFixed) {
+      updatePlanSliderVisual(currentRadius, false);
+      const now = Date.now();
+      if (now - planLockToastCooldown > 1600) {
+        planLockToastCooldown = now;
+        showToast('📌 Raio fixado manualmente. Desmarque "Fixar raio de alcance" para alterar.');
+      }
+      return;
+    }
+
     const requestedMeters = planSliderValToMeters(val);
     const maxAllowed = PLAN_LIMITS[currentVipPlan] || 5000;
 
@@ -1547,6 +1592,10 @@
   }
 
   function onPlanSliderChange(val) {
+    if (isRadiusFixed) {
+      updatePlanSliderVisual(currentRadius, false);
+      return;
+    }
     const requestedMeters = planSliderValToMeters(val);
     const maxAllowed = PLAN_LIMITS[currentVipPlan] || 5000;
     if (requestedMeters > maxAllowed) {
@@ -3813,47 +3862,78 @@
 
     if (available.length === 0) {
       grid.innerHTML = `
-        <div class="az-discovery-empty">
-          <div style="font-size: 20px; margin-bottom: 4px;">🥂</div>
-          <strong>Você já viu todos os perfis neste raio</strong>
-          <p>Aumente o Raio de Alcance acima ou restaure os perfis para rever.</p>
-          <div class="az-discovery-empty-actions">
-            <button type="button" class="az-btn-test-flow is-blue" onclick="window.azararApp.restoreDismissedProfiles()">↺ Restaurar Perfis</button>
-            <button type="button" class="az-btn-test-flow is-mutual" onclick="window.azararApp.switchTab('likes')">Ver aba Brindes 🥂</button>
+        <div class="az-split-empty">
+          <div>🥂</div>
+          <span>Todos vistos</span>
+          <button type="button" class="az-split-empty-btn" onclick="window.azararApp.restoreDismissedProfiles()">↺ Restaurar</button>
+        </div>
+      `;
+      renderHomeMutualBrindes();
+      return;
+    }
+
+    grid.innerHTML = available.map((u, idx) => {
+      const firstName = (u.name || 'Usuário').split(' ')[0];
+      const rawMeters = u.distance_meters || u.distance || (idx === 0 ? 53 : 110 * (idx + 1));
+      const dist = formatMetersCompact(rawMeters);
+
+      return `
+        <div class="az-split-profile-card" id="discCard_${u.id}" onclick="window.azararApp.openOtherUserProfile('${u.id}')">
+          <button type="button" class="az-split-dismiss-x" onclick="event.stopPropagation(); window.azararApp.dismissDiscoveryProfile('${u.id}')" title="Dispensar perfil" aria-label="Dispensar">✕</button>
+          <div class="az-split-avatar-box">
+            <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" loading="lazy" />
+            <span class="az-split-online-dot"></span>
           </div>
+          <div class="az-split-card-body">
+            <strong class="az-split-name">${firstName}, ${u.age || 24}</strong>
+            <span class="az-split-dist">${dist}</span>
+            <button type="button" class="az-split-btn-blue" onclick="event.stopPropagation(); window.azararApp.offerBrindeFromDiscovery('${u.id}')">
+              BRINDAR
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    renderHomeMutualBrindes();
+  }
+
+  function renderHomeMutualBrindes() {
+    const mutHomeEl = document.getElementById('homeMutualBrindesList');
+    const mutCountHome = document.getElementById('countHomeMutual');
+    if (mutCountHome) mutCountHome.textContent = mutualBrindesIds.length;
+    if (!mutHomeEl) return;
+
+    if (mutualBrindesIds.length === 0) {
+      mutHomeEl.innerHTML = `
+        <div class="az-split-empty">
+          <div>💞</div>
+          <span>Nenhum brinde mútuo ainda</span>
         </div>
       `;
       return;
     }
 
-    grid.innerHTML = available.slice(0, 6).map((u, idx) => {
+    mutHomeEl.innerHTML = mutualBrindesIds.map((uid, idx) => {
+      const u = findUserByIdAny(uid);
+      if (!u) return '';
       const firstName = (u.name || 'Usuário').split(' ')[0];
-      const rawMeters = u.distance_meters || u.distance || (idx === 0 ? 25 : 80 * (idx + 1));
+      const rawMeters = u.distance_meters || u.distance || (120 * (idx + 1));
       const dist = formatMetersCompact(rawMeters);
-      const vibeLabel = (u.intent || u.vibe || 'Conexões reais').replace(/^[^\wÀ-ÿ]+\s*/, '');
-      const verifiedSvg = u.verified
-        ? '<svg class="az-mini-verified" viewBox="0 0 24 24" width="11" height="11" fill="#38bdf8" aria-label="Verificado"><circle cx="12" cy="12" r="10" fill="#38bdf8"/><path d="M8.5 12l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
-        : '';
 
       return `
-        <div class="az-brinde-neon-card az-discovery-card" id="discCard_${u.id}" onclick="window.azararApp.openOtherUserProfile('${u.id}')">
-          <button type="button" class="az-btn-dismiss-profile" onclick="event.stopPropagation(); window.azararApp.dismissDiscoveryProfile('${u.id}')" title="Não tenho interesse (apagar perfil)" aria-label="Apagar perfil">✕</button>
-          <div class="az-brinde-photo-box">
+        <div class="az-split-profile-card is-mutual" onclick="window.azararApp.openDirectChat('${u.id}')">
+          <div class="az-split-avatar-box">
             <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" loading="lazy" />
-            <span class="az-brinde-online-dot"></span>
+            <span class="az-split-online-dot"></span>
           </div>
-          <div class="az-brinde-card-mid">
-            <div class="az-discovery-name-line">
-              <strong class="az-brinde-card-name">${firstName}, ${u.age || 24} ${verifiedSvg}</strong>
-              <span class="az-discovery-meta-row"><span class="az-discovery-dist">${dist}</span><span class="az-discovery-vibe-pill">${vibeLabel}</span></span>
-            </div>
-            <button type="button" class="az-brinde-neon-pill az-brinde-pill-blue" onclick="event.stopPropagation(); window.azararApp.offerBrindeFromDiscovery('${u.id}')">
-              OFERECER UM BRINDE
+          <div class="az-split-card-body">
+            <strong class="az-split-name">${firstName}, ${u.age || 24}</strong>
+            <span class="az-split-dist is-green">${dist}</span>
+            <button type="button" class="az-split-btn-green" onclick="event.stopPropagation(); window.azararApp.openDirectChat('${u.id}')">
+              CHAT 💬
             </button>
           </div>
-          <button type="button" class="az-brinde-glass-btn" onclick="event.stopPropagation(); window.azararApp.offerBrindeFromDiscovery('${u.id}')" title="Oferecer um brinde">
-            ${renderNeonWineGlassSvg('is-blue')}
-          </button>
         </div>
       `;
     }).join('');
@@ -4015,6 +4095,7 @@
 
     updateBrindesDockBadge();
     setBrindesTabFilter(activeBrindesFilter);
+    renderHomeMutualBrindes();
 
     if (recEl) {
       if (receivedOnly.length === 0) {
@@ -7521,6 +7602,8 @@ simulatePixPayment,
     renderPlanRadiusBar,
     onPlanSliderInput,
     onPlanSliderChange,
+    toggleFixRadius,
+    renderHomeMutualBrindes,
     sendQuickBrinde,
     receiveBrindeFromUser,
     reciprocateBrinde,
