@@ -3721,6 +3721,8 @@
     return /^\d+$/.test(String(uid));
   }
 
+  let brindesUsersById = {};
+
   async function syncBrindesFromServer() {
     try {
       const res = await fetch('/api/v1/brindes', { headers: { 'Accept': 'application/json' } });
@@ -3728,12 +3730,18 @@
       const data = await res.json();
       if (!data || !data.success) return;
 
-      const mergeUnique = (a, b) => Array.from(new Set([...(a || []).map(String), ...(b || []).map(String)]));
-      sentBrindesIds = mergeUnique(sentBrindesIds, data.sent_ids);
-      receivedBrindesIds = mergeUnique(receivedBrindesIds, data.received_ids).filter(id => !(data.mutual_ids || []).includes(id));
-      mutualBrindesIds = mergeUnique(mutualBrindesIds, data.mutual_ids);
-      dismissedProfileIds = mergeUnique(dismissedProfileIds, data.dismissed_ids);
-      blockedUserIds = mergeUnique(blockedUserIds, data.blocked_ids);
+      [...(data.received || []), ...(data.mutual || [])].forEach((u) => {
+        if (u && u.id) brindesUsersById[String(u.id)] = u;
+      });
+
+      const keepNonNumeric = (arr) => (arr || []).map(String).filter(id => !isNumericDbId(id));
+      const mergeServer = (localArr, serverArr) => Array.from(new Set([...(serverArr || []).map(String), ...keepNonNumeric(localArr)]));
+
+      mutualBrindesIds = mergeServer(mutualBrindesIds, data.mutual_ids);
+      receivedBrindesIds = mergeServer(receivedBrindesIds, data.received_ids).filter(id => !mutualBrindesIds.includes(id));
+      sentBrindesIds = mergeServer(sentBrindesIds, data.sent_ids).filter(id => !mutualBrindesIds.includes(id));
+      dismissedProfileIds = mergeServer(dismissedProfileIds, data.dismissed_ids);
+      blockedUserIds = mergeServer(blockedUserIds, data.blocked_ids);
       persistBrindesLocalState();
       renderBrindesColumns();
       renderDiscoveryProfiles();
@@ -3777,9 +3785,11 @@
   }
 
   function findUserByIdAny(userId) {
-    if (userId === 'usr_lara' || userId === 'lara') return LARA_PROFILE;
+    const key = String(userId);
+    if (key === 'usr_lara' || key === 'lara') return LARA_PROFILE;
+    if (brindesUsersById[key]) return brindesUsersById[key];
     const all = [...(cachedNearbyUsers || []), ...(Storage.getUsers() || [])];
-    return all.find(u => String(u.id) === String(userId)) || null;
+    return all.find(u => String(u.id) === key) || null;
   }
 
   function formatMetersCompact(meters) {
@@ -3832,7 +3842,8 @@
       ? cachedNearbyUsers
       : Storage.getUsers().filter(u => !currentUser || u.id !== currentUser.id);
 
-    const hasLara = rawList.some(u => String(u.id) === 'usr_lara');
+    const hasLara = rawList.some(u => String(u.id) === 'usr_lara' || String(u.username || '').includes('lara'))
+      || Object.values(brindesUsersById).some(u => String(u.username || '').includes('lara'));
     const basePool = hasLara ? rawList : [...rawList, LARA_PROFILE];
 
     const available = basePool
