@@ -3942,154 +3942,258 @@
     return buffer;
   }
 
-  // Som: Sugado ("uuuuh") -> Estouro suave + fumaça vermelha ("tshhhh!")
+  function createMasterBus(ctx, gainValue = 0.92) {
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.setValueAtTime(-14, ctx.currentTime);
+    comp.knee.setValueAtTime(18, ctx.currentTime);
+    comp.ratio.setValueAtTime(4, ctx.currentTime);
+    comp.attack.setValueAtTime(0.004, ctx.currentTime);
+    comp.release.setValueAtTime(0.14, ctx.currentTime);
+
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(gainValue, ctx.currentTime);
+    master.connect(comp);
+    comp.connect(ctx.destination);
+    return master;
+  }
+
+  function triggerColumnKick(cardEl) {
+    const col = cardEl?.closest('.az-tri-col');
+    if (!col) return;
+    col.classList.remove('is-vfx-kick');
+    void col.offsetWidth;
+    col.classList.add('is-vfx-kick');
+    setTimeout(() => col.classList.remove('is-vfx-kick'), 220);
+  }
+
+  // Som Dopaminérgico 1: Vácuo Turbo + Sub-Bass Punch + Estalo "POP-TSHHH!" + Fagulhas de Fumaça
   function playSuckAndRedSmokeSound() {
     const ctx = getAzararAudioCtx();
     if (!ctx) return;
     try {
       const now = ctx.currentTime;
-      const master = ctx.createGain();
-      master.gain.setValueAtTime(0.85, now);
-      master.connect(ctx.destination);
+      const master = createMasterBus(ctx, 0.95);
 
-      // 1) Sweep de sucção ("uuuuh" puxando para o centro)
-      const osc1 = ctx.createOscillator();
-      const gain1 = ctx.createGain();
-      osc1.type = 'sine';
-      osc1.frequency.setValueAtTime(460, now);
-      osc1.frequency.exponentialRampToValueAtTime(145, now + 0.14);
-      osc1.frequency.exponentialRampToValueAtTime(1180, now + 0.30);
-      gain1.gain.setValueAtTime(0.001, now);
-      gain1.gain.linearRampToValueAtTime(0.24, now + 0.06);
-      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.31);
-      osc1.connect(gain1);
-      gain1.connect(master);
-      osc1.start(now);
-      osc1.stop(now + 0.32);
+      // 1) Vórtex de sucção turbo ("fwoooOOMP!") com 2 osciladores desafinados
+      [1.0, 1.012].forEach((detuneMult, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = idx === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(540 * detuneMult, now);
+        osc.frequency.exponentialRampToValueAtTime(125 * detuneMult, now + 0.13);
+        osc.frequency.exponentialRampToValueAtTime(1680 * detuneMult, now + 0.28);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(idx === 0 ? 0.28 : 0.14, now + 0.05);
+        g.gain.linearRampToValueAtTime(idx === 0 ? 0.34 : 0.16, now + 0.24);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now);
+        osc.stop(now + 0.31);
+      });
 
-      const osc2 = ctx.createOscillator();
-      const gain2 = ctx.createGain();
-      osc2.type = 'triangle';
-      osc2.frequency.setValueAtTime(220, now);
-      osc2.frequency.exponentialRampToValueAtTime(80, now + 0.15);
-      osc2.frequency.exponentialRampToValueAtTime(520, now + 0.29);
-      gain2.gain.setValueAtTime(0.001, now);
-      gain2.gain.linearRampToValueAtTime(0.11, now + 0.05);
-      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
-      osc2.connect(gain2);
-      gain2.connect(master);
-      osc2.start(now);
-      osc2.stop(now + 0.31);
-
-      // Ruído de ar sendo sugado
+      // Ar sendo puxado com ressonância alta
       const suckNoise = ctx.createBufferSource();
       suckNoise.buffer = createNoiseBuffer(ctx, 0.32);
       const suckFilter = ctx.createBiquadFilter();
       suckFilter.type = 'bandpass';
-      suckFilter.Q.setValueAtTime(3.0, now);
-      suckFilter.frequency.setValueAtTime(480, now);
-      suckFilter.frequency.exponentialRampToValueAtTime(2600, now + 0.28);
+      suckFilter.Q.setValueAtTime(5.2, now);
+      suckFilter.frequency.setValueAtTime(420, now);
+      suckFilter.frequency.exponentialRampToValueAtTime(3600, now + 0.27);
       const suckGain = ctx.createGain();
       suckGain.gain.setValueAtTime(0.001, now);
-      suckGain.gain.linearRampToValueAtTime(0.20, now + 0.18);
-      suckGain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+      suckGain.gain.linearRampToValueAtTime(0.28, now + 0.20);
+      suckGain.gain.exponentialRampToValueAtTime(0.001, now + 0.29);
       suckNoise.connect(suckFilter);
       suckFilter.connect(suckGain);
       suckGain.connect(master);
       suckNoise.start(now);
-      suckNoise.stop(now + 0.31);
+      suckNoise.stop(now + 0.30);
 
-      // 2) "Tshhhh!" — Pop abafado + jato de fumaça vermelha subindo
-      const smokeStart = now + 0.26;
-      const popOsc = ctx.createOscillator();
-      const popGain = ctx.createGain();
-      popOsc.type = 'sine';
-      popOsc.frequency.setValueAtTime(195, smokeStart);
-      popOsc.frequency.exponentialRampToValueAtTime(46, smokeStart + 0.08);
-      popGain.gain.setValueAtTime(0.26, smokeStart);
-      popGain.gain.exponentialRampToValueAtTime(0.001, smokeStart + 0.09);
-      popOsc.connect(popGain);
-      popGain.connect(master);
-      popOsc.start(smokeStart);
-      popOsc.stop(smokeStart + 0.10);
+      // 2) Impacto Tátil Sub-Bass + Estalo de Vácuo ("POP!") aos 265ms
+      const popAt = now + 0.265;
+      const subOsc = ctx.createOscillator();
+      const subGain = ctx.createGain();
+      subOsc.type = 'sine';
+      subOsc.frequency.setValueAtTime(175, popAt);
+      subOsc.frequency.exponentialRampToValueAtTime(38, popAt + 0.14);
+      subGain.gain.setValueAtTime(0.48, popAt);
+      subGain.gain.exponentialRampToValueAtTime(0.001, popAt + 0.17);
+      subOsc.connect(subGain);
+      subGain.connect(master);
+      subOsc.start(popAt);
+      subOsc.stop(popAt + 0.18);
 
+      const snapOsc = ctx.createOscillator();
+      const snapGain = ctx.createGain();
+      snapOsc.type = 'triangle';
+      snapOsc.frequency.setValueAtTime(2200, popAt);
+      snapOsc.frequency.exponentialRampToValueAtTime(360, popAt + 0.032);
+      snapGain.gain.setValueAtTime(0.26, popAt);
+      snapGain.gain.exponentialRampToValueAtTime(0.001, popAt + 0.038);
+      snapOsc.connect(snapGain);
+      snapGain.connect(master);
+      snapOsc.start(popAt);
+      snapOsc.stop(popAt + 0.042);
+
+      // 3) "TSHHHHH!" — Jato cinematográfico de fumaça vermelha + micro estalos de brasas
       const smokeNoise = ctx.createBufferSource();
-      smokeNoise.buffer = createNoiseBuffer(ctx, 0.65);
+      smokeNoise.buffer = createNoiseBuffer(ctx, 0.78);
       const smokeFilter = ctx.createBiquadFilter();
       smokeFilter.type = 'bandpass';
-      smokeFilter.Q.setValueAtTime(1.1, smokeStart);
-      smokeFilter.frequency.setValueAtTime(3500, smokeStart);
-      smokeFilter.frequency.exponentialRampToValueAtTime(720, smokeStart + 0.56);
+      smokeFilter.Q.setValueAtTime(0.95, popAt);
+      smokeFilter.frequency.setValueAtTime(5200, popAt);
+      smokeFilter.frequency.exponentialRampToValueAtTime(620, popAt + 0.68);
       const smokeGain = ctx.createGain();
-      smokeGain.gain.setValueAtTime(0.001, smokeStart);
-      smokeGain.gain.linearRampToValueAtTime(0.32, smokeStart + 0.025);
-      smokeGain.gain.exponentialRampToValueAtTime(0.001, smokeStart + 0.60);
+      smokeGain.gain.setValueAtTime(0.001, popAt);
+      smokeGain.gain.linearRampToValueAtTime(0.42, popAt + 0.02);
+      smokeGain.gain.exponentialRampToValueAtTime(0.001, popAt + 0.74);
       smokeNoise.connect(smokeFilter);
       smokeFilter.connect(smokeGain);
       smokeGain.connect(master);
-      smokeNoise.start(smokeStart);
-      smokeNoise.stop(smokeStart + 0.62);
+      smokeNoise.start(popAt);
+      smokeNoise.stop(popAt + 0.76);
+
+      // Fagulhas crepitando enquanto a fumaça sobe
+      [0.06, 0.14, 0.23, 0.34, 0.45].forEach((offset, i) => {
+        const t = popAt + offset;
+        const cOsc = ctx.createOscillator();
+        const cGain = ctx.createGain();
+        cOsc.type = 'sine';
+        cOsc.frequency.setValueAtTime(2900 + i * 520, t);
+        cOsc.frequency.exponentialRampToValueAtTime(1400, t + 0.024);
+        cGain.gain.setValueAtTime(0.07, t);
+        cGain.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+        cOsc.connect(cGain);
+        cGain.connect(master);
+        cOsc.start(t);
+        cOsc.stop(t + 0.03);
+      });
     } catch (e) {}
   }
 
-  // Som: Redemoinho verde girando ("shhhh...") -> Abertura luminosa do perfil
-  function playGreenVortexAppearSound() {
+  // Som Dopaminérgico 2: Redemoinho Acelerando ("SHHHH...") -> Bloom Sub-Bass + Arpejo Cristalino Jackpot
+  function playGreenVortexAppearSound(isJackpotMatch = false) {
     const ctx = getAzararAudioCtx();
     if (!ctx) return;
     try {
       const now = ctx.currentTime;
-      const master = ctx.createGain();
-      master.gain.setValueAtTime(0.85, now);
-      master.connect(ctx.destination);
+      const master = createMasterBus(ctx, 0.95);
 
-      // 1) "Shhhh..." giratório com modulação LFO simulando redemoinho
+      // 1) Redemoinho "SHHHHH..." acelerando a rotação (LFO sobe de 12 Hz -> 28 Hz!)
       const swirlNoise = ctx.createBufferSource();
-      swirlNoise.buffer = createNoiseBuffer(ctx, 0.52);
+      swirlNoise.buffer = createNoiseBuffer(ctx, 0.56);
       const swirlFilter = ctx.createBiquadFilter();
       swirlFilter.type = 'bandpass';
-      swirlFilter.Q.setValueAtTime(4.2, now);
-      swirlFilter.frequency.setValueAtTime(420, now);
-      swirlFilter.frequency.exponentialRampToValueAtTime(3200, now + 0.36);
-      swirlFilter.frequency.exponentialRampToValueAtTime(1400, now + 0.48);
+      swirlFilter.Q.setValueAtTime(5.0, now);
+      swirlFilter.frequency.setValueAtTime(340, now);
+      swirlFilter.frequency.exponentialRampToValueAtTime(4600, now + 0.34);
+      swirlFilter.frequency.exponentialRampToValueAtTime(1600, now + 0.50);
 
       const lfo = ctx.createOscillator();
       const lfoGain = ctx.createGain();
       lfo.type = 'sine';
-      lfo.frequency.setValueAtTime(16, now);
-      lfoGain.gain.setValueAtTime(320, now);
+      lfo.frequency.setValueAtTime(12, now);
+      lfo.frequency.exponentialRampToValueAtTime(28, now + 0.34);
+      lfoGain.gain.setValueAtTime(420, now);
       lfo.connect(lfoGain);
       lfoGain.connect(swirlFilter.frequency);
       lfo.start(now);
-      lfo.stop(now + 0.50);
+      lfo.stop(now + 0.52);
 
       const swirlGain = ctx.createGain();
       swirlGain.gain.setValueAtTime(0.001, now);
-      swirlGain.gain.linearRampToValueAtTime(0.28, now + 0.14);
-      swirlGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+      swirlGain.gain.linearRampToValueAtTime(0.36, now + 0.22);
+      swirlGain.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
 
       swirlNoise.connect(swirlFilter);
       swirlFilter.connect(swirlGain);
       swirlGain.connect(master);
       swirlNoise.start(now);
-      swirlNoise.stop(now + 0.50);
+      swirlNoise.stop(now + 0.54);
 
-      // 2) Brilho harmônico ascendente no instante em que o card abre
-      const openAt = now + 0.25;
-      [587.33, 880.0, 1174.66].forEach((freq, i) => {
-        const t = openAt + i * 0.028;
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = i === 0 ? 'triangle' : 'sine';
-        osc.frequency.setValueAtTime(freq * 0.88, t);
-        osc.frequency.exponentialRampToValueAtTime(freq, t + 0.08);
-        g.gain.setValueAtTime(0.001, t);
-        g.gain.linearRampToValueAtTime(i === 2 ? 0.10 : 0.13, t + 0.025);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
-        osc.connect(g);
-        g.connect(master);
-        osc.start(t);
-        osc.stop(t + 0.38);
+      // Charge-up ascendente que cria expectativa no cérebro antes da abertura
+      const riser = ctx.createOscillator();
+      const riserGain = ctx.createGain();
+      riser.type = 'sine';
+      riser.frequency.setValueAtTime(240, now);
+      riser.frequency.exponentialRampToValueAtTime(740, now + 0.25);
+      riserGain.gain.setValueAtTime(0.001, now);
+      riserGain.gain.linearRampToValueAtTime(0.14, now + 0.20);
+      riserGain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+      riser.connect(riserGain);
+      riserGain.connect(master);
+      riser.start(now);
+      riser.stop(now + 0.28);
+
+      // 2) No instante da abertura (245ms): Sub-kick macio + Arpejo Cristalino Dopaminérgico!
+      const openAt = now + 0.245;
+      const bloomSub = ctx.createOscillator();
+      const bloomSubG = ctx.createGain();
+      bloomSub.type = 'sine';
+      bloomSub.frequency.setValueAtTime(140, openAt);
+      bloomSub.frequency.exponentialRampToValueAtTime(56, openAt + 0.14);
+      bloomSubG.gain.setValueAtTime(0.36, openAt);
+      bloomSubG.gain.exponentialRampToValueAtTime(0.001, openAt + 0.18);
+      bloomSub.connect(bloomSubG);
+      bloomSubG.connect(master);
+      bloomSub.start(openAt);
+      bloomSub.stop(openAt + 0.19);
+
+      // Escala cristalina brilhante (Dó Maior 9 / Jackpot com eco suave!)
+      const notes = isJackpotMatch
+        ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98] // C5 E5 G5 C6 E6 G6 (Brinde Mútuo Jackpot!)
+        : [523.25, 659.25, 783.99, 1046.5, 1318.5];         // C5 E5 G5 C6 E6 (Materialização dopaminérgica!)
+
+      notes.forEach((freq, i) => {
+        const t = openAt + i * 0.032;
+        [0, 0.095].forEach((echoOffset, echoIdx) => {
+          const et = t + echoOffset;
+          const osc = ctx.createOscillator();
+          const over = ctx.createOscillator();
+          const g = ctx.createGain();
+          const amp = (echoIdx === 0 ? 0.16 : 0.055) * (i === notes.length - 1 ? 1.15 : 1);
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, et);
+          over.type = 'triangle';
+          over.frequency.setValueAtTime(freq * 2, et);
+
+          const overG = ctx.createGain();
+          overG.gain.setValueAtTime(0.28, et);
+          over.connect(overG);
+          overG.connect(g);
+
+          g.gain.setValueAtTime(0.001, et);
+          g.gain.linearRampToValueAtTime(amp, et + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.001, et + (i === notes.length - 1 ? 0.56 : 0.36));
+
+          osc.connect(g);
+          g.connect(master);
+          osc.start(et);
+          over.start(et);
+          osc.stop(et + 0.58);
+          over.stop(et + 0.58);
+        });
       });
+
+      // Brinde de taças cristalinas (CLINK!) extra quando entra em BRINDE MÚTUO
+      if (isJackpotMatch) {
+        const clinkAt = openAt + 0.04;
+        [2637, 3322, 4435].forEach((f, idx) => {
+          const c = ctx.createOscillator();
+          const cg = ctx.createGain();
+          c.type = 'sine';
+          c.frequency.setValueAtTime(f, clinkAt);
+          cg.gain.setValueAtTime(0.001, clinkAt);
+          cg.gain.linearRampToValueAtTime(idx === 0 ? 0.11 : 0.07, clinkAt + 0.006);
+          cg.gain.exponentialRampToValueAtTime(0.001, clinkAt + 0.42);
+          c.connect(cg);
+          cg.connect(master);
+          c.start(clinkAt);
+          c.stop(clinkAt + 0.44);
+        });
+      }
     } catch (e) {}
   }
 
@@ -4107,26 +4211,38 @@
   function spawnRedSmokeBurst(cx, cy) {
     const stage = getVfxStage();
 
+    // Onda de choque rubra expandindo rápido
+    const wave = document.createElement('div');
+    wave.className = 'az-vfx-shockwave';
+    wave.style.left = `${cx}px`;
+    wave.style.top = `${cy}px`;
+    stage.appendChild(wave);
+    setTimeout(() => wave.remove(), 500);
+
     // Flash central rubro
     const pop = document.createElement('div');
     pop.className = 'az-vfx-suck-pop';
     pop.style.left = `${cx}px`;
     pop.style.top = `${cy}px`;
     stage.appendChild(pop);
-    setTimeout(() => pop.remove(), 420);
+    setTimeout(() => pop.remove(), 460);
 
-    // 10 nuvens de fumaça vermelha do Azarar subindo
+    // 14 nuvens densas de fumaça vermelha do Azarar subindo em pluma
     const puffConfigs = [
-      { size: 46, dx: -16, dy: -88, delay: 0,   dur: 860, blur: 9 },
-      { size: 58, dx: 14,  dy: -108, delay: 25, dur: 980, blur: 11 },
-      { size: 42, dx: -28, dy: -74, delay: 45,  dur: 820, blur: 8 },
-      { size: 52, dx: 26,  dy: -94, delay: 60,  dur: 920, blur: 10 },
-      { size: 64, dx: 2,   dy: -126, delay: 80, dur: 1060, blur: 13 },
-      { size: 38, dx: -10, dy: -66, delay: 95,  dur: 780, blur: 7 },
-      { size: 48, dx: 18,  dy: -115, delay: 110, dur: 980, blur: 10 },
-      { size: 40, dx: -22, dy: -98, delay: 125, dur: 900, blur: 9 },
-      { size: 54, dx: 6,   dy: -82, delay: 30,  dur: 880, blur: 10 },
-      { size: 34, dx: -4,  dy: -54, delay: 15,  dur: 720, blur: 7 }
+      { size: 50, dx: -18, dy: -98,  delay: 0,   dur: 920,  blur: 9 },
+      { size: 64, dx: 16,  dy: -124, delay: 20,  dur: 1080, blur: 12 },
+      { size: 46, dx: -32, dy: -82,  delay: 35,  dur: 880,  blur: 8 },
+      { size: 58, dx: 30,  dy: -108, delay: 50,  dur: 980,  blur: 10 },
+      { size: 70, dx: 2,   dy: -146, delay: 75,  dur: 1160, blur: 14 },
+      { size: 42, dx: -12, dy: -74,  delay: 90,  dur: 840,  blur: 7 },
+      { size: 54, dx: 22,  dy: -132, delay: 110, dur: 1060, blur: 11 },
+      { size: 46, dx: -26, dy: -112, delay: 125, dur: 960,  blur: 9 },
+      { size: 60, dx: 6,   dy: -94,  delay: 28,  dur: 940,  blur: 10 },
+      { size: 38, dx: -5,  dy: -62,  delay: 12,  dur: 760,  blur: 7 },
+      { size: 52, dx: -22, dy: -136, delay: 145, dur: 1100, blur: 12 },
+      { size: 48, dx: 24,  dy: -144, delay: 165, dur: 1120, blur: 11 },
+      { size: 40, dx: 10,  dy: -70,  delay: 42,  dur: 820,  blur: 8 },
+      { size: 66, dx: -8,  dy: -158, delay: 130, dur: 1200, blur: 14 }
     ];
 
     puffConfigs.forEach((cfg) => {
@@ -4142,18 +4258,18 @@
       puff.style.setProperty('--smoke-dur', `${cfg.dur}ms`);
       puff.style.setProperty('--smoke-blur', `${cfg.blur}px`);
       stage.appendChild(puff);
-      setTimeout(() => puff.remove(), cfg.dur + cfg.delay + 80);
+      setTimeout(() => puff.remove(), cfg.dur + cfg.delay + 90);
     });
 
-    // 12 faíscas vermelhas subindo com a fumaça
-    for (let i = 0; i < 12; i++) {
+    // 20 faíscas incandescentes disparando em arco
+    for (let i = 0; i < 20; i++) {
       const ember = document.createElement('div');
       ember.className = 'az-vfx-red-ember';
-      const ex = (Math.random() - 0.5) * 76;
-      const ey = -(45 + Math.random() * 85);
-      const dur = 580 + Math.round(Math.random() * 340);
-      const delay = Math.round(Math.random() * 140);
-      const sz = 3 + Math.round(Math.random() * 4);
+      const ex = (Math.random() - 0.5) * 105;
+      const ey = -(52 + Math.random() * 110);
+      const dur = 620 + Math.round(Math.random() * 420);
+      const delay = Math.round(Math.random() * 160);
+      const sz = 3 + Math.round(Math.random() * 5);
       ember.style.left = `${cx}px`;
       ember.style.top = `${cy}px`;
       ember.style.setProperty('--ex', `${ex.toFixed(1)}px`);
@@ -4162,7 +4278,7 @@
       ember.style.setProperty('--ember-delay', `${delay}ms`);
       ember.style.setProperty('--ember-size', `${sz}px`);
       stage.appendChild(ember);
-      setTimeout(() => ember.remove(), dur + delay + 80);
+      setTimeout(() => ember.remove(), dur + delay + 90);
     }
   }
 
@@ -4177,37 +4293,57 @@
     const cy = rect.top + rect.height / 2;
 
     playSuckAndRedSmokeSound();
-    if (navigator.vibrate) navigator.vibrate([12, 35, 18]);
+    if (navigator.vibrate) navigator.vibrate([15, 25, 32]);
 
-    // 1) Card encolhe sendo sugado + anel implosivo no centro
+    // 1) Card encolhe sendo sugado + 2 anéis implosivos + 8 linhas de sucção convergindo
     cardEl.classList.add('is-vfx-sucking');
     const stage = getVfxStage();
-    const ring = document.createElement('div');
-    ring.className = 'az-vfx-suck-ring';
-    ring.style.left = `${cx}px`;
-    ring.style.top = `${cy}px`;
-    stage.appendChild(ring);
-    setTimeout(() => ring.remove(), 360);
 
-    // 2) No instante do "tshhh!" sobe a fumaça vermelha do Azarar
+    [0, 55].forEach((delay, idx) => {
+      const ring = document.createElement('div');
+      ring.className = idx === 1 ? 'az-vfx-suck-ring is-inner' : 'az-vfx-suck-ring';
+      ring.style.left = `${cx}px`;
+      ring.style.top = `${cy}px`;
+      ring.style.setProperty('--ring-delay', `${delay}ms`);
+      stage.appendChild(ring);
+      setTimeout(() => ring.remove(), 420 + delay);
+    });
+
+    for (let i = 0; i < 8; i++) {
+      const streak = document.createElement('div');
+      streak.className = 'az-vfx-suck-streak';
+      streak.style.left = `${cx}px`;
+      streak.style.top = `${cy}px`;
+      streak.style.setProperty('--st-ang', `${i * 45}deg`);
+      streak.style.setProperty('--st-delay', `${(i % 3) * 26}ms`);
+      stage.appendChild(streak);
+      setTimeout(() => streak.remove(), 360);
+    }
+
+    // 2) No clímax do "POP-TSHHH!": impacto tátil na coluna + onda de choque + fumaça vermelha densa
     setTimeout(() => {
+      triggerColumnKick(cardEl);
       spawnRedSmokeBurst(cx, cy);
-    }, 240);
+    }, 255);
 
-    // 3) Remove o perfil do estado / re-renderiza após terminar a sucção
+    // 3) Remove o card do estado após a sucção finalizar
     setTimeout(() => {
       if (typeof onComplete === 'function') onComplete();
-    }, 355);
+    }, 385);
   }
 
-  function playProfileAppearVfx(cardEl, delayMs = 0) {
+  function playProfileAppearVfx(cardEl, delayMs = 0, options = {}) {
     if (!cardEl) return;
+    const isJackpot = Boolean(options.jackpot);
+    const initialRect = cardEl.getBoundingClientRect();
 
     cardEl.classList.add('is-vfx-appearing');
 
     setTimeout(() => {
       if (!document.body.contains(cardEl)) return;
-      const rect = cardEl.getBoundingClientRect();
+      const rect = (initialRect.width > 10 && initialRect.height > 10)
+        ? initialRect
+        : cardEl.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) {
         cardEl.classList.remove('is-vfx-appearing');
         return;
@@ -4216,8 +4352,8 @@
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
 
-      playGreenVortexAppearSound();
-      if (navigator.vibrate) navigator.vibrate([14, 24, 20]);
+      playGreenVortexAppearSound(isJackpot);
+      if (navigator.vibrate) navigator.vibrate(isJackpot ? [18, 22, 35, 25, 40] : [16, 22, 28]);
 
       const stage = getVfxStage();
       const vortex = document.createElement('div');
@@ -4227,36 +4363,47 @@
       vortex.innerHTML = `
         <div class="az-vfx-green-vortex-disc"></div>
         <svg class="az-vfx-green-vortex-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M60 60 C60 36, 86 24, 102 42 C114 56, 108 82, 88 94" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M60 60 C82 72, 82 100, 58 106 C38 110, 18 96, 16 74" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M60 60 C38 48, 34 22, 56 14 C76 8, 98 20, 104 40" stroke="#86efac" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M60 60 C60 32, 90 20, 106 42 C118 58, 110 86, 86 98" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
+          <path d="M60 60 C86 74, 84 104, 56 108 C34 112, 14 96, 14 70" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+          <path d="M60 60 C34 46, 32 18, 58 12 C80 6, 102 20, 106 42" stroke="#bbf7d0" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 60 C46 72, 28 70, 22 52 C16 34, 32 16, 52 16" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
         </svg>
         <div class="az-vfx-green-vortex-core"></div>
       `;
       stage.appendChild(vortex);
-      setTimeout(() => vortex.remove(), 760);
+      setTimeout(() => vortex.remove(), 820);
 
-      // 12 faíscas verdes orbitando no redemoinho
-      for (let i = 0; i < 12; i++) {
+      // 18 partículas esmeralda + estrelas douradas girando e explodindo
+      for (let i = 0; i < 18; i++) {
         const sp = document.createElement('div');
-        sp.className = 'az-vfx-green-spark';
+        const isStar = isJackpot ? (i % 2 === 0) : (i % 4 === 0);
+        sp.className = isStar ? 'az-vfx-green-spark is-star' : 'az-vfx-green-spark';
         sp.style.left = `${cx}px`;
         sp.style.top = `${cy}px`;
-        sp.style.setProperty('--sp-ang', `${i * 30}deg`);
-        sp.style.setProperty('--sp-delay', `${(i % 4) * 28}ms`);
-        sp.style.setProperty('--sp-size', `${4 + (i % 3) * 2}px`);
+        sp.style.setProperty('--sp-ang', `${i * 20}deg`);
+        sp.style.setProperty('--sp-delay', `${(i % 4) * 24}ms`);
+        sp.style.setProperty('--sp-size', `${4 + (i % 3) * 2.5}px`);
+        sp.style.setProperty('--sp-out', `${66 + (i % 4) * 14}px`);
         stage.appendChild(sp);
-        setTimeout(() => sp.remove(), 760);
+        setTimeout(() => sp.remove(), 820);
       }
 
-      // Quando o redemoinho verde atinge o auge, abre o card do perfil!
+      // No clímax do redemoinho verde: onda de choque + micro-kick + abertura holográfica do card!
       setTimeout(() => {
         if (!document.body.contains(cardEl)) return;
+        const wave = document.createElement('div');
+        wave.className = isJackpot ? 'az-vfx-shockwave is-gold' : 'az-vfx-shockwave is-green';
+        wave.style.left = `${cx}px`;
+        wave.style.top = `${cy}px`;
+        stage.appendChild(wave);
+        setTimeout(() => wave.remove(), 500);
+
+        triggerColumnKick(cardEl);
         cardEl.classList.remove('is-vfx-appearing');
         cardEl.classList.add('is-vfx-reveal-open');
         setTimeout(() => {
           cardEl.classList.remove('is-vfx-reveal-open');
-        }, 560);
+        }, 760);
       }, 240);
     }, delayMs);
   }
@@ -4685,7 +4832,7 @@
       const mutList = document.getElementById('homeMutualBrindesList');
       if (mutList) mutList.scrollTop = 0;
       const newMutCard = document.getElementById(`mutCard_${uid}`);
-      if (newMutCard) playProfileAppearVfx(newMutCard, 40);
+      if (newMutCard) playProfileAppearVfx(newMutCard, 40, { jackpot: true });
 
       const u = findUserByIdAny(uid);
       showToast(`💞 Brinde Mútuo com ${(u?.name || 'Conexão').split(' ')[0]}! Chat liberado!`);
