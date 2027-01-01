@@ -3912,6 +3912,355 @@
     renderHomeMutualBrindes();
   }
 
+  // =========================================================================
+  // MOTOR DE SOM (WEB AUDIO API) + VFX DE PERFIL (SUGADO + FUMAÇA VERMELHA / REDEMOINHO VERDE)
+  // =========================================================================
+  let azVfxAudioCtx = null;
+  const animatingCardIds = new Set();
+
+  function getAzararAudioCtx() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!azVfxAudioCtx) azVfxAudioCtx = new AudioCtx();
+      if (azVfxAudioCtx.state === 'suspended') {
+        azVfxAudioCtx.resume().catch(() => {});
+      }
+      return azVfxAudioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function createNoiseBuffer(ctx, durationSec) {
+    const length = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    return buffer;
+  }
+
+  // Som: Sugado ("uuuuh") -> Estouro suave + fumaça vermelha ("tshhhh!")
+  function playSuckAndRedSmokeSound() {
+    const ctx = getAzararAudioCtx();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.85, now);
+      master.connect(ctx.destination);
+
+      // 1) Sweep de sucção ("uuuuh" puxando para o centro)
+      const osc1 = ctx.createOscillator();
+      const gain1 = ctx.createGain();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(460, now);
+      osc1.frequency.exponentialRampToValueAtTime(145, now + 0.14);
+      osc1.frequency.exponentialRampToValueAtTime(1180, now + 0.30);
+      gain1.gain.setValueAtTime(0.001, now);
+      gain1.gain.linearRampToValueAtTime(0.24, now + 0.06);
+      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.31);
+      osc1.connect(gain1);
+      gain1.connect(master);
+      osc1.start(now);
+      osc1.stop(now + 0.32);
+
+      const osc2 = ctx.createOscillator();
+      const gain2 = ctx.createGain();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(220, now);
+      osc2.frequency.exponentialRampToValueAtTime(80, now + 0.15);
+      osc2.frequency.exponentialRampToValueAtTime(520, now + 0.29);
+      gain2.gain.setValueAtTime(0.001, now);
+      gain2.gain.linearRampToValueAtTime(0.11, now + 0.05);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+      osc2.connect(gain2);
+      gain2.connect(master);
+      osc2.start(now);
+      osc2.stop(now + 0.31);
+
+      // Ruído de ar sendo sugado
+      const suckNoise = ctx.createBufferSource();
+      suckNoise.buffer = createNoiseBuffer(ctx, 0.32);
+      const suckFilter = ctx.createBiquadFilter();
+      suckFilter.type = 'bandpass';
+      suckFilter.Q.setValueAtTime(3.0, now);
+      suckFilter.frequency.setValueAtTime(480, now);
+      suckFilter.frequency.exponentialRampToValueAtTime(2600, now + 0.28);
+      const suckGain = ctx.createGain();
+      suckGain.gain.setValueAtTime(0.001, now);
+      suckGain.gain.linearRampToValueAtTime(0.20, now + 0.18);
+      suckGain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+      suckNoise.connect(suckFilter);
+      suckFilter.connect(suckGain);
+      suckGain.connect(master);
+      suckNoise.start(now);
+      suckNoise.stop(now + 0.31);
+
+      // 2) "Tshhhh!" — Pop abafado + jato de fumaça vermelha subindo
+      const smokeStart = now + 0.26;
+      const popOsc = ctx.createOscillator();
+      const popGain = ctx.createGain();
+      popOsc.type = 'sine';
+      popOsc.frequency.setValueAtTime(195, smokeStart);
+      popOsc.frequency.exponentialRampToValueAtTime(46, smokeStart + 0.08);
+      popGain.gain.setValueAtTime(0.26, smokeStart);
+      popGain.gain.exponentialRampToValueAtTime(0.001, smokeStart + 0.09);
+      popOsc.connect(popGain);
+      popGain.connect(master);
+      popOsc.start(smokeStart);
+      popOsc.stop(smokeStart + 0.10);
+
+      const smokeNoise = ctx.createBufferSource();
+      smokeNoise.buffer = createNoiseBuffer(ctx, 0.65);
+      const smokeFilter = ctx.createBiquadFilter();
+      smokeFilter.type = 'bandpass';
+      smokeFilter.Q.setValueAtTime(1.1, smokeStart);
+      smokeFilter.frequency.setValueAtTime(3500, smokeStart);
+      smokeFilter.frequency.exponentialRampToValueAtTime(720, smokeStart + 0.56);
+      const smokeGain = ctx.createGain();
+      smokeGain.gain.setValueAtTime(0.001, smokeStart);
+      smokeGain.gain.linearRampToValueAtTime(0.32, smokeStart + 0.025);
+      smokeGain.gain.exponentialRampToValueAtTime(0.001, smokeStart + 0.60);
+      smokeNoise.connect(smokeFilter);
+      smokeFilter.connect(smokeGain);
+      smokeGain.connect(master);
+      smokeNoise.start(smokeStart);
+      smokeNoise.stop(smokeStart + 0.62);
+    } catch (e) {}
+  }
+
+  // Som: Redemoinho verde girando ("shhhh...") -> Abertura luminosa do perfil
+  function playGreenVortexAppearSound() {
+    const ctx = getAzararAudioCtx();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.85, now);
+      master.connect(ctx.destination);
+
+      // 1) "Shhhh..." giratório com modulação LFO simulando redemoinho
+      const swirlNoise = ctx.createBufferSource();
+      swirlNoise.buffer = createNoiseBuffer(ctx, 0.52);
+      const swirlFilter = ctx.createBiquadFilter();
+      swirlFilter.type = 'bandpass';
+      swirlFilter.Q.setValueAtTime(4.2, now);
+      swirlFilter.frequency.setValueAtTime(420, now);
+      swirlFilter.frequency.exponentialRampToValueAtTime(3200, now + 0.36);
+      swirlFilter.frequency.exponentialRampToValueAtTime(1400, now + 0.48);
+
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(16, now);
+      lfoGain.gain.setValueAtTime(320, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(swirlFilter.frequency);
+      lfo.start(now);
+      lfo.stop(now + 0.50);
+
+      const swirlGain = ctx.createGain();
+      swirlGain.gain.setValueAtTime(0.001, now);
+      swirlGain.gain.linearRampToValueAtTime(0.28, now + 0.14);
+      swirlGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+
+      swirlNoise.connect(swirlFilter);
+      swirlFilter.connect(swirlGain);
+      swirlGain.connect(master);
+      swirlNoise.start(now);
+      swirlNoise.stop(now + 0.50);
+
+      // 2) Brilho harmônico ascendente no instante em que o card abre
+      const openAt = now + 0.25;
+      [587.33, 880.0, 1174.66].forEach((freq, i) => {
+        const t = openAt + i * 0.028;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = i === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq * 0.88, t);
+        osc.frequency.exponentialRampToValueAtTime(freq, t + 0.08);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(i === 2 ? 0.10 : 0.13, t + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(t);
+        osc.stop(t + 0.38);
+      });
+    } catch (e) {}
+  }
+
+  function getVfxStage() {
+    let stage = document.getElementById('azVfxStage');
+    if (!stage) {
+      stage = document.createElement('div');
+      stage.id = 'azVfxStage';
+      stage.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(stage);
+    }
+    return stage;
+  }
+
+  function spawnRedSmokeBurst(cx, cy) {
+    const stage = getVfxStage();
+
+    // Flash central rubro
+    const pop = document.createElement('div');
+    pop.className = 'az-vfx-suck-pop';
+    pop.style.left = `${cx}px`;
+    pop.style.top = `${cy}px`;
+    stage.appendChild(pop);
+    setTimeout(() => pop.remove(), 420);
+
+    // 10 nuvens de fumaça vermelha do Azarar subindo
+    const puffConfigs = [
+      { size: 46, dx: -16, dy: -88, delay: 0,   dur: 860, blur: 9 },
+      { size: 58, dx: 14,  dy: -108, delay: 25, dur: 980, blur: 11 },
+      { size: 42, dx: -28, dy: -74, delay: 45,  dur: 820, blur: 8 },
+      { size: 52, dx: 26,  dy: -94, delay: 60,  dur: 920, blur: 10 },
+      { size: 64, dx: 2,   dy: -126, delay: 80, dur: 1060, blur: 13 },
+      { size: 38, dx: -10, dy: -66, delay: 95,  dur: 780, blur: 7 },
+      { size: 48, dx: 18,  dy: -115, delay: 110, dur: 980, blur: 10 },
+      { size: 40, dx: -22, dy: -98, delay: 125, dur: 900, blur: 9 },
+      { size: 54, dx: 6,   dy: -82, delay: 30,  dur: 880, blur: 10 },
+      { size: 34, dx: -4,  dy: -54, delay: 15,  dur: 720, blur: 7 }
+    ];
+
+    puffConfigs.forEach((cfg) => {
+      const puff = document.createElement('div');
+      puff.className = 'az-vfx-red-smoke';
+      puff.style.left = `${cx}px`;
+      puff.style.top = `${cy}px`;
+      puff.style.width = `${cfg.size}px`;
+      puff.style.height = `${cfg.size}px`;
+      puff.style.setProperty('--dx', `${cfg.dx}px`);
+      puff.style.setProperty('--dy', `${cfg.dy}px`);
+      puff.style.setProperty('--smoke-delay', `${cfg.delay}ms`);
+      puff.style.setProperty('--smoke-dur', `${cfg.dur}ms`);
+      puff.style.setProperty('--smoke-blur', `${cfg.blur}px`);
+      stage.appendChild(puff);
+      setTimeout(() => puff.remove(), cfg.dur + cfg.delay + 80);
+    });
+
+    // 12 faíscas vermelhas subindo com a fumaça
+    for (let i = 0; i < 12; i++) {
+      const ember = document.createElement('div');
+      ember.className = 'az-vfx-red-ember';
+      const ex = (Math.random() - 0.5) * 76;
+      const ey = -(45 + Math.random() * 85);
+      const dur = 580 + Math.round(Math.random() * 340);
+      const delay = Math.round(Math.random() * 140);
+      const sz = 3 + Math.round(Math.random() * 4);
+      ember.style.left = `${cx}px`;
+      ember.style.top = `${cy}px`;
+      ember.style.setProperty('--ex', `${ex.toFixed(1)}px`);
+      ember.style.setProperty('--ey', `${ey.toFixed(1)}px`);
+      ember.style.setProperty('--ember-dur', `${dur}ms`);
+      ember.style.setProperty('--ember-delay', `${delay}ms`);
+      ember.style.setProperty('--ember-size', `${sz}px`);
+      stage.appendChild(ember);
+      setTimeout(() => ember.remove(), dur + delay + 80);
+    }
+  }
+
+  function playProfileDisappearVfx(cardEl, onComplete) {
+    if (!cardEl) {
+      if (typeof onComplete === 'function') onComplete();
+      return;
+    }
+
+    const rect = cardEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    playSuckAndRedSmokeSound();
+    if (navigator.vibrate) navigator.vibrate([12, 35, 18]);
+
+    // 1) Card encolhe sendo sugado + anel implosivo no centro
+    cardEl.classList.add('is-vfx-sucking');
+    const stage = getVfxStage();
+    const ring = document.createElement('div');
+    ring.className = 'az-vfx-suck-ring';
+    ring.style.left = `${cx}px`;
+    ring.style.top = `${cy}px`;
+    stage.appendChild(ring);
+    setTimeout(() => ring.remove(), 360);
+
+    // 2) No instante do "tshhh!" sobe a fumaça vermelha do Azarar
+    setTimeout(() => {
+      spawnRedSmokeBurst(cx, cy);
+    }, 240);
+
+    // 3) Remove o perfil do estado / re-renderiza após terminar a sucção
+    setTimeout(() => {
+      if (typeof onComplete === 'function') onComplete();
+    }, 355);
+  }
+
+  function playProfileAppearVfx(cardEl, delayMs = 0) {
+    if (!cardEl) return;
+
+    cardEl.classList.add('is-vfx-appearing');
+
+    setTimeout(() => {
+      if (!document.body.contains(cardEl)) return;
+      const rect = cardEl.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) {
+        cardEl.classList.remove('is-vfx-appearing');
+        return;
+      }
+
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      playGreenVortexAppearSound();
+      if (navigator.vibrate) navigator.vibrate([14, 24, 20]);
+
+      const stage = getVfxStage();
+      const vortex = document.createElement('div');
+      vortex.className = 'az-vfx-green-vortex';
+      vortex.style.left = `${cx}px`;
+      vortex.style.top = `${cy}px`;
+      vortex.innerHTML = `
+        <div class="az-vfx-green-vortex-disc"></div>
+        <svg class="az-vfx-green-vortex-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 60 C60 36, 86 24, 102 42 C114 56, 108 82, 88 94" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M60 60 C82 72, 82 100, 58 106 C38 110, 18 96, 16 74" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M60 60 C38 48, 34 22, 56 14 C76 8, 98 20, 104 40" stroke="#86efac" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+        <div class="az-vfx-green-vortex-core"></div>
+      `;
+      stage.appendChild(vortex);
+      setTimeout(() => vortex.remove(), 760);
+
+      // 12 faíscas verdes orbitando no redemoinho
+      for (let i = 0; i < 12; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'az-vfx-green-spark';
+        sp.style.left = `${cx}px`;
+        sp.style.top = `${cy}px`;
+        sp.style.setProperty('--sp-ang', `${i * 30}deg`);
+        sp.style.setProperty('--sp-delay', `${(i % 4) * 28}ms`);
+        sp.style.setProperty('--sp-size', `${4 + (i % 3) * 2}px`);
+        stage.appendChild(sp);
+        setTimeout(() => sp.remove(), 760);
+      }
+
+      // Quando o redemoinho verde atinge o auge, abre o card do perfil!
+      setTimeout(() => {
+        if (!document.body.contains(cardEl)) return;
+        cardEl.classList.remove('is-vfx-appearing');
+        cardEl.classList.add('is-vfx-reveal-open');
+        setTimeout(() => {
+          cardEl.classList.remove('is-vfx-reveal-open');
+        }, 560);
+      }, 240);
+    }, delayMs);
+  }
+
   function renderHomeReceivedBrindes() {
     const recHomeEl = document.getElementById('homeReceivedBrindesList');
     if (!recHomeEl) return;
@@ -3935,7 +4284,7 @@
       const dist = formatMetersCompact(rawMeters);
 
       return `
-        <div class="az-tri-card is-red" onclick="window.azararApp.openOtherUserProfile('${u.id}')">
+        <div class="az-tri-card is-red" id="recCard_${u.id}" onclick="window.azararApp.openOtherUserProfile('${u.id}')">
           <div class="az-tri-photo-wrap">
             <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" loading="lazy" />
             <span class="az-tri-online-dot"></span>
@@ -3975,7 +4324,7 @@
       const dist = formatMetersCompact(rawMeters);
 
       return `
-        <div class="az-tri-card is-green" onclick="window.azararApp.openDirectChat('${u.id}')">
+        <div class="az-tri-card is-green" id="mutCard_${u.id}" onclick="window.azararApp.openDirectChat('${u.id}')">
           <div class="az-tri-photo-wrap">
             <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" loading="lazy" />
             <span class="az-tri-online-dot"></span>
@@ -3997,6 +4346,7 @@
 
   function offerBrindeFromDiscovery(userId) {
     const uid = String(userId);
+    if (animatingCardIds.has(`disc_${uid}`)) return;
     const u = findUserByIdAny(uid);
     const name = (u?.name || 'Usuário').split(' ')[0];
 
@@ -4005,52 +4355,74 @@
       return;
     }
 
-    if (!sentBrindesIds.includes(uid)) {
-      sentBrindesIds.push(uid);
-    }
-    persistBrindesLocalState();
+    const finalize = () => {
+      animatingCardIds.delete(`disc_${uid}`);
+      if (!sentBrindesIds.includes(uid)) {
+        sentBrindesIds.push(uid);
+      }
+      persistBrindesLocalState();
 
-    if (isNumericDbId(uid)) {
-      fetch('/api/v1/brindes', {
-        method: 'POST',
-        headers: csrfHeaders(),
-        body: JSON.stringify({ target_user_id: uid })
-      }).then(r => r.json()).then(data => {
-        if (data && data.mutual) {
-          reciprocateBrinde(uid);
-        }
-      }).catch(() => {});
-    }
+      if (isNumericDbId(uid)) {
+        fetch('/api/v1/brindes', {
+          method: 'POST',
+          headers: csrfHeaders(),
+          body: JSON.stringify({ target_user_id: uid })
+        }).then(r => r.json()).then(data => {
+          if (data && data.mutual) {
+            reciprocateBrinde(uid);
+          }
+        }).catch(() => {});
+      }
 
-    if (navigator.vibrate) navigator.vibrate(25);
-    showToast(`🥂 Brinde oferecido para ${name}!`);
-    renderDiscoveryProfiles();
-    renderBrindesColumns();
-    renderRadarUsers();
+      showToast(`🥂 Brinde oferecido para ${name}!`);
+      renderDiscoveryProfiles();
+      renderBrindesColumns();
+      renderRadarUsers();
+    };
+
+    const cardEl = document.getElementById(`discCard_${uid}`);
+    if (cardEl) {
+      animatingCardIds.add(`disc_${uid}`);
+      playProfileDisappearVfx(cardEl, finalize);
+    } else {
+      finalize();
+    }
   }
 
   function dismissDiscoveryProfile(userId) {
     const uid = String(userId);
+    if (animatingCardIds.has(`disc_${uid}`)) return;
     const u = findUserByIdAny(uid);
     const name = (u?.name || 'Perfil').split(' ')[0];
-    if (!dismissedProfileIds.includes(uid)) {
-      dismissedProfileIds.push(uid);
-    }
-    lastDismissedUserId = uid;
-    persistBrindesLocalState();
 
-    if (isNumericDbId(uid)) {
-      fetch('/api/v1/brindes/dismiss', {
-        method: 'POST',
-        headers: csrfHeaders(),
-        body: JSON.stringify({ target_user_id: uid })
-      }).catch(() => {});
-    }
+    const finalize = () => {
+      animatingCardIds.delete(`disc_${uid}`);
+      if (!dismissedProfileIds.includes(uid)) {
+        dismissedProfileIds.push(uid);
+      }
+      lastDismissedUserId = uid;
+      persistBrindesLocalState();
 
-    if (navigator.vibrate) navigator.vibrate(15);
-    showToast(`✕ ${name} removido da listagem • Use "↩ Desfazer" se mudou de ideia`);
-    renderDiscoveryProfiles();
-    renderRadarUsers();
+      if (isNumericDbId(uid)) {
+        fetch('/api/v1/brindes/dismiss', {
+          method: 'POST',
+          headers: csrfHeaders(),
+          body: JSON.stringify({ target_user_id: uid })
+        }).catch(() => {});
+      }
+
+      showToast(`✕ ${name} removido da listagem • Use "↩ Desfazer" se mudou de ideia`);
+      renderDiscoveryProfiles();
+      renderRadarUsers();
+    };
+
+    const cardEl = document.getElementById(`discCard_${uid}`);
+    if (cardEl) {
+      animatingCardIds.add(`disc_${uid}`);
+      playProfileDisappearVfx(cardEl, finalize);
+    } else {
+      finalize();
+    }
   }
 
   function undoLastDismiss() {
@@ -4069,10 +4441,16 @@
 
     renderDiscoveryProfiles();
     renderRadarUsers();
+    const restoredCard = document.getElementById(`discCard_${uid}`);
+    if (restoredCard) {
+      restoredCard.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+      playProfileAppearVfx(restoredCard);
+    }
     showToast('↩ Perfil restaurado!');
   }
 
   function restoreDismissedProfiles() {
+    const previouslyRemoved = [...dismissedProfileIds, ...sentBrindesIds.filter(uid => !mutualBrindesIds.includes(uid))];
     dismissedProfileIds = [];
     lastDismissedUserId = null;
     sentBrindesIds = sentBrindesIds.filter(uid => mutualBrindesIds.includes(uid));
@@ -4085,53 +4463,87 @@
 
     renderDiscoveryProfiles();
     renderRadarUsers();
+    const listEl = document.getElementById('discoveryProfilesGrid');
+    if (listEl) listEl.scrollTop = 0;
+
+    // Anima com redemoinho verde o primeiro perfil restaurado visível
+    const firstRestoredId = previouslyRemoved[0];
+    const targetCard = (firstRestoredId && document.getElementById(`discCard_${firstRestoredId}`))
+      || document.querySelector('#discoveryProfilesGrid .az-tri-card');
+    if (targetCard) {
+      playProfileAppearVfx(targetCard);
+    }
     showToast('↺ Perfis restaurados na listagem de descoberta!');
   }
 
   function removeReceivedBrinde(userId) {
     const uid = String(userId);
+    if (animatingCardIds.has(`rec_${uid}`)) return;
     const u = findUserByIdAny(uid);
     const name = (u?.name || 'Usuário').split(' ')[0];
-    receivedBrindesIds = receivedBrindesIds.filter(id => id !== uid);
-    if (!dismissedProfileIds.includes(uid)) {
-      dismissedProfileIds.push(uid);
-    }
-    persistBrindesLocalState();
 
-    if (isNumericDbId(uid)) {
-      fetch(`/api/v1/brindes/${encodeURIComponent(uid)}?dismiss=true`, {
-        method: 'DELETE',
-        headers: csrfHeaders()
-      }).catch(() => {});
-    }
+    const finalize = () => {
+      animatingCardIds.delete(`rec_${uid}`);
+      receivedBrindesIds = receivedBrindesIds.filter(id => id !== uid);
+      if (!dismissedProfileIds.includes(uid)) {
+        dismissedProfileIds.push(uid);
+      }
+      persistBrindesLocalState();
 
-    if (navigator.vibrate) navigator.vibrate(15);
-    showToast(`✕ Brinde de ${name} removido`);
-    renderBrindesColumns();
-    renderDiscoveryProfiles();
-    renderRadarUsers();
+      if (isNumericDbId(uid)) {
+        fetch(`/api/v1/brindes/${encodeURIComponent(uid)}?dismiss=true`, {
+          method: 'DELETE',
+          headers: csrfHeaders()
+        }).catch(() => {});
+      }
+
+      showToast(`✕ Brinde de ${name} removido`);
+      renderBrindesColumns();
+      renderDiscoveryProfiles();
+      renderRadarUsers();
+    };
+
+    const cardEl = document.getElementById(`recCard_${uid}`);
+    if (cardEl) {
+      animatingCardIds.add(`rec_${uid}`);
+      playProfileDisappearVfx(cardEl, finalize);
+    } else {
+      finalize();
+    }
   }
 
   function removeMutualBrinde(userId) {
     const uid = String(userId);
+    if (animatingCardIds.has(`mut_${uid}`)) return;
     const u = findUserByIdAny(uid);
     const name = (u?.name || 'Usuário').split(' ')[0];
-    mutualBrindesIds = mutualBrindesIds.filter(id => id !== uid);
-    sentBrindesIds = sentBrindesIds.filter(id => id !== uid);
-    persistBrindesLocalState();
 
-    if (isNumericDbId(uid)) {
-      fetch(`/api/v1/brindes/${encodeURIComponent(uid)}`, {
-        method: 'DELETE',
-        headers: csrfHeaders()
-      }).catch(() => {});
+    const finalize = () => {
+      animatingCardIds.delete(`mut_${uid}`);
+      mutualBrindesIds = mutualBrindesIds.filter(id => id !== uid);
+      sentBrindesIds = sentBrindesIds.filter(id => id !== uid);
+      persistBrindesLocalState();
+
+      if (isNumericDbId(uid)) {
+        fetch(`/api/v1/brindes/${encodeURIComponent(uid)}`, {
+          method: 'DELETE',
+          headers: csrfHeaders()
+        }).catch(() => {});
+      }
+
+      showToast(`Brinde mútuo com ${name} desfeito`);
+      renderBrindesColumns();
+      renderDiscoveryProfiles();
+      renderRadarUsers();
+    };
+
+    const cardEl = document.getElementById(`mutCard_${uid}`);
+    if (cardEl) {
+      animatingCardIds.add(`mut_${uid}`);
+      playProfileDisappearVfx(cardEl, finalize);
+    } else {
+      finalize();
     }
-
-    if (navigator.vibrate) navigator.vibrate(15);
-    showToast(`Brinde mútuo com ${name} desfeito`);
-    renderBrindesColumns();
-    renderDiscoveryProfiles();
-    renderRadarUsers();
   }
 
   function renderBrindesColumns() {
@@ -4233,35 +4645,59 @@
   function receiveBrindeFromUser(userId) {
     const uid = String(userId);
     if (mutualBrindesIds.includes(uid) || receivedBrindesIds.includes(uid) || blockedUserIds.includes(uid)) return;
-    receivedBrindesIds.push(uid);
+    receivedBrindesIds.unshift(uid);
     persistBrindesLocalState();
     renderBrindesColumns();
     renderDiscoveryProfiles();
+
+    const recList = document.getElementById('homeReceivedBrindesList');
+    if (recList) recList.scrollTop = 0;
+    const newRecCard = document.getElementById(`recCard_${uid}`);
+    if (newRecCard) playProfileAppearVfx(newRecCard);
+
     const u = findUserByIdAny(uid);
     if (u) showToast(`🍷 ${(u.name || 'Alguém').split(' ')[0]} enviou um brinde para você!`);
   }
 
   function reciprocateBrinde(userId) {
     const uid = String(userId);
-    receivedBrindesIds = receivedBrindesIds.filter(id => id !== uid);
-    if (!mutualBrindesIds.includes(uid)) mutualBrindesIds.push(uid);
-    if (!sentBrindesIds.includes(uid)) sentBrindesIds.push(uid);
-    persistBrindesLocalState();
+    if (animatingCardIds.has(`recip_${uid}`)) return;
 
-    if (isNumericDbId(uid)) {
-      fetch('/api/v1/brindes', {
-        method: 'POST',
-        headers: csrfHeaders(),
-        body: JSON.stringify({ target_user_id: uid })
-      }).catch(() => {});
+    const finalize = () => {
+      animatingCardIds.delete(`recip_${uid}`);
+      receivedBrindesIds = receivedBrindesIds.filter(id => id !== uid);
+      mutualBrindesIds = [uid, ...mutualBrindesIds.filter(id => id !== uid)];
+      if (!sentBrindesIds.includes(uid)) sentBrindesIds.push(uid);
+      persistBrindesLocalState();
+
+      if (isNumericDbId(uid)) {
+        fetch('/api/v1/brindes', {
+          method: 'POST',
+          headers: csrfHeaders(),
+          body: JSON.stringify({ target_user_id: uid })
+        }).catch(() => {});
+      }
+
+      renderBrindesColumns();
+      renderDiscoveryProfiles();
+      renderRadarUsers();
+
+      const mutList = document.getElementById('homeMutualBrindesList');
+      if (mutList) mutList.scrollTop = 0;
+      const newMutCard = document.getElementById(`mutCard_${uid}`);
+      if (newMutCard) playProfileAppearVfx(newMutCard, 40);
+
+      const u = findUserByIdAny(uid);
+      showToast(`💞 Brinde Mútuo com ${(u?.name || 'Conexão').split(' ')[0]}! Chat liberado!`);
+    };
+
+    const recCard = document.getElementById(`recCard_${uid}`);
+    if (recCard) {
+      animatingCardIds.add(`recip_${uid}`);
+      playProfileDisappearVfx(recCard, finalize);
+    } else {
+      finalize();
     }
-
-    renderBrindesColumns();
-    renderDiscoveryProfiles();
-    renderRadarUsers();
-    const u = findUserByIdAny(uid);
-    if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
-    showToast(`💞 Brinde Mútuo com ${(u?.name || 'Conexão').split(' ')[0]}! Chat liberado!`);
   }
 
   function sendQuickBrinde(userId) {
@@ -7678,6 +8114,10 @@ simulatePixPayment,
     restoreDismissedProfiles,
     removeReceivedBrinde,
     removeMutualBrinde,
+    playProfileDisappearVfx,
+    playProfileAppearVfx,
+    playSuckAndRedSmokeSound,
+    playGreenVortexAppearSound,
     setBrindesTabFilter,
     toggleBrindesDemoBar,
     renderProfileCompletionBar,
