@@ -14454,6 +14454,18 @@ textarea:focus-visible {
   min-height: 24px;
 }
 
+.az-tri-col-header .az-split-mini-actions {
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.az-tri-col-header .az-split-micro-btn {
+  width: 14px;
+  height: 14px;
+  font-size: 8.5px;
+  border-radius: 5px;
+}
+
 .az-tri-head-label {
   display: inline-flex;
   align-items: center;
@@ -14710,7 +14722,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   VFX PERFIL DOPAMINÉRGICO: DESAPARECER (SUGADO + FUMAÇA VERMELHA) & APARECER (REDEMOINHO VERDE)
+   VFX PERFIL: DESAPARECER (SUGADO + FUMAÇA VERMELHA ORGÂNICA) & APARECER (FURACÃO VERDE TAZ-MANIA)
    ========================================================================== */
 #azVfxStage {
   position: fixed;
@@ -14720,25 +14732,24 @@ textarea:focus-visible {
   overflow: hidden;
 }
 
-/* Micro-kick tátil na coluna no instante do impacto ("game juice") */
+/* Micro-kick tátil na coluna no instante do impacto */
 .az-tri-col.is-vfx-kick {
-  animation: azColImpactKick 190ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  animation: azColImpactKick 180ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
 @keyframes azColImpactKick {
   0%   { transform: translate(0, 0); }
-  25%  { transform: translate(-1.8px, 1.8px); }
-  55%  { transform: translate(1.8px, -1.5px); }
-  80%  { transform: translate(-1px, 0.8px); }
+  28%  { transform: translate(-1.6px, 1.6px); }
+  60%  { transform: translate(1.6px, -1.2px); }
   100% { transform: translate(0, 0); }
 }
 
-/* 1. Animação do Card sendo Sugado (antecipação -> vácuo espiral turbo) */
+/* 1. Animação do Card sendo Sugado para o Centro (sem círculos nem hastes) */
 .az-tri-card.is-vfx-sucking {
   pointer-events: none !important;
   transform-origin: center center;
   will-change: transform, opacity, filter;
-  animation: azCardSuckOut 390ms cubic-bezier(0.58, 0.01, 0.86, 0.28) forwards !important;
+  animation: azCardSuckOut 380ms cubic-bezier(0.58, 0.01, 0.86, 0.28) forwards !important;
 }
 
 @keyframes azCardSuckOut {
@@ -14748,153 +14759,63 @@ textarea:focus-visible {
     opacity: 1;
   }
   18% {
-    transform: scale(1.11, 0.89) rotate(7deg);
-    filter: brightness(1.45) saturate(1.6) drop-shadow(0 0 18px rgba(255, 42, 122, 0.95));
+    transform: scale(1.09, 0.9) rotate(6deg);
+    filter: brightness(1.38) saturate(1.5) drop-shadow(0 0 16px rgba(255, 42, 122, 0.85));
     opacity: 1;
   }
   58% {
-    transform: scale(0.38, 0.26) rotate(-28deg);
-    filter: brightness(2.05) saturate(2.1) drop-shadow(0 0 28px #ff2a7a);
-    opacity: 0.95;
+    transform: scale(0.36, 0.24) rotate(-26deg);
+    filter: brightness(1.95) saturate(2) drop-shadow(0 0 24px #ff2a7a);
+    opacity: 0.94;
   }
   100% {
-    transform: scale(0.015, 0.015) rotate(-72deg);
-    filter: brightness(2.8) blur(4px);
+    transform: scale(0.015, 0.015) rotate(-68deg);
+    filter: brightness(2.6) blur(4px);
     opacity: 0;
   }
 }
 
-/* Anéis implosivos concêntricos de sucção */
-.az-vfx-suck-ring {
-  position: fixed;
-  width: 136px;
-  height: 136px;
-  border-radius: 50%;
-  border: 3px solid rgba(255, 42, 122, 0.95);
-  box-shadow: 0 0 26px rgba(255, 42, 122, 0.95), inset 0 0 22px rgba(239, 68, 68, 0.78);
-  background: radial-gradient(circle, rgba(153, 27, 27, 0.52) 0%, rgba(255, 42, 122, 0.16) 52%, transparent 72%);
-  transform: translate(-50%, -50%) scale(1.25) rotate(0deg);
-  animation: azVfxSuckRingImplode 330ms cubic-bezier(0.65, 0.02, 0.96, 0.3) var(--ring-delay, 0ms) forwards;
+/* Saída suave azul quando oferece brinde na coluna 1 (sem fumaça vermelha de descarte) */
+.az-tri-card.is-vfx-brinde-sent {
+  pointer-events: none !important;
+  transform-origin: center center;
+  animation: azCardBrindeSentOut 280ms cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
 }
 
-.az-vfx-suck-ring.is-inner {
-  width: 88px;
-  height: 88px;
-  border-width: 2.2px;
-  border-color: #fda4af;
-  box-shadow: 0 0 18px #ff2a7a;
+@keyframes azCardBrindeSentOut {
+  0%   { transform: translateY(0) scale(1); opacity: 1; filter: brightness(1); }
+  45%  { transform: translateY(-6px) scale(1.04); opacity: 0.95; filter: brightness(1.35) drop-shadow(0 0 14px #38bdf8); }
+  100% { transform: translateY(-22px) scale(0.82); opacity: 0; filter: brightness(1.6) blur(2px); }
 }
 
-@keyframes azVfxSuckRingImplode {
-  0% {
-    transform: translate(-50%, -50%) scale(1.28) rotate(0deg);
-    opacity: 0.1;
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(0.03) rotate(-250deg);
-    opacity: 0;
-  }
-}
-
-/* Linhas de energia sendo sugadas para o ponto central */
-.az-vfx-suck-streak {
-  position: fixed;
-  width: 26px;
-  height: 2.5px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, #ff2a7a, #fff1f2);
-  box-shadow: 0 0 10px #ff2a7a;
-  opacity: 0;
-  will-change: transform, opacity;
-  animation: azVfxSuckStreakIn 280ms cubic-bezier(0.6, 0.04, 0.98, 0.33) var(--st-delay, 0ms) forwards;
-}
-
-@keyframes azVfxSuckStreakIn {
-  0% {
-    transform: translate(-50%, -50%) rotate(var(--st-ang, 0deg)) translateX(64px) scaleX(1.3);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(var(--st-ang, 0deg)) translateX(2px) scaleX(0.2);
-    opacity: 0;
-  }
-}
-
-/* Onda de choque luminosa (vermelha no sumiço / verde na abertura / ouro no mútuo) */
-.az-vfx-shockwave {
-  position: fixed;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 3.5px solid #ff2a7a;
-  box-shadow: 0 0 24px #ff2a7a, inset 0 0 16px rgba(255, 42, 122, 0.7);
-  transform: translate(-50%, -50%) scale(0.25);
-  opacity: 1;
-  will-change: transform, opacity;
-  animation: azVfxShockwaveExpand 460ms cubic-bezier(0.14, 0.88, 0.28, 1) forwards;
-}
-
-.az-vfx-shockwave.is-green {
-  border-color: #4ade80;
-  box-shadow: 0 0 28px #22c55e, 0 0 44px rgba(74, 222, 128, 0.75), inset 0 0 18px rgba(134, 239, 172, 0.8);
-}
-
-.az-vfx-shockwave.is-gold {
-  border-color: #fde047;
-  box-shadow: 0 0 30px #facc15, 0 0 50px rgba(34, 197, 94, 0.85);
-}
-
-@keyframes azVfxShockwaveExpand {
-  0% {
-    transform: translate(-50%, -50%) scale(0.25);
-    opacity: 1;
-    border-width: 4px;
-  }
-  45% {
-    opacity: 0.9;
-    border-width: 2.5px;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(5.6);
-    opacity: 0;
-    border-width: 0.5px;
-  }
-}
-
-/* Flash central ao final da sucção ("POP-TSHHH!") */
+/* Brilho difuso orgânico no núcleo da fumaça (sem borda circular dura) */
 .az-vfx-suck-pop {
   position: fixed;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, #fda4af 26%, #ff2a7a 52%, #b91c1c 80%, transparent 100%);
-  box-shadow: 0 0 36px #ff2a7a, 0 0 60px rgba(239, 68, 68, 0.95);
-  transform: translate(-50%, -50%) scale(0.2);
+  width: 34px;
+  height: 34px;
+  border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%;
+  background: radial-gradient(circle, rgba(255, 228, 230, 0.95) 0%, rgba(255, 42, 122, 0.85) 36%, rgba(185, 28, 28, 0.45) 68%, transparent 100%);
+  filter: blur(7px);
+  transform: translate(-50%, -50%) scale(0.25);
   animation: azVfxRedPop 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes azVfxRedPop {
   0% {
-    transform: translate(-50%, -50%) scale(0.2);
-    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.95;
   }
-  35% {
-    transform: translate(-50%, -50%) scale(3.2);
-    opacity: 1;
+  38% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0.88;
   }
   100% {
-    transform: translate(-50%, -50%) scale(4.8);
+    transform: translate(-50%, -50%) scale(4.0);
     opacity: 0;
   }
 }
 
-/* Nuvens densas de Fumaça Vermelha do Azarar subindo em espiral */
+/* Nuvens densas e orgânicas de Fumaça Vermelha do Azarar subindo */
 .az-vfx-red-smoke {
   position: fixed;
   border-radius: 42% 58% 46% 54% / 56% 42% 58% 44%;
@@ -14905,7 +14826,7 @@ textarea:focus-visible {
     rgba(185, 28, 28, 0.54) 64%,
     rgba(90, 10, 20, 0) 100%
   );
-  filter: blur(var(--smoke-blur, 9px));
+  filter: blur(var(--smoke-blur, 10px));
   mix-blend-mode: screen;
   opacity: 0;
   will-change: transform, opacity;
@@ -14931,7 +14852,7 @@ textarea:focus-visible {
   }
 }
 
-/* Faíscas rubras & incandescentes disparando com a fumaça */
+/* Faíscas rubras & incandescentes subindo com a fumaça */
 .az-vfx-red-ember {
   position: fixed;
   width: var(--ember-size, 5px);
@@ -14959,10 +14880,10 @@ textarea:focus-visible {
   }
 }
 
-/* 2. Redemoinho Verde Neon Turbo + Abertura Holográfica do Card */
+/* 2. Furacão / Redemoinho Verde Estilo TAZ-MANIA + Abertura do Perfil */
 .az-tri-card.is-vfx-appearing {
   opacity: 0 !important;
-  transform: scale(0.05) rotate(34deg) !important;
+  transform: scale(0.08) scaleX(0.45) !important;
   pointer-events: none !important;
 }
 
@@ -14970,10 +14891,10 @@ textarea:focus-visible {
   position: relative;
   transform-origin: center center;
   will-change: transform, opacity, filter;
-  animation: azCardVortexReveal 620ms cubic-bezier(0.18, 1.38, 0.34, 1) forwards !important;
+  animation: azCardTazReveal 580ms cubic-bezier(0.18, 1.38, 0.34, 1) forwards !important;
 }
 
-/* Brilho especular holográfico atravessando o card ao abrir (efeito carta rara!) */
+/* Brilho especular holográfico atravessando o card ao abrir */
 .az-tri-card.is-vfx-reveal-open::after {
   content: '';
   position: absolute;
@@ -14983,13 +14904,13 @@ textarea:focus-visible {
     transparent 28%,
     rgba(134, 239, 172, 0.65) 46%,
     rgba(255, 255, 255, 0.9) 50%,
-    rgba(56, 189, 248, 0.5) 54%,
+    rgba(56, 189, 248, 0.45) 54%,
     transparent 72%
   );
   transform: translateX(-120%) skewX(-18deg);
   pointer-events: none;
   z-index: 6;
-  animation: azCardHoloSheen 680ms cubic-bezier(0.22, 0.85, 0.32, 1) 80ms forwards;
+  animation: azCardHoloSheen 640ms cubic-bezier(0.22, 0.85, 0.32, 1) 70ms forwards;
 }
 
 @keyframes azCardHoloSheen {
@@ -14997,26 +14918,21 @@ textarea:focus-visible {
   100% { transform: translateX(140%) skewX(-18deg); opacity: 0; }
 }
 
-@keyframes azCardVortexReveal {
+@keyframes azCardTazReveal {
   0% {
     opacity: 0;
-    transform: scale(0.05) rotate(34deg);
-    filter: brightness(2.6) saturate(1.9) drop-shadow(0 0 32px #22c55e);
+    transform: scale(0.12) scaleX(0.45) rotate(-14deg);
+    filter: brightness(2.4) saturate(1.8) drop-shadow(0 0 28px #22c55e);
   }
   38% {
     opacity: 1;
-    transform: scale(1.12) rotate(-4.5deg);
-    filter: brightness(1.5) saturate(1.3) drop-shadow(0 0 26px rgba(34, 197, 94, 0.95));
+    transform: scale(1.1) rotate(3deg);
+    filter: brightness(1.45) saturate(1.25) drop-shadow(0 0 24px rgba(34, 197, 94, 0.92));
   }
-  66% {
+  68% {
     opacity: 1;
-    transform: scale(0.95) rotate(1.8deg);
-    filter: brightness(1.16) drop-shadow(0 0 14px rgba(74, 222, 128, 0.6));
-  }
-  84% {
-    opacity: 1;
-    transform: scale(1.03) rotate(-0.6deg);
-    filter: brightness(1.05);
+    transform: scale(0.96) rotate(-1.2deg);
+    filter: brightness(1.12) drop-shadow(0 0 12px rgba(74, 222, 128, 0.5));
   }
   100% {
     opacity: 1;
@@ -15025,111 +14941,165 @@ textarea:focus-visible {
   }
 }
 
-/* Redemoinho Verde girando com energia plasma multi-camada */
-.az-vfx-green-vortex {
+/* Container do Funil/Furacão Verde estilo Taz-Mania (cônico: largo no topo, fino na ponta inferior) */
+.az-vfx-taz-tornado {
   position: fixed;
-  width: 152px;
-  height: 152px;
-  transform: translate(-50%, -50%) scale(0.15) rotate(0deg);
+  width: 112px;
+  height: 146px;
+  transform: translate(-50%, -50%);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
   will-change: transform, opacity;
-  animation: azVfxGreenVortexSpin 780ms cubic-bezier(0.2, 0.88, 0.3, 1) forwards;
+  animation: azTazFunnelLifecycle 780ms cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
 }
 
-.az-vfx-green-vortex-disc {
-  position: absolute;
-  inset: 8px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(34, 197, 94, 0) 0deg,
-    rgba(74, 222, 128, 0.98) 45deg,
-    rgba(16, 185, 129, 0.3) 85deg,
-    rgba(34, 197, 94, 0) 120deg,
-    rgba(187, 247, 208, 0.98) 170deg,
-    rgba(56, 189, 248, 0.45) 210deg,
-    rgba(34, 197, 94, 0) 245deg,
-    rgba(74, 222, 128, 0.95) 305deg,
-    rgba(34, 197, 94, 0) 360deg
-  );
-  filter: blur(4px);
-  box-shadow: 0 0 38px rgba(34, 197, 94, 0.95), 0 0 64px rgba(74, 222, 128, 0.5);
-}
-
-.az-vfx-green-vortex-svg {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0 12px #22c55e) drop-shadow(0 0 26px #4ade80);
-}
-
-.az-vfx-green-vortex-core {
-  position: absolute;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, #bbf7d0 32%, #22c55e 68%, transparent 100%);
-  box-shadow: 0 0 34px #4ade80, 0 0 56px rgba(34, 197, 94, 0.9);
-  animation: azVfxGreenCorePulse 760ms ease-out forwards;
-}
-
-@keyframes azVfxGreenVortexSpin {
+@keyframes azTazFunnelLifecycle {
   0% {
-    transform: translate(-50%, -50%) scale(0.48) rotate(0deg);
-    opacity: 0.85;
+    transform: translate(-50%, -50%) translateX(-6px) scale(0.45, 0.35) skewX(-10deg);
+    opacity: 0.75;
   }
-  28% {
-    transform: translate(-50%, -50%) scale(1.12) rotate(240deg);
+  18% {
+    transform: translate(-50%, -50%) translateX(8px) scale(1.02, 1.04) skewX(9deg);
     opacity: 1;
   }
-  56% {
-    transform: translate(-50%, -50%) scale(1.32) rotate(500deg);
-    opacity: 0.96;
+  36% {
+    transform: translate(-50%, -50%) translateX(-7px) scale(1.08, 1.06) skewX(-8deg);
+    opacity: 1;
+  }
+  54% {
+    transform: translate(-50%, -50%) translateX(5px) scale(1.15, 1.02) skewX(6deg);
+    opacity: 0.92;
+  }
+  76% {
+    transform: translate(-50%, -50%) translateX(-3px) scale(1.38, 0.95) skewX(-4deg);
+    opacity: 0.45;
   }
   100% {
-    transform: translate(-50%, -50%) scale(1.9) rotate(820deg);
+    transform: translate(-50%, -50%) translateX(0px) scale(1.75, 0.85) skewX(0deg);
     opacity: 0;
   }
 }
 
-@keyframes azVfxGreenCorePulse {
-  0% { transform: scale(0.25); opacity: 0.5; }
-  36% { transform: scale(2.2); opacity: 1; }
-  100% { transform: scale(3.5); opacity: 0; }
+/* Coluna luminosa central nebulosa orgânica do tornado (sem borda geométrica dura) */
+.az-vfx-taz-core-cone {
+  position: absolute;
+  inset: 8px 18px 14px;
+  border-radius: 50% 50% 48% 48% / 26% 26% 74% 74%;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    rgba(134, 239, 172, 0.8) 0%,
+    rgba(34, 197, 94, 0.65) 42%,
+    rgba(16, 185, 129, 0.25) 72%,
+    transparent 100%
+  );
+  filter: blur(14px);
 }
 
-/* Partículas esmeralda + estrelas douradas explodindo na abertura */
-.az-vfx-green-spark {
-  position: fixed;
-  width: var(--sp-size, 6px);
-  height: var(--sp-size, 6px);
+/* Faixas elípticas giratórias empilhadas (efeito redemoinho Taz-Mania!) */
+.az-vfx-taz-band {
+  position: absolute;
+  left: 50%;
+  top: var(--band-y, 50%);
+  width: var(--band-w, 80px);
+  height: var(--band-h, 20px);
   border-radius: 50%;
-  background: #ecfdf5;
-  box-shadow: 0 0 10px #22c55e, 0 0 22px #4ade80;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.18) 0%,
+    rgba(74, 222, 128, 0.96) 26%,
+    rgba(236, 253, 245, 0.98) 52%,
+    rgba(34, 197, 94, 0.92) 76%,
+    rgba(16, 185, 129, 0.16) 100%
+  );
+  filter: blur(var(--band-blur, 2.5px));
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.95), 0 0 32px rgba(74, 222, 128, 0.6);
+  animation: azTazBandWhip var(--band-speed, 165ms) ease-in-out infinite alternate;
+  animation-delay: var(--band-delay, 0ms);
+}
+
+@keyframes azTazBandWhip {
+  0% {
+    transform: translate(-50%, -50%) translateX(calc(var(--band-sway, 8px) * -1)) rotate(-7deg) scaleX(0.92);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate(-50%, -50%) translateX(0px) rotate(1deg) scaleX(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translateX(var(--band-sway, 8px)) rotate(7deg) scaleX(0.94);
+    opacity: 0.82;
+  }
+}
+
+/* Nuvem de poeira/névoa verde girando na base e no topo do tornado */
+.az-vfx-taz-mist {
+  position: fixed;
+  border-radius: 44% 56% 52% 48% / 55% 42% 58% 45%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(134, 239, 172, 0.85) 0%,
+    rgba(34, 197, 94, 0.62) 42%,
+    rgba(16, 185, 129, 0.22) 72%,
+    transparent 100%
+  );
+  filter: blur(10px);
   opacity: 0;
   will-change: transform, opacity;
-  animation: azVfxGreenSparkSwirl 720ms cubic-bezier(0.14, 0.95, 0.28, 1) var(--sp-delay, 0ms) forwards;
+  animation: azTazMistBurst var(--mist-dur, 720ms) cubic-bezier(0.18, 0.78, 0.3, 1) var(--mist-delay, 0ms) forwards;
 }
 
-.az-vfx-green-spark.is-star {
-  background: #fef08a;
-  box-shadow: 0 0 12px #facc15, 0 0 24px #4ade80;
-  border-radius: 2px;
-}
-
-@keyframes azVfxGreenSparkSwirl {
+@keyframes azTazMistBurst {
   0% {
-    transform: translate(-50%, -50%) rotate(var(--sp-ang, 0deg)) translateX(58px) scale(0.25);
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.35);
     opacity: 0;
   }
-  32% {
-    transform: translate(-50%, -50%) rotate(calc(var(--sp-ang, 0deg) + 210deg)) translateX(8px) scale(1.3);
-    opacity: 1;
+  25% {
+    transform: translate(-50%, -50%) translate(calc(var(--mx, 0px) * 0.4), calc(var(--my, 0px) * 0.4)) scale(1.05);
+    opacity: 0.9;
   }
   100% {
-    transform: translate(-50%, -50%) rotate(calc(var(--sp-ang, 0deg) + 390deg)) translateX(var(--sp-out, 78px)) scale(0.1);
+    transform: translate(-50%, -50%) translate(var(--mx, 0px), var(--my, 0px)) scale(1.95);
+    opacity: 0;
+  }
+}
+
+/* Faíscas/poeira esmeralda chicoteando ao redor do furacão Taz-Mania */
+.az-vfx-taz-spark {
+  position: fixed;
+  width: var(--sp-size, 5px);
+  height: var(--sp-size, 5px);
+  border-radius: 50%;
+  background: #ecfdf5;
+  box-shadow: 0 0 10px #22c55e, 0 0 20px #4ade80;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: azTazSparkWhip 680ms cubic-bezier(0.16, 0.9, 0.3, 1) var(--sp-delay, 0ms) forwards;
+}
+
+.az-vfx-taz-spark.is-gold {
+  background: #fef08a;
+  box-shadow: 0 0 12px #facc15, 0 0 22px #4ade80;
+}
+
+@keyframes azTazSparkWhip {
+  0% {
+    transform: translate(-50%, -50%) translate(var(--sx0, -28px), var(--sy0, 42px)) scale(0.4);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(-50%, -50%) translate(var(--sx1, 34px), var(--sy1, 6px)) scale(1.25);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(-50%, -50%) translate(var(--sx2, -38px), var(--sy2, -34px)) scale(0.95);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--sx3, 52px), var(--sy3, -64px)) scale(0.1);
     opacity: 0;
   }
 }

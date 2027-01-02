@@ -4211,15 +4211,7 @@
   function spawnRedSmokeBurst(cx, cy) {
     const stage = getVfxStage();
 
-    // Onda de choque rubra expandindo rápido
-    const wave = document.createElement('div');
-    wave.className = 'az-vfx-shockwave';
-    wave.style.left = `${cx}px`;
-    wave.style.top = `${cy}px`;
-    stage.appendChild(wave);
-    setTimeout(() => wave.remove(), 500);
-
-    // Flash central rubro
+    // Brilho difuso orgânico no núcleo (sem anel/círculo geométrico duro)
     const pop = document.createElement('div');
     pop.className = 'az-vfx-suck-pop';
     pop.style.left = `${cx}px`;
@@ -4295,41 +4287,19 @@
     playSuckAndRedSmokeSound();
     if (navigator.vibrate) navigator.vibrate([15, 25, 32]);
 
-    // 1) Card encolhe sendo sugado + 2 anéis implosivos + 8 linhas de sucção convergindo
+    // 1) Card encolhe sendo sugado diretamente (limpo, sem círculo nem hastes!)
     cardEl.classList.add('is-vfx-sucking');
-    const stage = getVfxStage();
 
-    [0, 55].forEach((delay, idx) => {
-      const ring = document.createElement('div');
-      ring.className = idx === 1 ? 'az-vfx-suck-ring is-inner' : 'az-vfx-suck-ring';
-      ring.style.left = `${cx}px`;
-      ring.style.top = `${cy}px`;
-      ring.style.setProperty('--ring-delay', `${delay}ms`);
-      stage.appendChild(ring);
-      setTimeout(() => ring.remove(), 420 + delay);
-    });
-
-    for (let i = 0; i < 8; i++) {
-      const streak = document.createElement('div');
-      streak.className = 'az-vfx-suck-streak';
-      streak.style.left = `${cx}px`;
-      streak.style.top = `${cy}px`;
-      streak.style.setProperty('--st-ang', `${i * 45}deg`);
-      streak.style.setProperty('--st-delay', `${(i % 3) * 26}ms`);
-      stage.appendChild(streak);
-      setTimeout(() => streak.remove(), 360);
-    }
-
-    // 2) No clímax do "POP-TSHHH!": impacto tátil na coluna + onda de choque + fumaça vermelha densa
+    // 2) No clímax do "POP-TSHHH!": impacto tátil na coluna + fumaça vermelha densa subindo
     setTimeout(() => {
       triggerColumnKick(cardEl);
       spawnRedSmokeBurst(cx, cy);
-    }, 255);
+    }, 250);
 
     // 3) Remove o card do estado após a sucção finalizar
     setTimeout(() => {
       if (typeof onComplete === 'function') onComplete();
-    }, 385);
+    }, 375);
   }
 
   function playProfileAppearVfx(cardEl, delayMs = 0, options = {}) {
@@ -4356,55 +4326,88 @@
       if (navigator.vibrate) navigator.vibrate(isJackpot ? [18, 22, 35, 25, 40] : [16, 22, 28]);
 
       const stage = getVfxStage();
-      const vortex = document.createElement('div');
-      vortex.className = 'az-vfx-green-vortex';
-      vortex.style.left = `${cx}px`;
-      vortex.style.top = `${cy}px`;
-      vortex.innerHTML = `
-        <div class="az-vfx-green-vortex-disc"></div>
-        <svg class="az-vfx-green-vortex-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M60 60 C60 32, 90 20, 106 42 C118 58, 110 86, 86 98" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
-          <path d="M60 60 C86 74, 84 104, 56 108 C34 112, 14 96, 14 70" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
-          <path d="M60 60 C34 46, 32 18, 58 12 C80 6, 102 20, 106 42" stroke="#bbf7d0" stroke-width="4" stroke-linecap="round"/>
-          <path d="M60 60 C46 72, 28 70, 22 52 C16 34, 32 16, 52 16" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
-        </svg>
-        <div class="az-vfx-green-vortex-core"></div>
-      `;
-      stage.appendChild(vortex);
-      setTimeout(() => vortex.remove(), 820);
 
-      // 18 partículas esmeralda + estrelas douradas girando e explodindo
+      // Furacão / Redemoinho Verde Estilo Taz-Mania (funil cônico com 7 faixas nebulosas girando rápido!)
+      const tornado = document.createElement('div');
+      tornado.className = 'az-vfx-taz-tornado';
+      tornado.style.left = `${cx}px`;
+      tornado.style.top = `${cy}px`;
+
+      const bandSpecs = [
+        { y: '10%', w: 108, h: 24, sway: 11, speed: 135, delay: 0,   blur: 4 },
+        { y: '23%', w: 94,  h: 22, sway: 10, speed: 145, delay: 30,  blur: 3.5 },
+        { y: '37%', w: 78,  h: 20, sway: 9,  speed: 130, delay: 55,  blur: 3 },
+        { y: '51%', w: 64,  h: 18, sway: 8,  speed: 140, delay: 20,  blur: 3 },
+        { y: '65%', w: 48,  h: 15, sway: 7,  speed: 125, delay: 45,  blur: 2.5 },
+        { y: '78%', w: 34,  h: 12, sway: 6,  speed: 120, delay: 15,  blur: 2.2 },
+        { y: '90%', w: 20,  h: 9,  sway: 5,  speed: 115, delay: 35,  blur: 2 }
+      ];
+
+      tornado.innerHTML = `
+        <div class="az-vfx-taz-core-cone"></div>
+        ${bandSpecs.map(b => `
+          <div class="az-vfx-taz-band" style="--band-y:${b.y}; --band-w:${b.w}px; --band-h:${b.h}px; --band-sway:${b.sway}px; --band-speed:${b.speed}ms; --band-delay:${b.delay}ms; --band-blur:${b.blur}px;"></div>
+        `).join('')}
+      `;
+      stage.appendChild(tornado);
+      setTimeout(() => tornado.remove(), 820);
+
+      // Névoa verde girando na base e no topo do furacão Taz-Mania
+      const mistConfigs = [
+        { size: 54, ox: -14, oy: 48,  mx: -44, my: 18,  delay: 20,  dur: 680 },
+        { size: 56, ox: 14,  oy: 48,  mx: 46,  my: 16,  delay: 35,  dur: 700 },
+        { size: 68, ox: -18, oy: -42, mx: -48, my: -32, delay: 60,  dur: 740 },
+        { size: 68, ox: 18,  oy: -42, mx: 50,  my: -30, delay: 75,  dur: 740 },
+        { size: 60, ox: 0,   oy: 0,   mx: 0,   my: -20, delay: 180, dur: 620 }
+      ];
+      mistConfigs.forEach((m) => {
+        const mist = document.createElement('div');
+        mist.className = 'az-vfx-taz-mist';
+        mist.style.left = `${cx + m.ox}px`;
+        mist.style.top = `${cy + m.oy}px`;
+        mist.style.width = `${m.size}px`;
+        mist.style.height = `${m.size}px`;
+        mist.style.setProperty('--mx', `${m.mx}px`);
+        mist.style.setProperty('--my', `${m.my}px`);
+        mist.style.setProperty('--mist-delay', `${m.delay}ms`);
+        mist.style.setProperty('--mist-dur', `${m.dur}ms`);
+        stage.appendChild(mist);
+        setTimeout(() => mist.remove(), m.dur + m.delay + 80);
+      });
+
+      // 18 faíscas/poeira esmeralda (e douradas no Brinde Mútuo) chicoteando no funil
       for (let i = 0; i < 18; i++) {
         const sp = document.createElement('div');
-        const isStar = isJackpot ? (i % 2 === 0) : (i % 4 === 0);
-        sp.className = isStar ? 'az-vfx-green-spark is-star' : 'az-vfx-green-spark';
+        const dir = i % 2 === 0 ? 1 : -1;
+        const isGold = isJackpot ? (i % 2 === 0) : (i % 5 === 0);
+        sp.className = isGold ? 'az-vfx-taz-spark is-gold' : 'az-vfx-taz-spark';
         sp.style.left = `${cx}px`;
         sp.style.top = `${cy}px`;
-        sp.style.setProperty('--sp-ang', `${i * 20}deg`);
-        sp.style.setProperty('--sp-delay', `${(i % 4) * 24}ms`);
-        sp.style.setProperty('--sp-size', `${4 + (i % 3) * 2.5}px`);
-        sp.style.setProperty('--sp-out', `${66 + (i % 4) * 14}px`);
+        const spread = 24 + (i % 5) * 9;
+        sp.style.setProperty('--sx0', `${(-dir * spread * 0.6).toFixed(0)}px`);
+        sp.style.setProperty('--sy0', `${(48 - (i % 4) * 10).toFixed(0)}px`);
+        sp.style.setProperty('--sx1', `${(dir * spread).toFixed(0)}px`);
+        sp.style.setProperty('--sy1', `${(10 - (i % 3) * 12).toFixed(0)}px`);
+        sp.style.setProperty('--sx2', `${(-dir * (spread + 12)).toFixed(0)}px`);
+        sp.style.setProperty('--sy2', `${(-26 - (i % 4) * 10).toFixed(0)}px`);
+        sp.style.setProperty('--sx3', `${(dir * (spread + 26)).toFixed(0)}px`);
+        sp.style.setProperty('--sy3', `${(-58 - (i % 3) * 14).toFixed(0)}px`);
+        sp.style.setProperty('--sp-delay', `${(i % 6) * 26}ms`);
+        sp.style.setProperty('--sp-size', `${3.5 + (i % 3) * 2}px`);
         stage.appendChild(sp);
-        setTimeout(() => sp.remove(), 820);
+        setTimeout(() => sp.remove(), 840);
       }
 
-      // No clímax do redemoinho verde: onda de choque + micro-kick + abertura holográfica do card!
+      // Quando o furacão Taz-Mania atinge o pico: abre o card com brilho holográfico + bounce!
       setTimeout(() => {
         if (!document.body.contains(cardEl)) return;
-        const wave = document.createElement('div');
-        wave.className = isJackpot ? 'az-vfx-shockwave is-gold' : 'az-vfx-shockwave is-green';
-        wave.style.left = `${cx}px`;
-        wave.style.top = `${cy}px`;
-        stage.appendChild(wave);
-        setTimeout(() => wave.remove(), 500);
-
         triggerColumnKick(cardEl);
         cardEl.classList.remove('is-vfx-appearing');
         cardEl.classList.add('is-vfx-reveal-open');
         setTimeout(() => {
           cardEl.classList.remove('is-vfx-reveal-open');
-        }, 760);
-      }, 240);
+        }, 720);
+      }, 260);
     }, delayMs);
   }
 
@@ -4530,7 +4533,9 @@
     const cardEl = document.getElementById(`discCard_${uid}`);
     if (cardEl) {
       animatingCardIds.add(`disc_${uid}`);
-      playProfileDisappearVfx(cardEl, finalize);
+      if (navigator.vibrate) navigator.vibrate(20);
+      cardEl.classList.add('is-vfx-brinde-sent');
+      setTimeout(finalize, 270);
     } else {
       finalize();
     }
