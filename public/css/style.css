@@ -14033,10 +14033,68 @@ textarea:focus-visible {
    FIXAR RAIO DE ALCANCE (QUADRADO BRANCO) + COR AZARAR + SPLIT 2 COLUNAS (4 PERFIS + TOUCH SCROLL)
    ========================================================================== */
 .az-radius-fix-header {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   flex-wrap: nowrap;
-  gap: 6px;
+  gap: 5px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.az-radius-fix-group {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.az-range-white-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.4px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.az-range-word {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.az-range-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 1px 5px;
+  font-size: 9px;
+  font-weight: 900;
+  cursor: pointer;
+  outline: none;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.az-range-select:focus {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.az-range-select option {
+  background: #0b1022;
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .az-fix-radius-btn {
@@ -14090,15 +14148,14 @@ textarea:focus-visible {
   }
 }
 
-/* Switch com exatamente as cores da barra de completude do Azarar (#ff2a7a -> #8b5cf6 -> #38bdf8 -> #22c55e) */
-.az-brand-gradient-badge,
+/* Haste VERDE pura + Balão da quilometragem na cor AZARAR (sem misturar as duas) */
 .az-plan-slider-tooltip,
 .az-plan-slider-tooltip.is-locked {
-  background: linear-gradient(90deg, #ff2a7a 0%, #8b5cf6 36%, #38bdf8 70%, #22c55e 100%) !important;
+  background: linear-gradient(135deg, #f43f5e 0%, #ec4899 48%, #8b5cf6 100%) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  box-shadow: 0 2px 12px rgba(139, 92, 246, 0.55), 0 0 8px rgba(34, 197, 94, 0.35) !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 2px 12px rgba(236, 72, 153, 0.65) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .az-plan-range-input {
@@ -14108,10 +14165,8 @@ textarea:focus-visible {
   background-repeat: no-repeat !important;
   background-image: linear-gradient(
     to right,
-    #ff2a7a 0%,
-    #8b5cf6 calc(var(--plan-pct, 20%) * 0.34),
-    #38bdf8 calc(var(--plan-pct, 20%) * 0.68),
-    #22c55e var(--plan-pct, 20%),
+    #22c55e 0%,
+    #10b981 var(--plan-pct, 20%),
     rgba(255, 255, 255, 0.14) var(--plan-pct, 20%),
     rgba(255, 255, 255, 0.14) 100%
   ) !important;
@@ -14120,14 +14175,14 @@ textarea:focus-visible {
 .az-plan-range-input::-webkit-slider-thumb {
   background: #ffffff !important;
   border-color: #22c55e !important;
-  box-shadow: 0 0 14px rgba(34, 197, 94, 0.85), 0 0 6px rgba(56, 189, 248, 0.65) !important;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.9), 0 0 6px rgba(74, 222, 128, 0.7) !important;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .az-plan-range-input::-moz-range-thumb {
   background: #ffffff !important;
   border-color: #22c55e !important;
-  box-shadow: 0 0 14px rgba(34, 197, 94, 0.85), 0 0 6px rgba(56, 189, 248, 0.65) !important;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.9), 0 0 6px rgba(74, 222, 128, 0.7) !important;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -14478,6 +14533,11 @@ textarea:focus-visible {
   min-width: 0;
 }
 
+.az-tri-col-brindar .az-tri-head-label {
+  font-size: 6.7px;
+  gap: 2px;
+}
+
 .az-tri-col-mutuo .az-tri-head-label {
   font-size: 6.7px;
   letter-spacing: 0;
@@ -14504,8 +14564,8 @@ textarea:focus-visible {
 }
 
 .az-tri-scroll-list {
-  height: 500px;
-  max-height: 500px;
+  height: 472px;
+  max-height: 472px;
   gap: 8px;
   padding-right: 1px;
 }
@@ -14637,40 +14697,57 @@ textarea:focus-visible {
   gap: 3px;
   width: 100%;
   border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 5px 2px;
-  font-size: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 3px solid rgba(2, 6, 23, 0.62);
+  padding: 7px 2px 6px;
+  font-size: 9.8px;
   font-weight: 900;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
   cursor: pointer;
-  transition: filter 0.15s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.08s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.08s ease, border-bottom-width 0.08s ease, filter 0.12s ease;
 }
 
 .az-tri-action-btn:hover {
-  filter: brightness(1.18);
+  filter: brightness(1.16);
+}
+
+.az-tri-action-btn:active,
+.az-tri-action-btn.is-pressed {
+  transform: translateY(3px) scale(0.97) !important;
+  border-bottom-width: 0px !important;
+  box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.72) !important;
+  filter: brightness(0.92) !important;
 }
 
 .az-tri-action-btn.is-blue {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.36), rgba(37, 99, 235, 0.45));
-  border-top-color: #38bdf8;
-  color: #e0f2fe;
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.52), rgba(37, 99, 235, 0.66));
+  border-top-color: #7dd3fc;
+  border-bottom-color: #1e3a8a;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .az-tri-action-btn.is-red {
-  background: linear-gradient(135deg, rgba(244, 63, 94, 0.38), rgba(225, 29, 72, 0.48));
-  border-top-color: #fb7185;
-  color: #ffe4e6;
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.54), rgba(225, 29, 72, 0.68));
+  border-top-color: #fda4af;
+  border-bottom-color: #881337;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .az-tri-action-btn.is-green {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.36), rgba(16, 185, 129, 0.48));
-  border-top-color: #22c55e;
-  color: #dcfce7;
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.5), rgba(16, 185, 129, 0.66));
+  border-top-color: #86efac;
+  border-bottom-color: #064e3b;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 @media (min-width: 520px) {
   .az-tri-head-label,
+  .az-tri-col-brindar .az-tri-head-label,
   .az-tri-col-mutuo .az-tri-head-label {
     font-size: 8.2px;
     gap: 3.5px;
@@ -14678,8 +14755,8 @@ textarea:focus-visible {
   }
 
   .az-tri-scroll-list {
-    height: 452px;
-    max-height: 452px;
+    height: 426px;
+    max-height: 426px;
   }
 }
 
@@ -15101,5 +15178,110 @@ textarea:focus-visible {
   100% {
     transform: translate(-50%, -50%) translate(var(--sx3, 52px), var(--sy3, -64px)) scale(0.1);
     opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   FUMAÇAS POR COR DE COLUNA (AZUL | VERMELHA | VERDE) + RADAR DE CONEXÕES AMPLIADO
+   ========================================================================== */
+.az-vfx-suck-pop.is-blue {
+  background: radial-gradient(circle, rgba(224, 242, 254, 0.95) 0%, rgba(56, 189, 248, 0.88) 38%, rgba(2, 132, 199, 0.45) 70%, transparent 100%);
+}
+
+.az-vfx-red-smoke.is-blue {
+  background: radial-gradient(
+    circle at 42% 45%,
+    rgba(125, 211, 252, 0.94) 0%,
+    rgba(14, 165, 233, 0.82) 36%,
+    rgba(3, 105, 161, 0.54) 66%,
+    rgba(12, 74, 110, 0) 100%
+  );
+}
+
+.az-vfx-red-ember.is-blue {
+  background: #e0f2fe;
+  box-shadow: 0 0 8px #38bdf8, 0 0 18px #0284c7, 0 0 26px #38bdf8;
+}
+
+.az-vfx-suck-pop.is-green {
+  background: radial-gradient(circle, rgba(236, 253, 245, 0.95) 0%, rgba(74, 222, 128, 0.88) 38%, rgba(21, 128, 61, 0.48) 70%, transparent 100%);
+}
+
+.az-vfx-red-smoke.is-green {
+  background: radial-gradient(
+    circle at 42% 45%,
+    rgba(134, 239, 172, 0.94) 0%,
+    rgba(34, 197, 94, 0.82) 36%,
+    rgba(21, 128, 61, 0.54) 66%,
+    rgba(6, 78, 59, 0) 100%
+  );
+}
+
+.az-vfx-red-ember.is-green {
+  background: #dcfce7;
+  box-shadow: 0 0 8px #22c55e, 0 0 18px #16a34a, 0 0 26px #4ade80;
+}
+
+/* Radar de Conexões mais alto, maior e com contador de pessoas ao alcance */
+.az-radar-card {
+  padding: 5px 6px 8px !important;
+}
+
+.az-radar-top-header {
+  margin-bottom: 3px !important;
+  gap: 4px !important;
+}
+
+.az-radar-reach-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 6px;
+  margin: 0 0 6px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #86efac;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.15px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.az-radar-reach-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  flex-shrink: 0;
+}
+
+.az-radar-scope-lg {
+  padding: 4px 0 6px !important;
+}
+
+.az-radar-scope-lg .az-radar-scope-circle {
+  width: min(100%, 144px) !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.28), inset 0 0 22px rgba(56, 189, 248, 0.16);
+}
+
+@media (min-width: 520px) {
+  .az-radar-scope-lg .az-radar-scope-circle {
+    width: min(100%, 176px) !important;
+  }
+
+  .az-radar-reach-banner {
+    font-size: 10.5px;
+  }
+
+  .az-tri-action-btn {
+    font-size: 10.5px;
+    padding: 7.5px 3px 6.5px;
   }
 }

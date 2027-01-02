@@ -478,21 +478,26 @@
 
                   <!-- 2. RADAR DE CONEXÕES CARD -->
                   <div class="az-card az-radar-card">
-                    <div class="az-card-header">
+                    <div class="az-card-header az-radar-top-header">
                       <div class="az-card-title-group">
                         <span class="az-card-icon-spin">🔮</span>
                         <h4 class="az-card-title-text">RADAR DE CONEXÕES</h4>
                       </div>
-                      <div style="display: flex; align-items: center; gap: 5px;">
+                      <div style="display: flex; align-items: center; gap: 4px;">
                         <button type="button" class="az-gps-recalibrate-btn" id="btnGpsRecalibrate" onclick="window.azararApp.recalibrateGPS()" title="Recalibrar GPS em tempo real">
                           <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="7"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg>
                         </button>
-                        <span class="az-radius-pill-badge" id="lblRadarRadiusPill" onclick="window.azararApp.openVipPlansModal()" title="Ajustar Raio">RAIO: 2 KM</span>
+                        <span class="az-radius-pill-badge" id="lblRadarRadiusPill" onclick="window.azararApp.openVipPlansModal()" title="Ajustar Raio">RAIO: 5 KM</span>
                       </div>
                     </div>
 
-                    <!-- RADAR SCOPE -->
-                    <div class="az-radar-scope-wrapper">
+                    <div class="az-radar-reach-banner" id="lblRadarReachCount">
+                      <span class="az-radar-reach-dot"></span>
+                      <span id="lblRadarReachText">20 pessoas ao seu alcance</span>
+                    </div>
+
+                    <!-- RADAR SCOPE (AMPLIADO) -->
+                    <div class="az-radar-scope-wrapper az-radar-scope-lg">
                       <div class="az-radar-scope-circle">
                         <div class="az-radar-cross-h"></div>
                         <div class="az-radar-cross-v"></div>
@@ -845,17 +850,43 @@
               <!-- ================= RIGHT COLUMN ================= -->
               <div class="az-col-right">
 
-                <!-- 0. RAIO DE ALCANCE POR PLANO (FIXAR MANUAL + COR AZARAR + 5 FAIXAS) -->
+                <!-- 0. RAIO DE ALCANCE POR PLANO (FIXAR + FAIXA BRANCA DE/A + HASTE VERDE + BALÃO AZARAR) -->
                 <div class="az-card az-plan-radius-card">
                   <div class="az-card-header az-radius-fix-header">
-                    <button type="button" class="az-fix-radius-btn" id="btnFixRadius" onclick="window.azararApp.toggleFixRadius()" aria-pressed="false" title="Fixar manualmente o raio de alcance atual">
-                      <span class="az-fix-square" id="fixRadiusSquare" aria-hidden="true"></span>
-                      <span class="az-fix-label">Fixar raio de alcance</span>
-                    </button>
-                    <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-                      <span class="az-plan-live-badge az-brand-gradient-badge" id="lblPlanLiveDistance">5 km</span>
-                      <span class="az-online-scope-badge" onclick="window.azararApp.openVipPlansModal()" style="cursor:pointer; white-space:nowrap;">Planos ▾</span>
+                    <div class="az-radius-fix-group">
+                      <button type="button" class="az-fix-radius-btn" id="btnFixRadius" onclick="window.azararApp.toggleFixRadius()" aria-pressed="false" title="Fixar manualmente o raio de alcance atual">
+                        <span class="az-fix-square" id="fixRadiusSquare" aria-hidden="true"></span>
+                        <span class="az-fix-label">Fixar raio de alcance</span>
+                      </button>
+                      <div class="az-range-white-pill" id="radiusRangeIntervalBox" title="Defina a faixa mínima e máxima de distância">
+                        <span class="az-range-word">De</span>
+                        <select id="selRadiusMin" class="az-range-select" aria-label="Distância mínima" onchange="window.azararApp.onRadiusMinChange(this.value)">
+                          <option value="0" selected>0 m</option>
+                          <option value="500">500 m</option>
+                          <option value="1000">1 km</option>
+                          <option value="2000">2 km</option>
+                          <option value="5000">5 km</option>
+                          <option value="20000">20 km</option>
+                          <option value="50000">50 km</option>
+                          <option value="100000">100 km</option>
+                          <option value="500000">500 km</option>
+                        </select>
+                        <span class="az-range-word">a</span>
+                        <select id="selRadiusMax" class="az-range-select" aria-label="Distância máxima" onchange="window.azararApp.onRadiusMaxChange(this.value)">
+                          <option value="500">500 m</option>
+                          <option value="1000">1 km</option>
+                          <option value="2000">2 km</option>
+                          <option value="5000" selected>5 km</option>
+                          <option value="20000">20 km</option>
+                          <option value="50000">50 km</option>
+                          <option value="100000">100 km</option>
+                          <option value="500000">500 km</option>
+                          <option value="1000000">1000 km</option>
+                        </select>
+                      </div>
+                      <span id="lblPlanLiveDistance" style="display:none;">5 km</span>
                     </div>
+                    <span class="az-online-scope-badge" onclick="window.azararApp.openVipPlansModal()" style="cursor:pointer; white-space:nowrap; flex-shrink:0;">Planos ▾</span>
                   </div>
 
                   <div class="az-plan-slider-wrap" id="planRadiusBar">
@@ -911,16 +942,18 @@
                 <!-- 0B. PAINEL 3 COLUNAS: BRINDAR (AZUL) | BRINDADO (VERMELHO) | BRINDE MÚTUO (VERDE) -->
                 <div class="az-card az-split-brindes-board az-tri-board" id="discoverySection">
                   <div class="az-tri-brindes-grid">
-                    <!-- COLUNA 1: BRINDAR (AZUL + 1 TAÇA AZUL) -->
+                    <!-- COLUNA 1: BRINDES (AZUL + TAÇA ARRIADA PARA A DIREITA) -->
                     <div class="az-tri-col az-tri-col-brindar">
                       <div class="az-tri-col-header">
                         <div class="az-tri-head-label is-blue">
-                          <svg class="az-tri-head-svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M8 2h8l-1 8a3 3 0 0 1-3 2.7A3 3 0 0 1 9 10L8 2z"></path>
-                            <line x1="12" y1="12.7" x2="12" y2="20"></line>
-                            <line x1="8.5" y1="20" x2="15.5" y2="20"></line>
+                          <svg class="az-tri-head-svg az-tri-head-svg-tilted-right" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <g transform="rotate(20 12 12)">
+                              <path d="M8 2h8l-1 8a3 3 0 0 1-3 2.7A3 3 0 0 1 9 10L8 2z"></path>
+                              <line x1="12" y1="12.7" x2="12" y2="20"></line>
+                              <line x1="8.5" y1="20" x2="15.5" y2="20"></line>
+                            </g>
                           </svg>
-                          <span>BRINDAR</span>
+                          <span>BRINDES</span>
                         </div>
                         <div class="az-split-mini-actions">
                           <button type="button" class="az-split-micro-btn is-rewind" id="btnUndoDismiss" onclick="window.azararApp.undoLastDismiss()" title="Desfazer última remoção" style="display:none;">↩</button>
@@ -930,7 +963,7 @@
                       <div class="az-split-scroll-list az-tri-scroll-list" id="discoveryProfilesGrid"></div>
                     </div>
 
-                    <!-- COLUNA 2: BRINDADO (VERMELHO + 1 TAÇA VERMELHA) -->
+                    <!-- COLUNA 2: RECEBIDOS (VERMELHO + 1 TAÇA VERMELHA) -->
                     <div class="az-tri-col az-tri-col-brindado">
                       <div class="az-tri-col-header">
                         <div class="az-tri-head-label is-red">
@@ -939,7 +972,7 @@
                             <line x1="12" y1="12.7" x2="12" y2="20"></line>
                             <line x1="8.5" y1="20" x2="15.5" y2="20"></line>
                           </svg>
-                          <span>BRINDADO</span>
+                          <span>RECEBIDOS</span>
                         </div>
                       </div>
                       <div class="az-split-scroll-list az-tri-scroll-list" id="homeReceivedBrindesList"></div>

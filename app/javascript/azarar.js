@@ -1512,6 +1512,104 @@
     }
   }
 
+  let minRadiusMeters = 0;
+  try {
+    minRadiusMeters = Math.max(0, parseInt(localStorage.getItem('azarar_radius_min') || '0', 10) || 0);
+  } catch (e) {}
+
+  function formatRangeText(minM, maxM) {
+    const minStr = minM <= 0 ? '0 m' : formatRadiusLabel(minM);
+    const maxStr = formatRadiusLabel(maxM);
+    return `${minStr} a ${maxStr}`;
+  }
+
+  function syncRadiusRangeSelects() {
+    const selMin = document.getElementById('selRadiusMin');
+    const selMax = document.getElementById('selRadiusMax');
+    const maxAllowed = PLAN_LIMITS[currentVipPlan] || 5000;
+
+    if (minRadiusMeters >= currentRadius) {
+      minRadiusMeters = 0;
+    }
+
+    const pickNearestOption = (sel, targetVal) => {
+      if (!sel) return;
+      const opts = Array.from(sel.options);
+      let best = opts[0];
+      let bestDiff = Infinity;
+      opts.forEach((opt) => {
+        const v = parseInt(opt.value, 10) || 0;
+        const locked = v > maxAllowed;
+        const baseLabel = opt.getAttribute('data-base-label') || opt.textContent.replace(/^🔒\s*/, '');
+        opt.setAttribute('data-base-label', baseLabel);
+        opt.textContent = locked ? `🔒 ${baseLabel}` : baseLabel;
+        const d = Math.abs(v - targetVal);
+        if (!locked && d < bestDiff) {
+          bestDiff = d;
+          best = opt;
+        }
+      });
+      if (best) sel.value = best.value;
+    };
+
+    pickNearestOption(selMin, minRadiusMeters);
+    pickNearestOption(selMax, currentRadius);
+
+    const radarPill = document.getElementById('lblRadarRadiusPill');
+    if (radarPill) {
+      radarPill.textContent = minRadiusMeters > 0
+        ? `${formatRadiusLabel(minRadiusMeters).toUpperCase()} – ${formatRadiusLabel(currentRadius).toUpperCase()}`
+        : `RAIO: ${formatRadiusLabel(currentRadius).toUpperCase()}`;
+    }
+  }
+
+  function onRadiusMinChange(val) {
+    const requestedMin = Math.max(0, parseInt(val, 10) || 0);
+    const maxAllowed = PLAN_LIMITS[currentVipPlan] || 5000;
+    if (requestedMin >= maxAllowed) {
+      triggerLockFeedback(requestedMin);
+      syncRadiusRangeSelects();
+      return;
+    }
+    minRadiusMeters = requestedMin;
+    if (currentRadius <= minRadiusMeters) {
+      const nextStep = [500, 1000, 2000, 5000, 20000, 50000, 100000, 500000, 1000000].find(v => v > minRadiusMeters && v <= maxAllowed) || maxAllowed;
+      currentRadius = nextStep;
+    }
+    try { localStorage.setItem('azarar_radius_min', String(minRadiusMeters)); } catch (e) {}
+    updatePlanSliderVisual(currentRadius, false);
+    renderRadarUsers();
+    renderDiscoveryProfiles();
+    showToast(`🎯 Faixa definida: de ${formatRangeText(minRadiusMeters, currentRadius)}`);
+  }
+
+  function onRadiusMaxChange(val) {
+    const requestedMax = Math.max(500, parseInt(val, 10) || 5000);
+    const maxAllowed = PLAN_LIMITS[currentVipPlan] || 5000;
+    if (requestedMax > maxAllowed) {
+      triggerLockFeedback(requestedMax);
+      syncRadiusRangeSelects();
+      return;
+    }
+    if (minRadiusMeters >= requestedMax) {
+      minRadiusMeters = 0;
+      try { localStorage.setItem('azarar_radius_min', '0'); } catch (e) {}
+    }
+    setRadarRadius(requestedMax);
+    renderPlanRadiusBar();
+    showToast(`🎯 Faixa definida: de ${formatRangeText(minRadiusMeters, requestedMax)}`);
+  }
+
+  function updateRadarReachCount(count) {
+    const txtEl = document.getElementById('lblRadarReachText');
+    if (!txtEl) return;
+    const n = Math.max(0, parseInt(count, 10) || 0);
+    const formatted = n.toLocaleString('pt-BR');
+    txtEl.textContent = n === 1
+      ? '1 pessoa ao seu alcance'
+      : `${formatted} pessoas ao seu alcance`;
+  }
+
   function toggleFixRadius() {
     isRadiusFixed = !isRadiusFixed;
     try {
@@ -1520,7 +1618,7 @@
     updateFixRadiusUI();
     if (navigator.vibrate) navigator.vibrate(15);
     showToast(isRadiusFixed
-      ? `📌 Raio fixado manualmente em ${formatRadiusLabel(currentRadius)}`
+      ? `📌 Raio fixado manualmente em ${formatRangeText(minRadiusMeters, currentRadius)}`
       : '🔓 Raio destravado para ajuste livre'
     );
   }
@@ -1548,6 +1646,7 @@
       tooltip.style.left = `${pct.toFixed(1)}%`;
       tooltip.classList.toggle('is-locked', isBlockedAttempt);
     }
+    syncRadiusRangeSelects();
     updateFixRadiusUI();
   }
 
@@ -3850,7 +3949,8 @@
       .filter(u => {
         const uid = String(u.id);
         const dist = u.distance_meters || u.distance || 0;
-        return dist <= currentRadius
+        return dist >= minRadiusMeters
+          && dist <= currentRadius
           && !blockedUserIds.includes(uid)
           && !dismissedProfileIds.includes(uid)
           && !sentBrindesIds.includes(uid)
@@ -3901,7 +4001,7 @@
           <div class="az-tri-info-bar">
             <strong class="az-tri-name">${firstName}, ${u.age || 24}</strong>
           </div>
-          <button type="button" class="az-tri-action-btn is-blue" onclick="event.stopPropagation(); window.azararApp.offerBrindeFromDiscovery('${u.id}')">
+          <button type="button" class="az-tri-action-btn is-blue" onclick="event.stopPropagation(); window.azararApp.offerBrindeFromDiscovery('${u.id}', this)">
             BRINDAR
           </button>
         </div>
@@ -4208,18 +4308,46 @@
     return stage;
   }
 
-  function spawnRedSmokeBurst(cx, cy) {
+  // Micro som tátil "tic!" ao apertar o botão BRINDAR
+  function playButtonClickTicSound() {
+    const ctx = getAzararAudioCtx();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(1150, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.032);
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.042);
+    } catch (e) {}
+  }
+
+  function animatePress3d(btnEl) {
+    if (!btnEl) return;
+    btnEl.classList.add('is-pressed');
+    playButtonClickTicSound();
+    setTimeout(() => btnEl.classList.remove('is-pressed'), 160);
+  }
+
+  function spawnRedSmokeBurst(cx, cy, color = 'red') {
     const stage = getVfxStage();
+    const colorCls = color === 'blue' ? ' is-blue' : (color === 'green' ? ' is-green' : '');
 
     // Brilho difuso orgânico no núcleo (sem anel/círculo geométrico duro)
     const pop = document.createElement('div');
-    pop.className = 'az-vfx-suck-pop';
+    pop.className = `az-vfx-suck-pop${colorCls}`;
     pop.style.left = `${cx}px`;
     pop.style.top = `${cy}px`;
     stage.appendChild(pop);
     setTimeout(() => pop.remove(), 460);
 
-    // 14 nuvens densas de fumaça vermelha do Azarar subindo em pluma
+    // 14 nuvens densas de fumaça colorida (azul, vermelha ou verde) subindo em pluma
     const puffConfigs = [
       { size: 50, dx: -18, dy: -98,  delay: 0,   dur: 920,  blur: 9 },
       { size: 64, dx: 16,  dy: -124, delay: 20,  dur: 1080, blur: 12 },
@@ -4239,7 +4367,7 @@
 
     puffConfigs.forEach((cfg) => {
       const puff = document.createElement('div');
-      puff.className = 'az-vfx-red-smoke';
+      puff.className = `az-vfx-red-smoke${colorCls}`;
       puff.style.left = `${cx}px`;
       puff.style.top = `${cy}px`;
       puff.style.width = `${cfg.size}px`;
@@ -4253,10 +4381,10 @@
       setTimeout(() => puff.remove(), cfg.dur + cfg.delay + 90);
     });
 
-    // 20 faíscas incandescentes disparando em arco
+    // 20 faíscas coloridas disparando em arco
     for (let i = 0; i < 20; i++) {
       const ember = document.createElement('div');
-      ember.className = 'az-vfx-red-ember';
+      ember.className = `az-vfx-red-ember${colorCls}`;
       const ex = (Math.random() - 0.5) * 105;
       const ey = -(52 + Math.random() * 110);
       const dur = 620 + Math.round(Math.random() * 420);
@@ -4274,26 +4402,30 @@
     }
   }
 
-  function playProfileDisappearVfx(cardEl, onComplete) {
+  function playProfileDisappearVfx(cardEl, onComplete, options = {}) {
     if (!cardEl) {
       if (typeof onComplete === 'function') onComplete();
       return;
     }
 
+    const color = options.color || 'red';
+    const silent = Boolean(options.silent);
     const rect = cardEl.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
 
-    playSuckAndRedSmokeSound();
-    if (navigator.vibrate) navigator.vibrate([15, 25, 32]);
+    if (!silent) {
+      playSuckAndRedSmokeSound();
+      if (navigator.vibrate) navigator.vibrate([15, 25, 32]);
+    }
 
     // 1) Card encolhe sendo sugado diretamente (limpo, sem círculo nem hastes!)
     cardEl.classList.add('is-vfx-sucking');
 
-    // 2) No clímax do "POP-TSHHH!": impacto tátil na coluna + fumaça vermelha densa subindo
+    // 2) Sobe a fumaça na cor da coluna (azul sem som, vermelha ou verde)
     setTimeout(() => {
-      triggerColumnKick(cardEl);
-      spawnRedSmokeBurst(cx, cy);
+      if (!silent) triggerColumnKick(cardEl);
+      spawnRedSmokeBurst(cx, cy, color);
     }, 250);
 
     // 3) Remove o card do estado após a sucção finalizar
@@ -4444,7 +4576,7 @@
           <div class="az-tri-info-bar">
             <strong class="az-tri-name">${firstName}, ${u.age || 24}</strong>
           </div>
-          <button type="button" class="az-tri-action-btn is-red" onclick="event.stopPropagation(); window.azararApp.reciprocateBrinde('${u.id}')">
+          <button type="button" class="az-tri-action-btn is-red" onclick="event.stopPropagation(); window.azararApp.reciprocateBrinde('${u.id}', this)">
             BRINDAR
           </button>
         </div>
@@ -4478,6 +4610,7 @@
           <div class="az-tri-photo-wrap">
             <img src="${u.avatar || '/images/profiles/lara/lara_hero.jpg'}" alt="${firstName}" loading="lazy" />
             <span class="az-tri-online-dot"></span>
+            <button type="button" class="az-tri-dismiss-x" onclick="event.stopPropagation(); window.azararApp.removeMutualBrinde('${u.id}')" title="Remover brinde mútuo" aria-label="Remover">✕</button>
             <span class="az-tri-dist-badge is-green">${dist}</span>
           </div>
           <div class="az-tri-info-bar">
@@ -4494,14 +4627,18 @@
     }).join('');
   }
 
-  function offerBrindeFromDiscovery(userId) {
+  let blueBrindesSentCounter = 0;
+
+  function offerBrindeFromDiscovery(userId, btnEl = null) {
     const uid = String(userId);
     if (animatingCardIds.has(`disc_${uid}`)) return;
     const u = findUserByIdAny(uid);
     const name = (u?.name || 'Usuário').split(' ')[0];
 
+    animatePress3d(btnEl);
+
     if (receivedBrindesIds.includes(uid)) {
-      reciprocateBrinde(uid);
+      reciprocateBrinde(uid, btnEl);
       return;
     }
 
@@ -4519,7 +4656,7 @@
           body: JSON.stringify({ target_user_id: uid })
         }).then(r => r.json()).then(data => {
           if (data && data.mutual) {
-            reciprocateBrinde(uid);
+            promoteSentBrindeToMutual(uid);
           }
         }).catch(() => {});
       }
@@ -4528,14 +4665,28 @@
       renderDiscoveryProfiles();
       renderBrindesColumns();
       renderRadarUsers();
+
+      // Em demonstração local, a cada 2º brinde azul a pessoa retribui após 1,8s
+      // abrindo direto no BRINDE MÚTUO (verde) sem passar por RECEBIDOS!
+      blueBrindesSentCounter += 1;
+      const isLocalDemo = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      if (isLocalDemo && blueBrindesSentCounter % 2 === 0) {
+        setTimeout(() => {
+          if (sentBrindesIds.includes(uid) && !mutualBrindesIds.includes(uid) && !blockedUserIds.includes(uid)) {
+            promoteSentBrindeToMutual(uid);
+          }
+        }, 1800);
+      }
     };
 
     const cardEl = document.getElementById(`discCard_${uid}`);
     if (cardEl) {
       animatingCardIds.add(`disc_${uid}`);
       if (navigator.vibrate) navigator.vibrate(20);
-      cardEl.classList.add('is-vfx-brinde-sent');
-      setTimeout(finalize, 270);
+      setTimeout(() => {
+        cardEl.classList.add('is-vfx-brinde-sent');
+        setTimeout(finalize, 260);
+      }, 110);
     } else {
       finalize();
     }
@@ -4571,7 +4722,8 @@
     const cardEl = document.getElementById(`discCard_${uid}`);
     if (cardEl) {
       animatingCardIds.add(`disc_${uid}`);
-      playProfileDisappearVfx(cardEl, finalize);
+      // X na coluna AZUL: sobe fumaça AZUL sem fazer barulho!
+      playProfileDisappearVfx(cardEl, finalize, { color: 'blue', silent: true });
     } else {
       finalize();
     }
@@ -4658,7 +4810,8 @@
     const cardEl = document.getElementById(`recCard_${uid}`);
     if (cardEl) {
       animatingCardIds.add(`rec_${uid}`);
-      playProfileDisappearVfx(cardEl, finalize);
+      // X na coluna VERMELHA: sobe fumaça VERMELHA com som
+      playProfileDisappearVfx(cardEl, finalize, { color: 'red', silent: false });
     } else {
       finalize();
     }
@@ -4674,16 +4827,19 @@
       animatingCardIds.delete(`mut_${uid}`);
       mutualBrindesIds = mutualBrindesIds.filter(id => id !== uid);
       sentBrindesIds = sentBrindesIds.filter(id => id !== uid);
+      if (!dismissedProfileIds.includes(uid)) {
+        dismissedProfileIds.push(uid);
+      }
       persistBrindesLocalState();
 
       if (isNumericDbId(uid)) {
-        fetch(`/api/v1/brindes/${encodeURIComponent(uid)}`, {
+        fetch(`/api/v1/brindes/${encodeURIComponent(uid)}?dismiss=true`, {
           method: 'DELETE',
           headers: csrfHeaders()
         }).catch(() => {});
       }
 
-      showToast(`Brinde mútuo com ${name} desfeito`);
+      showToast(`✕ ${name} removido dos brindes mútuos`);
       renderBrindesColumns();
       renderDiscoveryProfiles();
       renderRadarUsers();
@@ -4692,7 +4848,8 @@
     const cardEl = document.getElementById(`mutCard_${uid}`);
     if (cardEl) {
       animatingCardIds.add(`mut_${uid}`);
-      playProfileDisappearVfx(cardEl, finalize);
+      // X na coluna VERDE (BRINDE MÚTUO): sobe fumaça VERDE!
+      playProfileDisappearVfx(cardEl, finalize, { color: 'green', silent: false });
     } else {
       finalize();
     }
@@ -4794,9 +4951,37 @@
     restoreDismissedProfiles();
   }
 
+  // Promoção direta do AZUL -> VERDE (BRINDE MÚTUO) sem passar por RECEBIDOS!
+  function promoteSentBrindeToMutual(userId) {
+    const uid = String(userId);
+    if (mutualBrindesIds.includes(uid) || blockedUserIds.includes(uid)) return;
+    receivedBrindesIds = receivedBrindesIds.filter(id => id !== uid);
+    mutualBrindesIds = [uid, ...mutualBrindesIds.filter(id => id !== uid)];
+    if (!sentBrindesIds.includes(uid)) sentBrindesIds.push(uid);
+    persistBrindesLocalState();
+
+    renderBrindesColumns();
+    renderDiscoveryProfiles();
+    renderRadarUsers();
+
+    const mutList = document.getElementById('homeMutualBrindesList');
+    if (mutList) mutList.scrollTop = 0;
+    const newMutCard = document.getElementById(`mutCard_${uid}`);
+    if (newMutCard) playProfileAppearVfx(newMutCard, 20, { jackpot: true });
+
+    const u = findUserByIdAny(uid);
+    showToast(`💞 ${(u?.name || 'Alguém').split(' ')[0]} retribuiu seu brinde! Brinde Mútuo liberado!`);
+  }
+
   function receiveBrindeFromUser(userId) {
     const uid = String(userId);
-    if (mutualBrindesIds.includes(uid) || receivedBrindesIds.includes(uid) || blockedUserIds.includes(uid)) return;
+    if (mutualBrindesIds.includes(uid) || blockedUserIds.includes(uid)) return;
+    // Se você já brindou essa pessoa no azul, pula direto para BRINDE MÚTUO (verde)!
+    if (sentBrindesIds.includes(uid)) {
+      promoteSentBrindeToMutual(uid);
+      return;
+    }
+    if (receivedBrindesIds.includes(uid)) return;
     receivedBrindesIds.unshift(uid);
     persistBrindesLocalState();
     renderBrindesColumns();
@@ -4811,9 +4996,10 @@
     if (u) showToast(`🍷 ${(u.name || 'Alguém').split(' ')[0]} enviou um brinde para você!`);
   }
 
-  function reciprocateBrinde(userId) {
+  function reciprocateBrinde(userId, btnEl = null) {
     const uid = String(userId);
     if (animatingCardIds.has(`recip_${uid}`)) return;
+    animatePress3d(btnEl);
 
     const finalize = () => {
       animatingCardIds.delete(`recip_${uid}`);
@@ -4846,7 +5032,9 @@
     const recCard = document.getElementById(`recCard_${uid}`);
     if (recCard) {
       animatingCardIds.add(`recip_${uid}`);
-      playProfileDisappearVfx(recCard, finalize);
+      setTimeout(() => {
+        playProfileDisappearVfx(recCard, finalize, { color: 'red', silent: false });
+      }, btnEl ? 90 : 0);
     } else {
       finalize();
     }
@@ -4913,11 +5101,13 @@
       ? cachedNearbyUsers
       : Storage.getUsers().filter(u => (!currentUser || u.id !== currentUser.id) && ((u.distance_meters || u.distance || 0) <= currentRadius));
 
-    // Garante ordenação crescente por distância e oculta perfis apagados ou bloqueados
+    // Garante ordenação crescente por distância dentro da faixa [De .. a] e oculta perfis apagados ou bloqueados
     const listToRender = [...rawList]
       .filter(u => {
         const uid = String(u.id);
-        return (u.distance_meters || u.distance || 0) <= currentRadius
+        const dist = u.distance_meters || u.distance || 0;
+        return dist >= minRadiusMeters
+          && dist <= currentRadius
           && !dismissedProfileIds.includes(uid)
           && !blockedUserIds.includes(uid);
       })
@@ -4925,9 +5115,10 @@
 
     const countEl = document.getElementById('countOnlineUsers');
     if (countEl) countEl.textContent = listToRender.length;
+    updateRadarReachCount(listToRender.length);
 
     const scopeSubtitle = document.getElementById('lblNearbyScopeSubtitle');
-    if (scopeSubtitle) scopeSubtitle.textContent = `0 a ${formatRadiusLabel(currentRadius)}`;
+    if (scopeSubtitle) scopeSubtitle.textContent = formatRangeText(minRadiusMeters, currentRadius);
 
     // Mantém a grade de Descoberta sincronizada com o raio atual
     try { renderDiscoveryProfiles(); } catch (e) {}
@@ -8248,7 +8439,10 @@ simulatePixPayment,
     renderPlanRadiusBar,
     onPlanSliderInput,
     onPlanSliderChange,
+    onRadiusMinChange,
+    onRadiusMaxChange,
     toggleFixRadius,
+    promoteSentBrindeToMutual,
     renderHomeReceivedBrindes,
     renderHomeMutualBrindes,
     sendQuickBrinde,
